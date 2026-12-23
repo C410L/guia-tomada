@@ -875,23 +875,23 @@ const PARTS={
 "long masonry screws"
 ],
 "m": [
-"Cabeça sextavada",
-"Hex washer head"
+"Tapcon 28160, cabeça chata, ponteira T-25",
+"Tapcon 28160, flat head, T-25 bit"
 ],
 "z": [
 "3/16\" x 2-1/4\"",
 "3/16\" x 2-1/4\""
 ],
 "q": [
-"1 pacote com 10. Não está no carrinho",
-"1 pack of 10. Not in the cart"
+"1 pacote com 8. O caminho usa 6",
+"1 pack of 8. The path uses 6"
 ],
 "c": [
-"Não confirmado",
-"Not confirmed"
+"US$ 5.67",
+"$5.67"
 ],
 "o": null,
-"u": "https://www.menards.com/main/search.html?search=grip+fast+3%2F16+x+2-1%2F4+hex+concrete+screw",
+"u": "https://www.menards.com/main/search.html?search=tapcon+28160",
 "f": null
 },
 "AG": {
@@ -905,8 +905,8 @@ const PARTS={
 "wood spacers"
 ],
 "m": [
-"Ripa 1 x 2, cortada",
-"1 x 2 furring strip, cut"
+"Ripa 1 x 2 de 4 pés, cortada",
+"4 ft 1 x 2 furring strip, cut"
 ],
 "z": [
 "2\" (5 cm), da grossura do vão",
@@ -917,8 +917,8 @@ const PARTS={
 "1 for each strap on brick and 2 for each ceiling strap"
 ],
 "c": [
-"Não confirmado",
-"Not confirmed"
+"US$ 0.99",
+"$0.99"
 ],
 "o": null,
 "u": "https://www.menards.com/main/building-materials/lumber-boards/boards/1-x-2-furring-strip/1031515/p-1444431620938-c-13115.htm",
@@ -935,23 +935,23 @@ const PARTS={
 "extension rings"
 ],
 "m": [
-"RACO 130 ou RACO 128",
-"RACO 130 or RACO 128"
+"RACO 130, aço galvanizado",
+"RACO 130, galvanized steel"
 ],
 "z": [
-"4\" x 1-1/2\"",
-"4\" x 1-1/2\""
+"4\" x 1-1/2\", 2 furos de 1/2\" e 2 de 3/4\"",
+"4\" x 1-1/2\", two 1/2\" and two 3/4\" knockouts"
 ],
 "q": [
 "1 unidade",
 "1 piece"
 ],
 "c": [
-"Não confirmado",
-"Not confirmed"
+"US$ 2.79",
+"$2.79"
 ],
 "o": null,
-"u": "https://www.menards.com/main/electrical/electrical-boxes-covers/extenders-covers-mud-rings/raco-1-gang-galvanized-steel-1-1-2-deep-4-octagon-electrical-box-extension-ring/128/p-1444451774228-c-6427.htm",
+"u": "https://www.menards.com/main/search.html?search=raco+130",
 "f": null
 },
 "AJ": {
@@ -1054,21 +1054,24 @@ const PARTS={
 "parafusos para madeira longos",
 "long wood screws"
 ],
-"m": null,
+"m": [
+"Os seus, ou Grip Fast 229-0698",
+"Your own, or Grip Fast 229-0698"
+],
 "z": [
-"#8 x 2-1/4\"",
-"#8 x 2-1/4\""
+"#8 x 2-1/4\". O Grip Fast é #8 x 2-3/8\"",
+"#8 x 2-1/4\". The Grip Fast is #8 x 2-3/8\""
 ],
 "q": [
 "3, um por abraçadeira do teto",
 "3, one per ceiling strap"
 ],
 "c": [
-"Não confirmado",
-"Not confirmed"
+"Grip Fast: US$ 4.98",
+"Grip Fast: $4.98"
 ],
 "o": null,
-"u": "https://www.menards.com/main/search.html?search=%238+x+2-1%2F4+wood+screw",
+"u": "https://www.menards.com/main/search.html?search=229-0698",
 "f": null
 },
 "T": {
@@ -1651,13 +1654,13 @@ function lampholder(chain){const g=new T.Group();g.add(mesh(lathe([[0,0],[2.4,0]
 function bulb(){const o=mesh(lathe([[0,-.9],[.5,-.9],...new T.SplineCurve([[.5,-1.5],[.62,-1.85],[1.02,-2.5],[1.2,-3.2],[1.08,-3.85],[.68,-4.35],[.25,-4.55],[0,-4.58]].map(q=>new T.Vector2(...q))).getPoints(40).map(q=>[Math.max(0,q.x),q.y])]),MR.bulb);o.castShadow=false;return o}
 // caixa octogonal da luz, 4" x 1-1/2": 8 lados, furo aberto no lado virado para a parede (-z), 2 orelhas em x
 const OCR=2.165,octS=(k,S)=>{const s=new S();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,x=Math.cos(a)*k,y=Math.sin(a)*k;i?s.lineTo(x,y):s.moveTo(x,y)}s.closePath();return s};
-function octSides(g,open,y0=0){const W=2*OCR*Math.sin(Math.PI/8),q=Math.PI/2;for(let i=0;i<8;i++){const a=i*Math.PI/4,s=new T.Shape();s.moveTo(-W/2,0);s.lineTo(W/2,0);s.lineTo(W/2,1.5);s.lineTo(-W/2,1.5);s.closePath();const n=V(Math.cos(a),0,Math.sin(a)),h=i===6&&open;if(h)s.holes.push(circ(0,.75,.44));const o=mesh(new T.ExtrudeGeometry(s,{depth:.06,bevelEnabled:false,curveSegments:24}),M.zinc);const X=V(0,1,0).cross(n);o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(X,V(0,1,0),n));o.position.copy(n).multiplyScalar(1.94).add(V(0,y0-1.5,0));g.add(o);if(!h&&i%2===0){const k=mesh(lathe([[0,.012],[.41,.012],[.43,.0],[0,0]]),M.zinc);k.quaternion.setFromUnitVectors(V(0,1,0),n);k.position.copy(n).multiplyScalar(2.0).add(V(0,y0-.75,0));g.add(k);g.add(mesh(new T.TorusGeometry(.43,.014,6,40),M.pit,k.position.clone(),[0,q-a,0]))}}}
+function octSides(g,open,y0=0,big=[]){const W=2*OCR*Math.sin(Math.PI/8),q=Math.PI/2;for(let i=0;i<8;i++){const a=i*Math.PI/4,s=new T.Shape();s.moveTo(-W/2,0);s.lineTo(W/2,0);s.lineTo(W/2,1.5);s.lineTo(-W/2,1.5);s.closePath();const n=V(Math.cos(a),0,Math.sin(a)),h=i===6&&open;if(h)s.holes.push(circ(0,.75,.44));const o=mesh(new T.ExtrudeGeometry(s,{depth:.06,bevelEnabled:false,curveSegments:24}),M.zinc);const X=V(0,1,0).cross(n);o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(X,V(0,1,0),n));o.position.copy(n).multiplyScalar(1.94).add(V(0,y0-1.5,0));g.add(o);if(!h&&i%2===0){const kr=big.includes(i)?.55:.43,k=mesh(lathe([[0,.012],[kr-.02,.012],[kr,.0],[0,0]]),M.zinc);k.quaternion.setFromUnitVectors(V(0,1,0),n);k.position.copy(n).multiplyScalar(2.0).add(V(0,y0-.75,0));g.add(k);g.add(mesh(new T.TorusGeometry(kr,.014,6,40),M.pit,k.position.clone(),[0,q-a,0]))}}}
 const ear=(g,x,z,y)=>{const s=new T.Shape();s.absarc(0,0,.3,0,Math.PI*2);s.holes.push(circ(0,0,.08));const o=mesh(new T.ExtrudeGeometry(s,{depth:.07,bevelEnabled:false}),M.zinc,V(x,y+.07,z),[Math.PI/2,0,0]);g.add(o);const w=z?.5:.36,d=z?.36:.5;g.add(boxM(M.zinc,w,.07,d,x*1.03,y+.035,z*1.03,.01))};
 function octBox(){const g=new T.Group();octSides(g,true);const b=octS(OCR,T.Shape);for(const z of[-.95,.95])b.holes.push(circ(0,z,.1));g.add(mesh(new T.ExtrudeGeometry(b,{depth:.06,bevelEnabled:false}),M.zinc,null,[Math.PI/2,0,0]));for(const x of[-1.65,1.65])ear(g,x,0,-1.5);
  for(const s of[-1,1]){g.add(boxM(M.zinc,.55,.08,1.3,s*1.45,-.62,0,.02),boxM(M.zinc,.08,.5,1.3,s*1.2,-.4,0,.02));const c=screw(M.steel,.16);c.rotation.x=Math.PI/2;c.position.set(s*1.45,-.68,0);g.add(c)}
  g.add(boxM(MR.gold,.3,1.3,.02,-.5,-.72,2.0,0));return collapse(g)}
-// anel de extensão RACO 128: 4 lados com furo de 1/2" fechado, sem fundo; prende nas orelhas da caixa (x) e recebe o bocal em z
-function octRing(){const g=new T.Group();octSides(g,false);for(const x of[-1.65,1.65])ear(g,x,0,-.14);for(const z of[-1.65,1.65])ear(g,0,z,-1.5);return collapse(g)}
+// anel de extensão RACO 130: 2 furos de 1/2" e 2 de 3/4", fechados, sem fundo; prende nas orelhas da caixa (x) e recebe o bocal em z
+function octRing(){const g=new T.Group();octSides(g,false,0,[2,6]);for(const x of[-1.65,1.65])ear(g,x,0,-.14);for(const z of[-1.65,1.65])ear(g,0,z,-1.5);return collapse(g)}
 function gclip(){const g=new T.Group();g.add(boxM(M.steel,.42,.5,.035,0,.12,.055,.01),boxM(M.steel,.42,.4,.035,0,.08,-.115,.01),boxM(M.steel,.42,.04,.2,0,-.13,-.03,.01));return collapse(g)}
 // ---- cena ----
 // janela do escritório: posição e tamanho estimados pelas fotos (x0, x1, y0, y1 do vão)
@@ -1729,7 +1732,7 @@ const PX=std({color:0xdde1e3,roughness:.3,metalness:.95,transparent:true});
 // 0: interruptor até a curva de baixo; 1: escritório até o modem; 2: interruptor até o teto; 3: teto, por cima do PVC; 4: teto até a luz (5: vazio); 6: curva de baixo até o escritório
 RM.p=[pipe(V(SX,.45,WZ),V(SX,SY-2.21,WZ),.353,PX),pipe(V(2.21,0,WZ),V(BX0-2.21,0,WZ),.353,PX),pipe(V(SX,SY+2.21,WZ),V(SX,CY-.45,WZ),.353,PX),pipe(V(SX+.45,CY,WZ),V(LX-.45,CY,WZ),.353,PX),pipe(V(LX,CY,WZ+.45),V(LX,CY,LZ-2.21),.353,PX),new T.Group(),pipe(V(SX+.45,0,WZ),V(-2.21,0,WZ),.353,PX)];RM.p.forEach(o=>ROOM.add(o));
 RM.e1=pullElbow();RM.e1.position.set(LX,CY,WZ);RM.e1.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(-1,0,0),V(0,0,-1),V(0,-1,0)));RM.e2=pullElbow();RM.e2.position.set(SX,CY,WZ);RM.e3=pullElbow();RM.e3.position.set(SX,0,WZ);RM.e3.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,1,0),V(-1,0,0),V(0,0,1)));ROOM.add(RM.e1,RM.e2,RM.e3);
-const mkSt=(x,y,z,m,sc)=>{const g=new T.Group();g.add(strap());if(sc==='w')for(const k of[0,1])g.add(boxM(MR.bench,2,.9,.675,.4,0,-.36-.69*k-.345,.015));const s=sc==='w'?screw(M.steel,.15,.4):nScrew();s.scale.setScalar(.8);s.position.set(.86,0,-.24);g.add(s);if(sc==='s'){g.clear();g.add(boxM(MR.bench,2,.9,WZ-.36,.4,0,-.36-(WZ-.36)/2))}const o=collapse(g);const w=new T.Group();w.add(o);w.position.set(x,y,z);w.quaternion.setFromRotationMatrix(m);w.userData.b=w.position.clone();w.userData.n=V(0,0,1).applyQuaternion(w.quaternion);ROOM.add(w);return w};
+const mkSt=(x,y,z,m,sc)=>{const g=new T.Group();g.add(strap());if(sc==='w')for(const k of[0,1])g.add(boxM(MR.bench,2,.9,.675,.4,0,-.36-.69*k-.345,.015));const s=sc==='w'?screw(M.steel,.15,.4):screw(M.steel,.2,1.1);s.scale.setScalar(.8);s.position.set(.86,0,-.24);g.add(s);if(sc==='s'){g.clear();g.add(boxM(MR.bench,2,.9,WZ-.36,.4,0,-.36-(WZ-.36)/2))}const o=collapse(g);const w=new T.Group();w.add(o);w.position.set(x,y,z);w.quaternion.setFromRotationMatrix(m);w.userData.b=w.position.clone();w.userData.n=V(0,0,1).applyQuaternion(w.quaternion);ROOM.add(w);return w};
 const bas=(a,b,c)=>new T.Matrix4().makeBasis(V(...a),V(...b),V(...c));
 RM.jst=[40,24,9].map(z=>mkSt(LX,CY,z,bas([-1,0,0],[0,0,-1],[0,-1,0]),'w'));
 const BST=sc=>[[SX,5.5,0],[SX,40.3,0]].map(([x,y])=>mkSt(x,y,WZ,bas([1,0,0],[0,1,0],[0,0,1]),sc)).concat([SX+9,-6,6,BX0-5].map(x=>mkSt(x,0,WZ,bas([0,1,0],[-1,0,0],[0,0,1]),sc)));RM.bst=BST();RM.shm=BST('s');RM.hq=mesh(new T.CircleGeometry(.09,20),M.hole,V(SX+.86,5.5,WZ-.354));ROOM.add(RM.hq);
@@ -1937,7 +1940,7 @@ for(const[o,k]of[[RM.pm,'pm'],[RM.pe,'pe2']]){o.g.visible=id==='r10_';if(o.g.vis
    if(g1>.001){const th=.5*kt+Math.sin(p('gw')*Math.PI*2)*.32*(1-ko),in_=1-seq(g1,0,.72),d=.5+in_*13;RM.pl2.rotation.set(0,0,th);RM.pl2.position.set(1.935-Math.sin(th)*d-ko*5,.622+Math.cos(th)*d+ko*13,0);jw(.2*(1-seq(g1,.72,1)));RM.kd.rotation.x=th;RM.kd.position.set(0,1.935-ko*5,.622+ko*13)}
    else if(g2>.001){RM.pl2.rotation.set(-.25+.5*p('tg'),H2,0);RM.pl2.position.set(1.7,1.0+(1-seq(g2,0,.75))*13,0);jw(.36-.075*seq(g2,.75,1))}}}}
 // cartões 3D
-const RMODEL={A:()=>{const g=new T.Group();g.add(mesh(lathe([[.31,-3],[.353,-3],[.353,3],[.31,3]]),M.emt,null,[0,0,1.2]));return[g,-24,16]},B:()=>{const c=coupling();c.rotation.z=1.2;const g=new T.Group();g.add(c);return[g,-24,14]},C:()=>{const g=new T.Group(),c=conduit(.92);c.rotation.z=1.1;g.add(c);return[g,-26,16]},D:()=>[pullElbow(),-28,18],E:()=>{const g=new T.Group(),s=strap();s.rotation.z=.5;g.add(s);return[g,-18,40]},N:()=>[thr(.2,1.25,true),-62,16],AF:()=>[thr(.2,2.25,true),-62,19],AM:()=>[thr(.17,2.25,false),-62,19],AL:()=>[thr(.17,.75,false),-62,16],AI:()=>{const g=new T.Group();g.add(octRing());return[g,-28,-30]},AJ:()=>{const g=new T.Group();g.add(gclip());return[g,-50,16]},AK:()=>{const g=new T.Group();g.add(mesh(lathe([[0,.05],[.45,.05],[.56,.02],[.58,-.02],[0,-.02]]),M.zinc),mesh(lathe([[.38,-.02],[.42,-.02],[.4,-.3],[.36,-.3]]),M.zinc));return[g,-28,24]},AG:()=>[boxM(MR.bench,2,1.5,.75,0,0,0,.02),-30,16],P:()=>[thr(.17,.75,false),-62,16],R:()=>[tester(),-28,14],S:()=>{const g=new T.Group(),q=pen();q.userData.l.visible=false;q.rotation.z=.6;g.add(q);return[g,-24,12]},AD:()=>{const g=new T.Group(),l=lampholder(false);l.rotation.x=Math.PI;g.add(l);return[g,-24,28]}};
+const RMODEL={A:()=>{const g=new T.Group();g.add(mesh(lathe([[.31,-3],[.353,-3],[.353,3],[.31,3]]),M.emt,null,[0,0,1.2]));return[g,-24,16]},B:()=>{const c=coupling();c.rotation.z=1.2;const g=new T.Group();g.add(c);return[g,-24,14]},C:()=>{const g=new T.Group(),c=conduit(.92);c.rotation.z=1.1;g.add(c);return[g,-26,16]},D:()=>[pullElbow(),-28,18],E:()=>{const g=new T.Group(),s=strap();s.rotation.z=.5;g.add(s);return[g,-18,40]},N:()=>[thr(.2,1.25,true),-62,16],AF:()=>[thr(.2,2.25,false),-62,19],AM:()=>[thr(.17,2.25,false),-62,19],AL:()=>[thr(.17,.75,false),-62,16],AI:()=>{const g=new T.Group();g.add(octRing());return[g,-28,-30]},AJ:()=>{const g=new T.Group();g.add(gclip());return[g,-50,16]},AK:()=>{const g=new T.Group();g.add(mesh(lathe([[0,.05],[.45,.05],[.56,.02],[.58,-.02],[0,-.02]]),M.zinc),mesh(lathe([[.38,-.02],[.42,-.02],[.4,-.3],[.36,-.3]]),M.zinc));return[g,-28,24]},AG:()=>[boxM(MR.bench,2,1.5,.75,0,0,0,.02),-30,16],P:()=>[thr(.17,.75,false),-62,16],R:()=>[tester(),-28,14],S:()=>{const g=new T.Group(),q=pen();q.userData.l.visible=false;q.rotation.z=.6;g.add(q);return[g,-24,12]},AD:()=>{const g=new T.Group(),l=lampholder(false);l.rotation.x=Math.PI;g.add(l);return[g,-24,28]}};
 // ===================== CAPÍTULOS DA SALA =====================
 const LROOM={p:[-70,62,120],t:[0,8,0],b:[-85,85,62,-52],f:260,n:.12},LCEIL={p:[-60,2,110],t:[-40,44,24],b:[-45,45,45,-45],f:220,n:.1};
 const rsh=(t,y,p,w,h)=>sh(t,y,p,w,h,1);
@@ -2034,7 +2037,7 @@ const R4=[{pt:'Marcando e furando',en:'Marking and drilling',wr:['Use óculos e 
  {d:5,pt:'Mude a fita da {O} para 2-1/2" (6,4 cm) da ponta.',en:'Move the tape on the {O} to 2-1/2" (6.4 cm) from the tip.',s:rsh([SX+1.6,5.4,4.6],-56,8,10,7.4),lab:[['6,4 cm (2-1/2")','2-1/2" (6.4 cm)'],pt3(SX+.86,5.6,2.3),0,-50,3,4.8],tr:[['dx',SX+.86,0,.02],['dy',5.5,0,.02],['dz',1.4,0,.02],['dr',1,.1,1.4],['tq',1,1.8,3]]},
  {d:6,pt:'Fure o calço e o tijolo juntos, até a fita encostar.',en:'Drill through the spacer and into the brick together, until the tape touches.',s:rsh([SX+1.2,5.6,2.6],-42,10,13,9.4),tr:[['hq',1,1.5,1.52],['dz',-1.9,.8,3.8,'l'],['ds',2,.5,4.4,'l'],['dz',1.4,3.9,4.8],['dr',0,4.8,5.8]]}]},
 {pt:'Prendendo o eletroduto',en:'Fastening the conduit',nt:['As {E*} do teto entram no capítulo 9.|Ponha uma {E} a até 3 pés (90 cm) de cada caixa e curva. Ponha outra a cada 10 pés (3 m), no máximo.','The ceiling {E*} go on in chapter 9.|Put a {E} within 3 ft (90 cm) of each box and elbow. Put another at least every 10 ft (3 m).'],ck:['Puxe o {A} com a mão. Ele não pode girar nem sair do encaixe. Se ele sair, aperte o parafuso do encaixe.','Pull the {A} by hand. It must not turn or come out of the socket. If it comes out, tighten the screw on the socket.'],m:[
- {d:8,pt:'No tijolo, prenda cada {E} e o calço com 1 {AF}.',en:'On the brick, fasten each {E} and its spacer with 1 {AF}.',s:rsh([SX+14,20,1],-12,2,64,58),s2:[rsh([-4,4,1],-10,6,184,110),3.8],tr:[['q1',1,0,.4],['q2',1,0,.4],['q3',1,0,.4],['q4',1,0,.4],['q5',1,0,.4],['k1',1,.4,1.8],['k0',1,1.3,2.7],['k2',1,2.2,3.6],['k3',1,4.2,5.4],['k4',1,4.9,6.1],['k5',1,5.6,7]]},
+ {d:8,pt:'No tijolo, prenda cada {E} e o calço com 1 {AF}. Use a ponteira T-25.',en:'On the brick, fasten each {E} and its spacer with 1 {AF}. Use the T-25 bit.',s:rsh([SX+14,20,1],-12,2,64,58),s2:[rsh([-4,4,1],-10,6,184,110),3.8],tr:[['q1',1,0,.4],['q2',1,0,.4],['q3',1,0,.4],['q4',1,0,.4],['q5',1,0,.4],['k1',1,.4,1.8],['k0',1,1.3,2.7],['k2',1,2.2,3.6],['k3',1,4.2,5.4],['k4',1,4.9,6.1],['k5',1,5.6,7]]},
  {d:5.4,pt:'Aperte o parafuso de cada {C} e de cada {D} até o eletroduto não girar. Deixe para o capítulo 9 a {D} mais perto da luz.',en:'Tighten the screw on each {C} and each {D} until the conduit does not turn. Leave the {D} nearest the light for chapter 9.',s:rsh([2.6,0,1.8],-22,10,7,5.4),ring:[pt3(2.5,0,1.8),.3,1,5],tr:[['ts1',1,1.4,3.6]]},
  {d:4.6,pt:'Limpe o pó com um pano úmido.',en:'Wipe the dust with a damp cloth.',s:WIDE,tr:[]}]}];
 const R5=[{pt:'Preparando',en:'Getting ready',wr:['Olhe a ponta do {A} perto da luz. Ele ainda não pode entrar na {X}. Os fios novos ainda não encostam em nenhum fio da casa.','Look at the end of the {A} near the light. It must not enter the {X} yet. The new wires do not touch any house wire yet.'],m:[
@@ -2433,7 +2436,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; o progresso fica no localStorage */
-(()=>{const V='190cdcde2a94';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='e2ba3ada7ab2';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)location.replace('?v='+v)}}catch(e){}busy=false}
 addEventListener('pageshow',c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()})})()</script>
 </body></html>
