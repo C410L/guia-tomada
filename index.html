@@ -1059,8 +1059,8 @@ const PARTS={
 "Your own, or Grip Fast 229-0698"
 ],
 "z": [
-"#8 x 2-1/4\". O Grip Fast é #8 x 2-3/8\"",
-"#8 x 2-1/4\". The Grip Fast is #8 x 2-3/8\""
+"#8 x 2-1/4\". O Grip Fast é #8 x 2-3/8\" e leva 2 arruelas #10 embaixo da cabeça",
+"#8 x 2-1/4\". The Grip Fast is #8 x 2-3/8\" and takes 2 #10 washers under the head"
 ],
 "q": [
 "3, um por abraçadeira do teto",
@@ -2115,7 +2115,7 @@ const R9=[{pt:'Desligando e testando',en:'Turning off and testing',wr:['Com o bo
  {d:6,pt:'Passe os 4 fios novos pelo {C}, para dentro da {X}.',en:'Pass the 4 new wires through the {C}, into the {X}.',s:LS(4,50,-20,13,0,-1.2),tr:[['np',.4,.4,2.2],['np',1,2.2,5.2]]},
  {d:6,pt:'Alinhe o {A} com o {C}. Empurre a caixa de volta até o {A} chegar ao fundo do {C}.',en:'Line up the {A} with the {C}. Push the box back until the {A} reaches the bottom of the {C}.',s:LS(3,52,-20,13,0,-1.6),tr:[['dn',0,.4,1.4],['bo',0,1.6,4.6]]},
  {d:5,pt:'Prenda a caixa de novo com os 2 parafusos do fundo.',en:'Fasten the box again with the 2 screws in the back.',s:LS(2,-14,-48,9.6),tr:[['bs',0,.4,3.8]]}]},
-{pt:'Prendendo no teto',en:'Fastening to the ceiling',ck:['Puxe o {A} com a mão. Ele não pode girar nem sair do encaixe. Se ele sair, aperte o parafuso do encaixe.','Pull the {A} by hand. It must not turn or come out of the socket. If it comes out, tighten the screw on the socket.'],wr:['Não fure as {T}.','Do not drill the {T}.'],m:[
+{pt:'Prendendo no teto',en:'Fastening to the ceiling',ck:['Puxe o {A} com a mão. Ele não pode girar nem sair do encaixe. Se ele sair, aperte o parafuso do encaixe.','Pull the {A} by hand. It must not turn or come out of the socket. If it comes out, tighten the screw on the socket.'],wr:['Não fure as {T}.|Se o {AM} tiver 2-3/8", ponha 2 arruelas (washers) #10 embaixo da cabeça. Sem elas, a ponta pode atravessar o piso de cima. O de 2-1/4" não precisa de arruela.','Do not drill the {T}.|If the {AM} is 2-3/8" long, put 2 #10 washers (arruelas) under the head. Without them, the tip may go through the floor above. The 2-1/4" one needs no washer.'],m:[
  {d:5,pt:'Corte 6 pedaços de 2" (5 cm) de {AG}. Junte 2 pedaços, um sobre o outro, para cada {E}.',en:'Cut 6 pieces of {AG}, 2" (5 cm) each. Stack 2 pieces, one on top of the other, for each {E}.',s:rsh([LX,TY0-2.2,40],-40,-14,13,10),tr:[['j0',1,.6,3.4]]},
  {d:6.4,pt:'Prenda as 3 {E*} nas tábuas do teto. Use 1 {AM} em cada uma, através dos 2 pedaços.',en:'Fasten the 3 {E*} to the ceiling boards. Use 1 {AM} on each one, through the 2 pieces.',s:UP(LX,25,44,36),tr:[['j1',1,.8,2.8],['j2',1,2.6,4.6]]},
  {d:5,pt:'Aperte o parafuso do {C} e os da {D} até o {A} não girar.',en:'Tighten the screw of the {C} and those of the {D} until the {A} does not turn.',s:LS(2.6,52,-20,11,0,-2.2),ring:[pt3(LX,TY0-2.4,LZ-2.5),.32,1,4.4],tr:[]}]},
@@ -2436,7 +2436,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; o progresso fica no localStorage */
-(()=>{const V='e2ba3ada7ab2';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='237926ea61cb';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)location.replace('?v='+v)}}catch(e){}busy=false}
 addEventListener('pageshow',c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()})})()</script>
 </body></html>
