@@ -509,8 +509,8 @@ const PARTS={
 "Gardner Bender WingGard, assorted"
 ],
 "z": [
-"Amarelo: emendas de 3 fios (preto e branco)",
-"Yellow: 3-wire splices (black and white)"
+"Amarelo: emendas de 3 fios",
+"Yellow: 3-wire splices"
 ],
 "q": [
 "1 pacote com 25",
@@ -539,8 +539,8 @@ const PARTS={
 "Gardner Bender WingGard, assorted"
 ],
 "z": [
-"Vermelho: emenda de 4 fios (verde)",
-"Red: 4-wire splice (green)"
+"Vermelho: emendas de 4 fios",
+"Red: 4-wire splices"
 ],
 "q": [
 "Mesmo pacote do amarelo",
@@ -913,8 +913,8 @@ const PARTS={
 "2\" (5 cm), as thick as the gap"
 ],
 "q": [
-"1 para cada abraçadeira no tijolo. Não está no carrinho",
-"1 for each strap on brick. Not in the cart"
+"1 para cada abraçadeira no tijolo e 2 para cada uma do teto",
+"1 for each strap on brick and 2 for each ceiling strap"
 ],
 "c": [
 "Não confirmado",
@@ -922,6 +922,153 @@ const PARTS={
 ],
 "o": null,
 "u": "https://www.menards.com/main/building-materials/lumber-boards/boards/1-x-2-furring-strip/1031515/p-1444431620938-c-13115.htm",
+"f": null
+},
+"AI": {
+"l": "AI",
+"n": [
+"anel de extensão octogonal",
+"octagon extension ring"
+],
+"p": [
+"anéis de extensão",
+"extension rings"
+],
+"m": [
+"RACO 128",
+"RACO 128"
+],
+"z": [
+"4\" x 1-1/2\"",
+"4\" x 1-1/2\""
+],
+"q": [
+"1 unidade. Ainda falta comprar",
+"1 piece. Still to buy"
+],
+"c": [
+"Não confirmado",
+"Not confirmed"
+],
+"o": null,
+"u": "https://www.menards.com/main/electrical/electrical-boxes-covers/extenders-covers-mud-rings/raco-1-gang-galvanized-steel-1-1-2-deep-4-octagon-electrical-box-extension-ring/128/p-1444451774228-c-6427.htm",
+"f": null
+},
+"AJ": {
+"l": "AJ",
+"n": [
+"presilha de aterramento",
+"grounding clip"
+],
+"p": [
+"presilhas de aterramento",
+"grounding clips"
+],
+"m": [
+"Gardner Bender GGC-1508",
+"Gardner Bender GGC-1508"
+],
+"z": [
+"Para fio 14 a 12",
+"For 14 to 12 AWG wire"
+],
+"q": [
+"1 de um pacote com 8. Ainda falta comprar",
+"1 from a pack of 8. Still to buy"
+],
+"c": [
+"Não confirmado",
+"Not confirmed"
+],
+"o": null,
+"u": "https://www.menards.com/main/electrical/electrical-tools-accessories/terminals-connectors/termination-connectors/gardner-bender-reg-14-12-awg-grounding-wire-clip-8-count/ggc-1508/p-1444431016204-c-6447.htm",
+"f": null
+},
+"AK": {
+"l": "AK",
+"n": [
+"tampa de furo",
+"knockout seal"
+],
+"p": [
+"tampas de furo",
+"knockout seals"
+],
+"m": [
+"Sigma ProConnex 18150",
+"Sigma ProConnex 18150"
+],
+"z": [
+"1/2\"",
+"1/2\""
+],
+"q": [
+"Só se sobrar um furo aberto",
+"Only if a hole is left open"
+],
+"c": [
+"Não confirmado",
+"Not confirmed"
+],
+"o": null,
+"u": "https://www.menards.com/main/electrical/electrical-boxes-covers/electrical-box-mounting-accessories/sigma-proconnex-reg-knock-out-seal/18150/p-1444430899696-c-6426.htm",
+"f": null
+},
+"AL": {
+"l": "AL",
+"n": [
+"parafuso de máquina",
+"machine screw"
+],
+"p": [
+"parafusos de máquina",
+"machine screws"
+],
+"m": [
+"Grip Fast",
+"Grip Fast"
+],
+"z": [
+"#8-32 x 3/4\"",
+"#8-32 x 3/4\""
+],
+"q": [
+"2 de um pacote com 12. Ainda falta comprar",
+"2 from a pack of 12. Still to buy"
+],
+"c": [
+"Não confirmado",
+"Not confirmed"
+],
+"o": null,
+"u": "https://www.menards.com/main/hardware/fasteners-connectors/screws/machine-screws/grip-fast-reg-8-32-x-3-4-combo-drive-zinc-round-head-machine-screw-12-count/2338550/p-1444451997911-c-8933.htm",
+"f": null
+},
+"AM": {
+"l": "AM",
+"n": [
+"parafuso para madeira longo",
+"long wood screw"
+],
+"p": [
+"parafusos para madeira longos",
+"long wood screws"
+],
+"m": null,
+"z": [
+"#8 x 2-1/4\"",
+"#8 x 2-1/4\""
+],
+"q": [
+"3, um por abraçadeira do teto. Ainda falta comprar",
+"3, one per ceiling strap. Still to buy"
+],
+"c": [
+"Não confirmado",
+"Not confirmed"
+],
+"o": null,
+"u": "https://www.menards.com/main/search.html?search=%238+x+2-1%2F4+wood+screw",
 "f": null
 },
 "T": {
@@ -1500,9 +1647,18 @@ function pen(){const g=new T.Group(),cone=lathe([[0,0],[.06,0],[.07,.3],[.13,.36
  const c=collapse(g),o=new T.Group();o.add(c);const k=mesh(new T.SphereGeometry(1,28,14),MR.black);k.scale.set(.135,.35,.09);k.position.set(0,2.35,.37);o.add(k);o.userData.k=k;
  const l=mesh(lathe([[.17,.4],[.24,.7],[.4,1.45],[.17,1.45]]),MR.glow.clone());l.scale.set(1.09,1,.88);l.material.transparent=true;o.add(l);l.material.opacity=0;l.visible=false;o.userData.l=l;return o}
 function tester(){const g=new T.Group();g.add(mesh(new RoundedBoxGeometry(1.35,2.3,.95,4,.16),MR.black,V(0,0,.62)));g.add(mesh(new RoundedBoxGeometry(1.2,1.9,.12,3,.05),MR.rubber,V(0,0,1.08)));g.add(boxM(M.brass,.06,.28,.7,.25,.12,-.1),boxM(M.brass,.06,.32,.7,-.25,.12,-.1),mesh(cyl(.09,.7,14),M.brass,V(0,-.36,-.1),[Math.PI/2,0,0]));const c=collapse(g),o=new T.Group();o.add(c);o.userData.l=[-.32,0,.32].map((x,i)=>{const m=mesh(new T.CylinderGeometry(.12,.12,.08,20),std({color:i?0x5a4a10:0x4d1512,emissive:i?0xffc400:0xff3020,emissiveIntensity:0,roughness:.3}),V(x,.55,1.16),[Math.PI/2,0,0]);o.add(m);return m});return o}
-function lampholder(chain){const g=new T.Group();g.add(mesh(lathe([[0,0],[2.1,0],[2.15,-.12],[2.05,-.4],[1.6,-.72],[1.05,-.95],[.95,-1.5],[.9,-1.75],[.72,-1.75],[.72,-.9],[0,-.9]]),MR.porc));for(const x of[-1.35,1.35]){const s=screw(M.steel,.14);s.rotation.x=Math.PI/2;s.position.set(x,-.78,0);g.add(s)}for(const[x,m]of[[-.8,M.brass],[.8,M.steel]]){const s=screw(m,.19);s.rotation.x=-Math.PI/2;s.position.set(x,.06,0);g.add(s)}if(chain)for(let i=0;i<30;i++)g.add(mesh(new T.SphereGeometry(.05,8,6),M.brass,V(1.0,-1.1-i*.16,.6)));return collapse(g)}
+function lampholder(chain){const g=new T.Group();g.add(mesh(lathe([[0,0],[2.4,0],[2.45,-.12],[2.36,-.42],[2.0,-.74],[1.3,-.95],[1.05,-1.05],[.95,-1.5],[.9,-1.75],[.72,-1.75],[.72,-.9],[0,-.9]]),MR.porc));for(const x of[-1.65,1.65]){const s=screw(M.steel,.14);s.rotation.x=Math.PI/2;s.position.set(x,-.86,0);g.add(s)}for(const[x,z,m]of[[-.8,0,M.brass],[.8,0,M.steel],...(chain?[[0,-.95,M.grn]]:[])]){const s=screw(m,.19);s.rotation.x=-Math.PI/2;s.position.set(x,.06,z);g.add(s)}if(chain)for(let i=0;i<30;i++)g.add(mesh(new T.SphereGeometry(.05,8,6),M.brass,V(1.0,-1.1-i*.16,.6)));return collapse(g)}
 function bulb(){const o=mesh(lathe([[0,-.9],[.5,-.9],...new T.SplineCurve([[.5,-1.5],[.62,-1.85],[1.02,-2.5],[1.2,-3.2],[1.08,-3.85],[.68,-4.35],[.25,-4.55],[0,-4.58]].map(q=>new T.Vector2(...q))).getPoints(40).map(q=>[Math.max(0,q.x),q.y])]),MR.bulb);o.castShadow=false;return o}
-function octBox(){const g=new T.Group(),P=(r,S)=>{const s=new S();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;i?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(Math.cos(a)*r,Math.sin(a)*r)}s.closePath();return s},s=P(2.05,T.Shape);s.holes.push(P(1.98,T.Path));g.add(mesh(new T.ExtrudeGeometry(s,{depth:1.5,bevelEnabled:false}),M.zinc,null,[Math.PI/2,0,0]));g.add(mesh(new T.ShapeGeometry(P(2.05,T.Shape)),M.zinc,V(0,-.03,0),[Math.PI/2,0,0]));for(const x of[-1.35,1.35])g.add(mesh(cyl(.13,.5),M.zinc,V(x,-1.2,0)));return collapse(g)}
+// caixa octogonal da luz, 4" x 1-1/2": 8 lados, furo aberto no lado virado para a parede (-z), 2 orelhas em x
+const OCR=2.165,octS=(k,S)=>{const s=new S();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,x=Math.cos(a)*k,y=Math.sin(a)*k;i?s.lineTo(x,y):s.moveTo(x,y)}s.closePath();return s};
+function octSides(g,open,y0=0){const W=2*OCR*Math.sin(Math.PI/8),q=Math.PI/2;for(let i=0;i<8;i++){const a=i*Math.PI/4,s=new T.Shape();s.moveTo(-W/2,0);s.lineTo(W/2,0);s.lineTo(W/2,1.5);s.lineTo(-W/2,1.5);s.closePath();const n=V(Math.cos(a),0,Math.sin(a)),h=i===6&&open;if(h)s.holes.push(circ(0,.75,.44));const o=mesh(new T.ExtrudeGeometry(s,{depth:.06,bevelEnabled:false,curveSegments:24}),M.zinc);const X=V(0,1,0).cross(n);o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(X,V(0,1,0),n));o.position.copy(n).multiplyScalar(1.94).add(V(0,y0-1.5,0));g.add(o);if(!h&&i%2===0){const k=mesh(lathe([[0,.012],[.41,.012],[.43,.0],[0,0]]),M.zinc);k.quaternion.setFromUnitVectors(V(0,1,0),n);k.position.copy(n).multiplyScalar(2.0).add(V(0,y0-.75,0));g.add(k);g.add(mesh(new T.TorusGeometry(.43,.014,6,40),M.pit,k.position.clone(),[0,q-a,0]))}}}
+const ear=(g,x,z,y)=>{const s=new T.Shape();s.absarc(0,0,.3,0,Math.PI*2);s.holes.push(circ(0,0,.08));const o=mesh(new T.ExtrudeGeometry(s,{depth:.07,bevelEnabled:false}),M.zinc,V(x,y+.07,z),[Math.PI/2,0,0]);g.add(o);const w=z?.5:.36,d=z?.36:.5;g.add(boxM(M.zinc,w,.07,d,x*1.03,y+.035,z*1.03,.01))};
+function octBox(){const g=new T.Group();octSides(g,true);const b=octS(OCR,T.Shape);for(const z of[-.95,.95])b.holes.push(circ(0,z,.1));g.add(mesh(new T.ExtrudeGeometry(b,{depth:.06,bevelEnabled:false}),M.zinc,null,[Math.PI/2,0,0]));for(const x of[-1.65,1.65])ear(g,x,0,-1.5);
+ for(const s of[-1,1]){g.add(boxM(M.zinc,.55,.08,1.3,s*1.45,-.62,0,.02),boxM(M.zinc,.08,.5,1.3,s*1.2,-.4,0,.02));const c=screw(M.steel,.16);c.rotation.x=Math.PI/2;c.position.set(s*1.45,-.68,0);g.add(c)}
+ g.add(boxM(MR.gold,.3,1.3,.02,-.5,-.72,2.0,0));return collapse(g)}
+// anel de extensão RACO 128: 4 lados com furo de 1/2" fechado, sem fundo; prende nas orelhas da caixa (x) e recebe o bocal em z
+function octRing(){const g=new T.Group();octSides(g,false);for(const x of[-1.65,1.65])ear(g,x,0,-.14);for(const z of[-1.65,1.65])ear(g,0,z,-1.5);return collapse(g)}
+function gclip(){const g=new T.Group();g.add(boxM(M.steel,.42,.5,.035,0,.12,.055,.01),boxM(M.steel,.42,.4,.035,0,.08,-.115,.01),boxM(M.steel,.42,.04,.2,0,-.13,-.03,.01));return collapse(g)}
 // ---- cena ----
 // janela do escritório: posição e tamanho estimados pelas fotos (x0, x1, y0, y1 do vão)
 // MEDIDAS REAIS (23/12). y=0 = centro das caixas das tomadas, 36,5" acima do chão
@@ -1516,7 +1672,7 @@ const PVX=Z0+7.5,PVR=1.45,PVY=TY0-3.5-PVR; // cano de PVC do teto
 const WD=MR.wood.clone();WD.emissive=new T.Color(0x8a847c);WD.emissiveMap=WD.map;WD.emissiveIntensity=.42; // a madeira do teto recebe a luz que volta do chão
 const JX=[-156.55,-140.55,-124.55,-108.55,Z0-1.8,-28.5,-12.5,3.5,19.5,35.5,51.5,67.5,83.5,99.5,115.5,131.5,147.5,163.5,179.5,195.5,211.5];
 const ROOM=new T.Group();ROOM.visible=false;S.add(ROOM);const RM={};
-const AX=V(0,0,0),SY=11.5,BX0=82,CY=TY0-.38,LX=Z0+11.6,LZ=51,WZ=1.06;
+const DNA=.175,AX=V(0,0,0),SY=11.5,BX0=82,CY=TY0-1.75,CL=TY0-1.5,LX=Z0+11.6,LZ=51,WZ=1.06;
 {const st=new T.Group(),ws=new T.Shape([[-170,-2],[230,-2],[230,TY0+.1],[-170,TY0+.1]].map(q=>new T.Vector2(...q)));ws.holes.push(new T.Path([[OW[0],OW[2]],[OW[0],OW[3]],[OW[1],OW[3]],[OW[1],OW[2]]].map(q=>new T.Vector2(...q))));const w=new T.ShapeGeometry(ws),u=w.attributes.uv,wp=w.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,(wp.getX(i)+170)/16,(wp.getY(i)+2)/16);const wl=mesh(w,M.wall,V(0,0,0));wl.castShadow=false;ROOM.add(wl);
  const base=uvS(boxM(MR.stone,400,34.5,1.9,30,-19.25,.95),25,2);base.castShadow=false;st.add(base);const lip=uvS(boxM(MR.stone,400,.5,2.1,30,-2.27,.98),33,.1);st.add(lip);
  const fl=mesh(new T.PlaneGeometry(400,300),MR.floor,V(30,FY,140),[-Math.PI/2,0,0]);uvS(fl,14,10);fl.castShadow=false;st.add(fl);
@@ -1568,21 +1724,25 @@ const boxG=(op)=>{const g=new T.Group();g.add(box(op));for(const q of[-1,1]){con
 const mkBox=(x,y,op,par=ROOM)=>{const c=new T.Group();c.add(boxG(op));for(const k of op)c.add(mkCon(k));c.position.set(x,y,0);par.add(c);return c};
 RM.A=mkBox(0,0,'lr');RM.S=mkBox(SX,SY,'tb');RM.B=mkBox(BX0,0,'l');
 RM.hs=[[0,0],[SX,SY],[BX0,0]].map(([x,y])=>[.88,-.86].map(d=>{const o=nScrew();o.position.set(x,y+d,.12);ROOM.add(o);return o}));
-{const c=mkCon('t');c.position.set(LX,CY-.2,LZ-2.0);c.rotation.set(-H2,0,0);ROOM.add(c);RM.cx=c}
+{const c=mkCon('t');c.position.set(LX,CY,LZ-2.0);c.rotation.set(-H2,0,0);RM.cx=c}
 const PX=std({color:0xdde1e3,roughness:.3,metalness:.95,transparent:true});
-// 0: interruptor até a curva de baixo; 1: escritório até o modem; 2: interruptor até o teto; 3: teto, por cima do PVC; 4 e 5: teto até a luz; 6: curva de baixo até o escritório
-RM.p=[pipe(V(SX,.45,WZ),V(SX,SY-2.21,WZ),.353,PX),pipe(V(2.21,0,WZ),V(BX0-2.21,0,WZ),.353,PX),pipe(V(SX,SY+2.21,WZ),V(SX,CY-.45,WZ),.353,PX),pipe(V(SX+.45,CY,WZ),V(LX-.45,CY,WZ),.353,PX),pipe(V(LX,CY,WZ+.45),V(LX,CY,LZ-4.2),.353,PX),pipe(V(LX,CY,LZ-4.2),V(LX,CY,LZ-2.21),.353,PX),pipe(V(SX+.45,0,WZ),V(-2.21,0,WZ),.353,PX)];RM.p.forEach(o=>ROOM.add(o));
+// 0: interruptor até a curva de baixo; 1: escritório até o modem; 2: interruptor até o teto; 3: teto, por cima do PVC; 4: teto até a luz (5: vazio); 6: curva de baixo até o escritório
+RM.p=[pipe(V(SX,.45,WZ),V(SX,SY-2.21,WZ),.353,PX),pipe(V(2.21,0,WZ),V(BX0-2.21,0,WZ),.353,PX),pipe(V(SX,SY+2.21,WZ),V(SX,CY-.45,WZ),.353,PX),pipe(V(SX+.45,CY,WZ),V(LX-.45,CY,WZ),.353,PX),pipe(V(LX,CY,WZ+.45),V(LX,CY,LZ-2.21),.353,PX),new T.Group(),pipe(V(SX+.45,0,WZ),V(-2.21,0,WZ),.353,PX)];RM.p.forEach(o=>ROOM.add(o));
 RM.e1=pullElbow();RM.e1.position.set(LX,CY,WZ);RM.e1.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(-1,0,0),V(0,0,-1),V(0,-1,0)));RM.e2=pullElbow();RM.e2.position.set(SX,CY,WZ);RM.e3=pullElbow();RM.e3.position.set(SX,0,WZ);RM.e3.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,1,0),V(-1,0,0),V(0,0,1)));ROOM.add(RM.e1,RM.e2,RM.e3);
-const mkSt=(x,y,z,m,sc)=>{const g=new T.Group();g.add(strap());const s=sc==='w'?screw(M.steel,.15,.4):nScrew();s.scale.setScalar(.8);s.position.set(.86,0,-.24);g.add(s);if(sc==='s'){g.clear();g.add(boxM(MR.bench,2,.9,WZ-.36,.4,0,-.36-(WZ-.36)/2))}const o=collapse(g);const w=new T.Group();w.add(o);w.position.set(x,y,z);w.quaternion.setFromRotationMatrix(m);w.userData.b=w.position.clone();w.userData.n=V(0,0,1).applyQuaternion(w.quaternion);ROOM.add(w);return w};
+const mkSt=(x,y,z,m,sc)=>{const g=new T.Group();g.add(strap());if(sc==='w')for(const k of[0,1])g.add(boxM(MR.bench,2,.9,.675,.4,0,-.36-.69*k-.345,.015));const s=sc==='w'?screw(M.steel,.15,.4):nScrew();s.scale.setScalar(.8);s.position.set(.86,0,-.24);g.add(s);if(sc==='s'){g.clear();g.add(boxM(MR.bench,2,.9,WZ-.36,.4,0,-.36-(WZ-.36)/2))}const o=collapse(g);const w=new T.Group();w.add(o);w.position.set(x,y,z);w.quaternion.setFromRotationMatrix(m);w.userData.b=w.position.clone();w.userData.n=V(0,0,1).applyQuaternion(w.quaternion);ROOM.add(w);return w};
 const bas=(a,b,c)=>new T.Matrix4().makeBasis(V(...a),V(...b),V(...c));
 RM.jst=[40,24,9].map(z=>mkSt(LX,CY,z,bas([-1,0,0],[0,0,-1],[0,-1,0]),'w'));
 const BST=sc=>[[SX,5.5,0],[SX,40.3,0]].map(([x,y])=>mkSt(x,y,WZ,bas([1,0,0],[0,1,0],[0,0,1]),sc)).concat([SX+9,-6,6,BX0-5].map(x=>mkSt(x,0,WZ,bas([0,1,0],[-1,0,0],[0,0,1]),sc)));RM.bst=BST();RM.shm=BST('s');RM.hq=mesh(new T.CircleGeometry(.09,20),M.hole,V(SX+.86,5.5,WZ-.354));ROOM.add(RM.hq);
 // luz do escritório
-RM.X=octBox();RM.X.position.set(LX,CY+.55,LZ);ROOM.add(RM.X);RM.lh=lampholder(true);RM.lh.position.set(LX,CY-1.0,LZ);ROOM.add(RM.lh);RM.ld=lampholder(false);RM.ld.position.copy(RM.lh.position);ROOM.add(RM.ld);RM.bl=bulb();RM.bl.position.copy(RM.lh.position);ROOM.add(RM.bl);
-{const p=[V(LX-1.0,CY-1.6,LZ),V(LX-2.0,CY-2.0,LZ+.2),V(LX-2.6,CY-6,LZ+.6),V(LX-2.4,CY-18,LZ+1),V(LX-3.4,CY-34,LZ+.4),V(LX-2.6,CY-60,LZ+1)];RM.cord=new T.Group();RM.cord.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p),90,.17,10),MR.orange),boxM(MR.orange,1.1,.8,.8,LX-1.05,CY-1.55,LZ,.15));ROOM.add(RM.cord)}
-for(const o of[RM.X,RM.lh,RM.ld,RM.bl])o.traverse(q=>{q.castShadow=false});RM.pl=new T.PointLight(0xffe2ae,0,120,1.4);RM.pl.position.set(LX,CY-5,LZ);ROOM.add(RM.pl);
-// fios existentes dentro da caixa da luz (exemplo)
-{const g=new T.Group(),w=(m,a)=>g.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(a.map(q=>V(...q))),40,.075,10),m));RM.old=g;w(M.I,[[-.9,-.1,1.2],[-1.0,-.9,.5],[-1.35,-2.2,.3],[-1.25,-3.6,.1],[-.8,-4.38,0]]);w(M.J,[[.7,-.1,1.2],[1.0,-.9,.4],[1.35,-2.2,.2],[1.25,-3.6,.1],[.8,-4.38,0]]);w(M.cu,[[0,-.1,1.3],[.1,-.5,.8],[-.2,-1.0,.6],[-.9,-1.0,.9]]);g.position.set(LX,CY+.5,LZ);ROOM.add(g)}
+RM.lh=lampholder(true);RM.lh.position.set(LX,CL-1.0,LZ);ROOM.add(RM.lh);RM.ld=lampholder(false);RM.ld.rotation.y=H2;RM.ld.position.copy(RM.lh.position);ROOM.add(RM.ld);RM.bl=bulb();RM.bl.position.copy(RM.lh.position);ROOM.add(RM.bl);
+// grupo da caixa da luz: origem nas tábuas; BX anda junto quando a caixa é afastada
+{const L=RM.L=new T.Group();L.position.set(LX,TY0,LZ);ROOM.add(L);const B=RM.LB=new T.Group();L.add(B);RM.X=octBox();RM.X.position.y=-1;B.add(RM.X);RM.blk=boxM(MR.bench,3.2,.98,3.2,0,-.5,0,.02);L.add(RM.blk);
+ RM.X2=octRing();B.add(RM.X2);RM.cl=gclip();RM.cl.position.set(.5,-2.5,1.97);B.add(RM.cl);
+ RM.kd2=koDisc(0,0,0,[0,Math.PI,0]);B.add(RM.kd2);RM.bs2=[-.95,.95].map(z=>{const s=screw(MR.black,.2,1.1);s.rotation.x=H2;s.position.set(0,-1.08,z);B.add(s);return s});
+ RM.rs2=[-1.65,1.65].map(x=>{const s=screw(M.steel,.17,.7);s.rotation.x=H2;s.position.set(x,-2.64,0);B.add(s);return s});
+ const c=RM.cx;c.position.set(0,-1.75,-2.0);{const o=new T.Group(),s=setScrew();o.add(conBody());c.clear();c.add(collapse(o),s)}B.add(c);{const n=new T.Group();n.add(lockNut());RM.cn=collapse(n);RM.cn.rotation.set(-H2,0,0);B.add(RM.cn)}}
+{const p=[V(LX-1.0,CL-1.6,LZ),V(LX-2.0,CL-2.0,LZ+.2),V(LX-2.6,CL-6,LZ+.6),V(LX-2.4,CL-18,LZ+1),V(LX-3.4,CL-34,LZ+.4),V(LX-2.6,CL-60,LZ+1)];RM.cord=new T.Group();RM.cord.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p),90,.17,10),MR.orange),boxM(MR.orange,1.1,.8,.8,LX-1.05,CL-1.55,LZ,.15));ROOM.add(RM.cord)}
+for(const o of[RM.L,RM.lh,RM.ld,RM.bl])o.traverse(q=>{q.castShadow=false});RM.pl=new T.PointLight(0xffe2ae,0,120,1.4);RM.pl.position.set(LX,CY-5,LZ);ROOM.add(RM.pl);
 // ferramentas
 RM.dr=drill();RM.pen=pen();RM.ts=tester();ROOM.add(RM.dr,RM.pen,RM.ts);
 const pencil=(tip)=>{const q=new T.Group();q.add(mesh(new T.CylinderGeometry(.14,.14,6,6),MR.pencil),mesh(cyl(.01,.6,6,.14),MR.bench,V(0,3.3,0)),mesh(cyl(.145,.5,16),MR.red,V(0,-3.2,0)));if(tip)q.add(tip);return q};
@@ -1600,11 +1760,44 @@ const CP=new T.CurvePath();
 const wirePath=(P,m,dx,dz)=>{const c=new T.CatmullRomCurve3(P,false,'catmullrom',.02),n=Math.round(c.getLength()*2.2),g=new T.TubeGeometry(c,n,.095,8),o=mesh(g,m);o.castShadow=false;ROOM.add(o);const N=g.index.count;return{o,c,set(f){o.visible=f>.001;g.setDrawRange(0,Math.floor(N*f/48)*48)}}};
 const flex=(n,r,m)=>{const R=7,g=new T.BufferGeometry(),P=new Float32Array((n+1)*(R+1)*3),N=new Float32Array(P.length),I=[];for(let i=0;i<n;i++)for(let j=0;j<R;j++){const a=i*(R+1)+j,b=a+R+1;I.push(a,a+1,b,a+1,b+1,b)}g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(N,3));g.setIndex(I);const o=mesh(g,m);o.castShadow=false;o.frustumCulled=false;const p=[],u=V(0,0,0),w=V(0,0,0),q=V(0,0,0),T0=V(0,0,0);for(let i=0;i<=n;i++)p.push(V(0,0,0));
  return{o,tip:p[n],dir:T0,set(pts,f,f0=0){o.visible=f>.02;if(!o.visible)return;const c=new T.CatmullRomCurve3(pts,false,'centripetal'),L=pts.length-1;for(let i=0;i<=n;i++)c.getPoint(Math.min(1,(f0+(f-f0)*i/n)/L),p[i]);u.set(.31,.52,.79).normalize();for(let i=0;i<=n;i++){T0.subVectors(p[Math.min(n,i+1)],p[Math.max(0,i-1)]);if(T0.lengthSq()<1e-9)T0.set(0,-1,0);T0.normalize();u.addScaledVector(T0,-u.dot(T0)).normalize();w.crossVectors(T0,u);for(let j=0;j<=R;j++){const a=j/R*Math.PI*2,k=(i*(R+1)+j)*3;q.copy(u).multiplyScalar(Math.cos(a)).addScaledVector(w,Math.sin(a));N[k]=q.x;N[k+1]=q.y;N[k+2]=q.z;P[k]=p[i].x+q.x*r;P[k+1]=p[i].y+q.y*r;P[k+2]=p[i].z+q.z*r}}g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true}}};
+// ---- fios da caixa da luz. Coordenadas do grupo RM.L (y=0 nas tábuas, -z para a parede) ----
+// cada fio: capa até o penúltimo ponto e cobre na ponta
+{const L=RM.L,Wr=(m,n=56)=>{const a=flex(n,m===M.cu?.05:.075,m),b=flex(10,.042,M.cu);L.add(a.o,b.o);return{set(P,f,bare=1){const e=P.length-1;if(!P.length||f<=.02){a.o.visible=b.o.visible=false;return}a.set(P,Math.min(f,bare?e-.92:e));if(bare&&f>e-.05)b.set(P,e,e-.95);else b.o.visible=false}}};
+ const cab=[-.32,.32].map(()=>{const f=flex(70,.17,MR.pvc);L.add(f.o);return f});
+ const old=[M.I,M.J,M.cu].map(m=>[0,1].map(()=>Wr(m,34))),lw=[M.I,M.J,M.cu].map(m=>Wr(m,40)),nw=[M.I,M.J,M.K,M.I].map(m=>Wr(m,80)),wp=Wr(M.J,50),gp=Wr(M.K,50);
+ const N=[[-1.0,-4.8,.8],[1.0,-4.8,.8],[0,-4.8,-.95]],OF=[[-.07,-.07],[.07,-.07],[.07,.07],[-.07,.07]],HG=[[-1.1,-.5],[1.1,-.45],[.2,-1.5],[-.1,.35]];
+ const nO=[nut(),nut(),nut(0x3a3d42)],nN=[nut(),nut(0xc92a22),nut(0xc92a22)],tO=[0,1].map(()=>{const o=mesh(lathe([[.2,.42],[.3,.3],[.315,-.1],[.3,-.42],[.255,-.46],[.2,-.4]]),MR.black);return o});nO.forEach((o,i)=>{if(i<2)o.add(tO[i]);L.add(o)});nN.forEach(o=>L.add(o));RM.nO=nO;RM.nN=nN;
+ const rt=mesh(cyl(.105,.7,16),MR.red);L.add(rt);const old3=[RM.L];L.traverse(o=>{o.castShadow=false});
+ let key='';const U=V(0,1,0);RM.lfit=(p)=>{const q=k=>p(k),low=q('low'),nwL=q('new'),pin=q('pin'),bo=q('bo'),dn=q('dn'),sh=curSeg.id==='r9_'||curSeg.id==='fin_'||curSeg.id==='r10_',o=[q('ob'),q('ow'),q('og')],s=[q('s0'),q('s1'),q('s2')],np=q('np'),str=q('str'),gpv=q('gp'),wpv=q('wp'),lx=q('lhx'),ta=q('ta'),tb=q('tb'),bz=bo*1.6;
+  const k2=[low,nwL,pin,bo,dn,...o,...s,np,str,gpv,wpv,lx,ta,tb,sh].join();if(k2===key)return;key=k2;
+  const gone=lx>.02||nwL>.5,ly=gone?-7+3*pin:-2.5-4.5*low,k=Math.min(1,(-ly-1.9)/5.1),my=y=>y>-1.9?y:-1.9+(y+1.9)*k,P=a=>a.map(c=>V(c[0],my(c[1]),c[2]));
+  const vis=sh||low>.02,G=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
+  [-1,1].forEach((d,c)=>cab[c].set([[-12.4+c*.36,-.22,60],[-12.4+c*.36,-.22,8],[-11.6,-.22,2+d*.3],[-9,-.22,d*.3],[-4.2,-.22,d*.3],[-3.0,-.6,d*.3+bz*.8],[-2.2,-1.32,d*.3+bz],[-1.2,-1.42,d*.3+bz],[-.35,-1.6,d*.36+bz],[.15,-2.0,d*.42+bz]].map(c=>V(...c)),9));
+  const at=(i,o,y)=>[N[i][0]+o[0],N[i][1]+y,N[i][2]+o[1]+bz];
+  // emendas antigas: os 2 cabos ficam sempre no lugar
+  old.forEach((l,i)=>l.forEach((w,c)=>{const d=c?1:-1,of=OF[c],e=1-(i===2?1:0);w.set(vis?P([[.0,-1.95,d*.42+bz+(i-1)*.07],[.3,-2.5,d*.46+bz+(i-1)*.1],[N[i][0]*.7+.12,-3.4,N[i][2]*.6+d*.12+bz],at(i,of,.75),at(i,of,.08),at(i,[of[0]*.4,of[1]*.4],-.6)]):[],5,1)}));
+  const T0=[[-.8,.12,0],[.8,.12,0],[0,.12,-.95]],SD=[[-1.7,.9],[1.7,.9],[.75,-1.5]];
+  lw.forEach((w,i)=>{const v=o[i],a=ss1((v-.5)/.5),dy=-lx*26,q=T0[i],sd=SD[i],of=OF[3],fr=(y,n)=>{const z=at(i,of,y),h=[sd[0]*1.05+(i===2?.4:0),-4.6-n*.55,sd[1]*1.1+bz];return G(z,h,a)};const Q=[[q[0],0,q[2]],[q[0]*1.7+(i===2?.5:0),.5,q[2]*1.2+.12],[sd[0],1.4,sd[1]]];w.set(vis&&lx<.98&&!nwL?[...Q.map(c=>V(c[0],ly+.1+c[1]+dy,c[2]+bz*0)),...P([[sd[0]*.96,-4.4,sd[1]*.97+bz],fr(.75,0),fr(.08,1),fr(-.6,2)]).map(c=>{c.y+=dy;return c})]:[],6,1)});
+  // fios novos: pendurados na ponta do eletroduto (np 0), na frente do conector (.4), dentro da caixa (1)
+  const sn=Math.sin(dn*DNA),cs=Math.cos(dn*DNA),h=ss1(np/.4),th=Math.max(0,(np-.4)/.6),lp=1-th;
+  nw.forEach((w,i)=>{const[a,b]=[[-.13,-.13],[.13,-.13],[-.13,.13],[.13,.13]][i],D=s=>[a,-1.75+b*.6-s*sn,WZ-LZ+s*cs],E=D(LZ-2.2-WZ),mz=-2.9+bz,M0=[a,-1.75+b*.6,mz],[hx,hz]=HG[i];
+   const hang=[[a*2,E[1]-.35,E[2]+.9],[a*6,E[1]-2.6,E[2]+1.8],[a*7,E[1]-6.4,E[2]+1.8]],rdy=[[a*3,E[1]-.1-1.6*lp,E[2]+.25],[a*3,E[1]*.5-.875-1.9*lp,(E[2]+mz)/2+.05],M0];
+   const mid=[0,1,2].map(j=>G(hang[j],rdy[j],h)),far=np>.4;
+   const sp=i<3?s[i]:0,ti=ss1(Math.min(1,sp/.4)),wd=i===3?ta:0;
+   let t8=[hx,-3.6,hz+bz],t9=[hx,-4.9,hz+bz],t10=[hx,-5.8,hz+bz];if(i<3){const of=OF[2];t8=G(t8,at(i,[of[0]*2,of[1]*2],.8),ti);t9=G(t9,at(i,of,.08),ti);t10=G(t10,at(i,[.03,.03],-.6),ti)}else{t8=G(t8,[-.55,-4.4,.2+bz],wd);t9=G(t9,[-.5,-6.35,.75],wd);t10=G(t10,[0,-6.86,.8],wd)}
+   const Q=[D(LZ-7-WZ),E,...mid,...(far?[[a,-1.75+b*.6,-1.7+bz],[a*2+hx*.3,-2.3,-.9+bz],t8,t9,t10]:[])];w.set(sh&&(nwL||np>0||dn>0||curSeg.id==='r9_')?(far?P(Q):Q.map(c=>V(...c))):[],far?4+th*5:4,far&&th>.98&&str>.5);
+   if(i===3){const c=far?t9:hang[1],d=far?t8:hang[2];rt.visible=sh&&(curSeg.id!=='fin_');const A=V(c[0],my(c[1]),c[2]),B=V(d[0],my(d[1]),d[2]);if(!far){const g=G(mid[1],mid[2],.5);rt.position.set(...g);rt.quaternion.setFromUnitVectors(U,V(...mid[1]).sub(V(...mid[2])).normalize());rt.visible=rt.visible&&h<.02}else{rt.visible=rt.visible&&th>.97;rt.position.copy(A).lerp(B,.35);rt.quaternion.setFromUnitVectors(U,B.sub(A).normalize())}}});
+  // pedaço verde na presilha e pedaço branco para o bocal
+  {const v=ss1(Math.min(1,s[2]/.4)),f=ss1(gpv),y=-(1-f)*14;gp.set(gpv>.02&&sh?P([[.5,-1.75,1.8],[.5,-2.45,1.78],[.45,-3.2,1.45]].map(c=>[c[0],c[1]+y,c[2]+bz]).concat([G([.5,-4.4+y,.9+bz],[.62,-3.9,-.3+bz],v),G([.5,-5.3+y,.6+bz],at(2,[-.1,.12],.85),v),G([.45,-6.0+y,.5+bz],at(2,OF[3],.08),v),G([.42,-6.7+y,.45+bz],at(2,[-.03,.03],-.6),v)]).reverse()):[],6,1);
+   const g=ss1(Math.min(1,wpv)),yy=-(1-g)*14;wp.set(wpv>.02&&sh?P([at(1,[-.03,-.03],-.6),at(1,OF[3],.08),at(1,[-.12,.14],.7),[1.62,-4.5,.2+bz],G([1.65,-5.6,-.1+bz],[1.3,-6.0,-.75],tb),G([1.6,-6.4,-.15+bz],[.6,-6.45,-1.05],tb),G([1.55,-7.1,-.15+bz],[0,-6.86,-.8],tb)].map(c=>[c[0],c[1]+yy,c[2]])).reverse():[],6,1)}
+  const tilt=i=>(1-k)*1.75*(i===2?-1:1),pn=(n,i,v,away)=>{n.position.set(N[i][0],my(N[i][1]),N[i][2]+bz);n.rotation.set(tilt(i),0,0);if(away){const u=ss1(v/.45),w=ss1((v-.35)/.65);n.position.y-=u*1.2+w*16;n.position.x+=w*(i===0?-5:5);n.rotation.y=-u*9}else{const u=1-ss1((v-.35)/.65);n.position.y-=Math.min(1.1,u*2.2)+Math.max(0,u-.5)*30;n.rotation.y=-Math.min(1,u*2)*9}};
+  nO.forEach((n,i)=>{n.visible=vis&&o[i]<.995;pn(n,i,o[i],true)});nN.forEach((n,i)=>{n.visible=sh&&s[i]>.35;pn(n,i,s[i],false)});
+  RM.LB.position.z=bz}}
 RM.hd=mesh(lathe([[0,-.9],[.2,-.9],[.24,-.8],[.22,.05],[.1,.35],[0,.4]]),MR.black);RM.hd.castShadow=false;ROOM.add(RM.hd);
 {const O=[[-.13,-.13],[.13,-.13],[-.13,.13],[.13,.13]],K=[M.I,M.J,M.K,M.I],mx=(A,B,f)=>A.map((v,i)=>v+(B[i]-v)*f);
  // l1, l2: 1 = fio puxado para fora da curva, 0 = fio esticado por dentro
  const SPL=(k,n)=>n>2?[-19+k*3,FY+2.7,13]:n>1?[SX-40+k*3,FY+2.7,13]:[LX-4.5+k*3,FY+2.7,LZ+5];
- RM.lp=(k,l1,l2)=>{const[a,b]=O[k],e=a*2.2,g=b*2.2;return[[LX-4.5+k*3,FY+4.7,LZ+5.6],[LX+a*5,CY-7,LZ-1.8+b*3],[LX+a*3,CY-3,LZ-2.2+b*2],[LX+a*1.5,CY-.7,LZ-2.9+b],[LX+a,CY+b*.6,LZ-4.4],[LX+a,CY+b*.6,WZ+1.7],
+ RM.lp=(k,l1,l2,dn=0)=>{const[a,b]=O[k],e=a*2.2,g=b*2.2,sn=Math.sin(dn*DNA),cs=Math.cos(dn*DNA),D=s=>[LX+a,CY+b*.6-s*sn,WZ+s*cs],E=D(LZ-2.2-WZ);return[[LX-4.5+k*3,FY+4.7,LZ+5.6],[LX+a*7,E[1]-6.4,E[2]+1.8],[LX+a*6,E[1]-2.6,E[2]+1.8],[LX+a*2,E[1]-.35,E[2]+.9],D(LZ-3.4-WZ),D(1.7),
   mx([LX+a,CY+b*.6,WZ+.75],[LX+.25+a*.6,CY+b*.8,WZ-.12],l1),mx([LX+a-.03,CY+b*.6,WZ+.4],[LX+3.3,CY-1.4+g*.5,WZ+2.0+e*.4],l1),mx([LX+a-.12,CY+b*.6,WZ+.2],[LX+3.4+e*.6,CY-5.6+g,WZ+4.6],l1),mx([LX+a*.5-.3,CY+b*.6,WZ+.06+b*.5],[LX+1.7,CY-2.6+g*.5,WZ+2.2+e*.4],l1),mx([LX-.6,CY+a*.6,WZ+b],[LX+.35,CY+a*.8,WZ-.16+b*.4],l1),
   [LX-1.7,CY+a*.6,WZ+b],[SX+1.7,CY+a*.6,WZ+b],
   mx([SX+.7,CY+a*.6,WZ+b],[SX-.3,CY+.12+a*.4,WZ+b],l2),mx([SX+.35,CY-.03+a*.5,WZ+b],[SX-1.5,CY-1.3+g*.6,WZ+2.2+e*.4],l2),mx([SX+.12+a*.5,CY-.15,WZ+b],[SX-1.3+e*.5,CY-6.4+g,WZ+4.0],l2),mx([SX+a*.8,CY-.4,WZ+b],[SX-1.0,CY-3.4+g*.6,WZ+2.3+e*.4],l2),mx([SX+a,CY-.75,WZ+b],[SX-.22+a*.4,CY+.2,WZ+b],l2),
@@ -1616,7 +1809,7 @@ RM.hd=mesh(lathe([[0,-.9],[.2,-.9],[.24,-.8],[.22,.05],[.1,.35],[0,.4]]),MR.blac
  RM.w1=O.map((_,k)=>{const f=flex(170,.095,K[k]);ROOM.add(f.o);return f});RM.sq=[0,1,2,3].map(k=>{const g=new T.Group();g.add(mesh(lathe([[.6,-1.2],[2.7,-1.2],[2.7,-1.05],[1.9,-1],[1.9,1],[2.7,1.05],[2.7,1.2],[.6,1.2],[.6,-1.2]]),K[k]));for(let i=0;i<9;i++)g.add(mesh(new T.TorusGeometry(1.95,.12,8,48),K[k],V(0,-.92+i*.23,0),[H2,0,0]));g.rotation.z=H2;const w=new T.Group();w.add(g);const c=collapse(w);ROOM.add(c);return c});
  RM.spl=SPL;const mk2=()=>[0,1,2].map(k=>{const f=flex(130,.095,K[k]);ROOM.add(f.o);return f});RM.w2=mk2();RM.w3=mk2();const sp0=k=>{const q=SPL(k,3);return V(q[0],q[1]+2,q[2]+.6)};
  const ab=k=>{const[a,b]=O[k];return[V(-.8+k*1.1,-3.2,4.3),V(-.7+k,-1,3.9),V(.9,a*2,1.7),V(2,a,WZ+b),V(BX0-2,a,WZ+b),V(BX0-.9,a*2,1.7),V(BX0-1+k,.2,3.4),V(BX0-1.1+k*1.1,-.8,4.4),V(BX0-1.1+k*1.1,-3.2,4.6)]};RM.d3=[0,1,2].map(k=>[sp0(k),...ab(k)])}
-{const t=(p)=>{const o=mesh(new T.CylinderGeometry(.13,.13,1,16),MR.red,p);o.castShadow=false;ROOM.add(o);return o};RM.tp=[t(V(SX+1.2,SY-2.3,4.78)),t(V(LX+.62,CY-6.2,LZ-1.43))]}
+{const t=(p)=>{const o=mesh(new T.CylinderGeometry(.13,.13,1,16),MR.red,p);o.castShadow=false;ROOM.add(o);return o};RM.tp=[t(V(SX+1.2,SY-2.3,4.78)),t(V(LX+.13*6.6,CY-8.29-4.4,LZ-.95))]}
 // peças prontas para os testes
 const dev=(m,x,y,cv)=>{const g=new T.Group();for(const[o,dx]of m){const q=new T.Group();q.add(o);q.rotation.y=Math.PI;q.position.set(dx,0,1.6);g.add(q)}const c=cv;c.position.z=2.14;g.add(c);for(const[px,py]of[[-EAR[0],EAR[1]],[EAR[0],-EAR[1]]])g.add(sScrew(px,py,2.22,M.steel,.17));const o=collapse(g);o.position.set(x,y,0);ROOM.add(o);return o};
 RM.dA=dev([[gfci(),0]],0,0,cover());RM.dB=dev([[gfci(false),-.906],[plain(),.906]],BX0,0,cover2());RM.dS=dev([[smart(),0]],SX,SY,cover());
@@ -1666,6 +1859,7 @@ const BEN=RM.ben=new T.Group();{const g=new T.Group(),t=uvS(boxM(MR.bench,90,1.5
    h.add(collapse(q));h.position.y=PV;return h},g=new T.Group();const a=mk(1),b=mk(-1),pv=new T.Group();pv.add(mesh(cyl(.17,.6,32),M.steel,V(0,PV,0),[H2,0,0]),mesh(cyl(.075,.612,24),M.dark,V(0,PV,0),[H2,0,0]));g.add(a,b,collapse(pv));RM.pl2=g;RM.jaw=[a,b];BEN.add(g)}
  const mb=(x,op)=>{const w=new T.Group();w.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(1,0,0),V(0,0,-1),V(0,1,0)));w.position.x=x;mkBox(0,0,op,w);BEN.add(w);return w};RM.m1=mb(-15,'lr');RM.m2=mb(13,'l');
  const tp=RM.tm=new T.Group();tp.add(boxM(MR.yellow,2.6,2.6,1.2,1.3,1.3,0,.35));BEN.add(tp);RM.bld=boxM(MR.yellow,1,.05,.7,0,0,0);BEN.add(RM.bld);RM.kn=mesh(cyl(.01,1.2,6),MR.black)}
+{const g=new T.Group();[[M.J,-.7],[M.K,.7]].forEach(([m,z])=>{g.add(mesh(cyl(.095,4.5,20),m,V(0,.1,z),[0,0,H2]));for(const s of[-1,1])g.add(mesh(cyl(.045,.75,14),M.cu,V(s*2.62,.1,z),[0,0,H2]))});g.position.x=8;BEN.add(g);RM.pg=g}
 BEN.position.set(400,0,0);ROOM.add(BEN);
 RM.dim=(()=>{const g=new T.Group(),m=REDB,a=mesh(new T.BoxGeometry(1,.09,.09),m),b=mesh(new T.BoxGeometry(.09,1.4,.09),m),c=b.clone();g.add(a,b,c);g.traverse(o=>o.castShadow=false);BEN.add(g);return{g,set(x0,x1,y,z,f){g.visible=f>.01;const e=x0+(x1-x0)*f;a.scale.x=e-x0;a.position.set((x0+e)/2,y,z);b.position.set(x0,y,z);c.position.set(e,y,z)}}})();
 // ===================== movimento da sala =====================
@@ -1673,14 +1867,14 @@ RM.dim=(()=>{const g=new T.Group(),m=REDB,a=mesh(new T.BoxGeometry(1,.09,.09),m)
 const fly=(o,v,b,f,a)=>{o.visible=v>.001;const s=a?.6:1,k=1-(a?ss1(v/s):v),l=ss1((k-.3)/.7),e=a?1-ss1((v-s)/(1-s)):0;o.position.set(b.x+f.x*l,b.y+f.y*l,b.z+f.z*k);if(a)o.position.addScaledVector(a,e)};
 const seq=(v,a,b)=>ss1((v-a)/(b-a));
 const Zp=V(0,0,1);RM.b0=new Map();for(const o of[RM.A,RM.S,RM.B,...RM.p,RM.e1,RM.e2,RM.e3,RM.pic,RM.dA,RM.dB,RM.dS,RM.lh,RM.ld,RM.bl,RM.cord])RM.b0.set(o,o.position.clone());
-const LPAN={p:[-440,30,70],t:[-388,-3,0],b:[-40,40,28,-28],f:160,n:.04};let lgt='';const _x=V(0,0,0),_y=V(0,0,0),_z=V(0,0,0),_c=V(0,0,0);
+const _Q=new T.Quaternion();const LPAN={p:[-440,30,70],t:[-388,-3,0],b:[-40,40,28,-28],f:160,n:.04};let lgt='';const _x=V(0,0,0),_y=V(0,0,0),_z=V(0,0,0),_c=V(0,0,0);
 // sombra: a caixa de sombra acompanha o que a câmera mostra, com passo fixo para não tremer
 function roomLight(l,s){_z.set(l.p[0]-l.t[0],l.p[1]-l.t[1],l.p[2]-l.t[2]).normalize();const q=Math.max(s.w,s.h*1.25)*.85+3,R0=Math.min(95,Math.pow(2,Math.ceil(Math.log2(q)*2)/2)),px=2*R0/2048;_x.set(0,1,0).cross(_z).normalize();_y.crossVectors(_z,_x);_c.set(...s.t);const a=Math.round(_c.dot(_x)/px/8)*px*8,b=Math.round(_c.dot(_y)/px/8)*px*8,d=Math.round(_c.dot(_z)/4)*4,k=[R0,a,b,d].join();if(k===lgt&&lastSig!=='')return;lgt=k;_c.copy(_x).multiplyScalar(a).addScaledVector(_y,b).addScaledVector(_z,d);key.target.position.copy(_c);key.position.copy(_c).addScaledVector(_z,130);Object.assign(key.shadow.camera,{left:-R0*1.25,right:R0*1.25,top:R0,bottom:-R0,near:1,far:260});key.shadow.camera.updateProjectionMatrix();key.shadow.normalBias=Math.max(.012,px*1.4);R.shadowMap.needsUpdate=true}
 
 let bigR=null;function roomApply(p,t){roomApply0(p,t);const q=shotAt(t),bg=curSeg.id==='fin_'||q.w>108&&Math.abs(q.t[0])<200;if(bg!==bigR){bigR=bg;finRoom(bg)} // sala comprida só nos planos abertos
  if(curSeg.id==='fin_')finX(p('xr'))}
-function roomApply0(p,t){const id=curSeg.id,lq=curSeg.id==='r5_'&&shotAt(t).t[0]>200?LBEN:(curSeg.id==='r1_'||curSeg.id==='r10_')&&shotAt(t).t[0]<-200?LPAN:curSeg.light;roomLight(lq,shotAt(t));const set=(o,v,d,a)=>fly(o,v,RM.b0.get(o),d,a),n=id;
- ROOM.visible=true;const wall=!(n==='r3_');PAN.visible=n==='r1_'||n==='r10_';for(const s of[RA,RB,RC])if(!s.grp.position.equals(AX)&&n!=='fin_')s.grp.position.set(0,0,0);BEN.visible=n==='r3_'||(n==='r5_'&&shotAt(t).t[0]>200);
+function roomApply0(p,t){const id=curSeg.id,lq=(curSeg.id==='r5_'||curSeg.id==='r9_')&&shotAt(t).t[0]>200?LBEN:(curSeg.id==='r1_'||curSeg.id==='r9_'||curSeg.id==='r10_')&&shotAt(t).t[0]<-200?LPAN:curSeg.light;roomLight(lq,shotAt(t));const set=(o,v,d,a)=>fly(o,v,RM.b0.get(o),d,a),n=id;
+ ROOM.visible=true;const wall=!(n==='r3_');PAN.visible=n==='r1_'||n==='r9_'||n==='r10_';for(const s of[RA,RB,RC])if(!s.grp.position.equals(AX)&&n!=='fin_')s.grp.position.set(0,0,0);BEN.visible=n==='r3_'||((n==='r5_'||n==='r9_')&&shotAt(t).t[0]>200);
  RM.oA.visible=p('oA')>.01;RM.oA.scale.setScalar(1.6-.6*p.v);RM.oS.visible=p('oS')>.01;RM.oS.scale.setScalar(1.6-.6*p.v);RM.oB.visible=p('oB')>.01;RM.oB.scale.setScalar(1.6-.6*p.v);
  RM.led.userData.set(p('led'));RM.ln.userData.set(p('ln'));RM.lv.userData.set(p('lv'));RM.lw.userData.set(p('lw'));RM.r1.userData.set(p('r1'));RM.r2.userData.set(p('r2'));RM.r3.userData.set(p('r3'));{const v=p('dm');RM.dm.userData.set(v);RM.dt.forEach((o,i)=>o.visible=v>(i?.98:.01))}
  {const v=p('noT');RM.T.children.forEach(o=>o.material.emissive.setRGB(.17+v*.6,.175*(1-v)+v*.05,.175*(1-v)+v*.03));RM.win.material.opacity=p('noW')*.55;RM.win.visible=p.v>.01}
@@ -1692,12 +1886,20 @@ function roomApply0(p,t){const id=curSeg.id,lq=curSeg.id==='r5_'&&shotAt(t).t[0]
  {const v=p('pk');RM.pk.visible=v>.001;const k=1-v,l=ss1((k-.35)/.65);RM.pk.position.set(p('pkx')+7*l,p('pky')-6*l,.04+k*9)}
  // canos: cada um chega de fora do quadro e entra reto no encaixe
  const pv=['pa','pb','pc','pd','pe','px','pf'].map(p),F=[[V(8,-16,12),V(0,1.6,0)],[V(64,0,0)],[V(6,-26,12),V(0,1.5,0)],[V(6,-22,12),V(1.5,0,0)],[V(0,-30,0),V(0,0,1.5)],[V(0,0,0)],[V(0,-16,16),V(-1.6,0,0)]];RM.p.forEach((o,i)=>i===1?(o.visible=pv[1]>.001,o.position.copy(RM.b0.get(o)).x+=(1-pv[1])*64):set(o,pv[i],...F[i]));PX.opacity=1-p('xr')*.78;PX.depthWrite=p.v<.5;
- RM.cx.visible=pv[5]>.5;set(RM.e1,p('e1'),V(8,-16,12),V(1.5,0,0));set(RM.e2,p('e2'),V(-6,-20,12),V(0,1.3,0));set(RM.e3,p('e3'),V(-9,-9,12),V(-1.5,0,0));
+ set(RM.e1,p('e1'),V(8,-16,12),V(1.5,0,0));{const a=p('dn')*DNA;for(const o of[RM.e1,RM.p[4]]){const q0=o.userData.q0||(o.userData.q0=o.quaternion.clone());o.quaternion.copy(_Q.setFromAxisAngle(_x.set(1,0,0),a)).multiply(q0);const y=o.position.y-CY,z=o.position.z-WZ;o.position.y=CY+y*Math.cos(a)-z*Math.sin(a);o.position.z=WZ+y*Math.sin(a)+z*Math.cos(a)}}set(RM.e2,p('e2'),V(-6,-20,12),V(0,1.3,0));set(RM.e3,p('e3'),V(-9,-9,12),V(-1.5,0,0));
  for(const[o,k]of[[RM.e1,'l1'],[RM.e2,'l2'],[RM.e3,'l3']]){const v=p(k),l=o.userData.lid,q=o.userData.q||(o.updateMatrixWorld(true),o.userData.q=l.parent.getWorldQuaternion(new T.Quaternion()).invert()),a=seq(v,0,.35),b=seq(v,.3,1);l.visible=v<.995;if(k==='l1')_c.set(.5*a+5*b,-2*b*(1-b)-9*b*b,1.0*Math.min(1,b*3)-.3*a+9*b);else if(k==='l2')_c.set(-.45*a-1.5*b,.1*a-12*b,12*b);else _c.set(-.9*a-7*b,-.9*a-6*b,9*b);l.position.copy(_c.applyQuaternion(q))}
  RM.jst.forEach((o,i)=>{const v=p('j'+i);o.visible=v>.001;o.position.copy(o.userData.b).y-=(1-v)*22});RM.hq.visible=p('hq')>.5;RM.shm.forEach((o,i)=>{const v=p('q'+i),x=o.userData.x||(o.userData.x=V(1,0,0).applyQuaternion(o.quaternion));o.visible=v>.001;o.position.copy(o.userData.b).addScaledVector(x,(1-v)*14)});RM.bst.forEach((o,i)=>fly(o,p('k'+i),o.userData.b,V(6,-14,14)));
  // luz
- {const v=p('lamp'),nw=p('new');RM.lh.visible=nw<.5;RM.ld.visible=nw>.5;const d=p('low');RM.lh.position.copy(RM.b0.get(RM.lh)).add(V(0,-d*3.0,0));RM.old.visible=d>.02;RM.old.scale.set(1,(1+2*d)/3,1);RM.ld.position.copy(RM.lh.position);set(RM.bl,1,V(0,0,0));const q=p('bulb');RM.bl.visible=q<.995;RM.bl.position.y-=q<.45?q/.45*.7:.7+Math.pow((q-.45)/.55,2)*22;RM.bl.rotation.y=q*12;const c=p('cord');RM.cord.visible=c<.995;RM.cord.position.set(-2*seq(c,0,.3)-60*Math.pow(Math.max(0,(c-.25)/.75),2),0,0);MR.bulb.emissiveIntensity=v*1.5;RM.pl.intensity=v*260}
- {const f=p('w1'),a=p('o1'),b=p('o2'),f0=p('c01');const wk=[f,a,b,f0].join();if(f>.02){if(wk!==RM.wk)RM.w1.forEach((w,k)=>w.set(RM.lp(k,a,b),f,f0));RM.wk=wk;RM.w1.forEach(w=>w.o.visible=true)}else RM.w1.forEach(w=>w.o.visible=false);RM.w2.forEach((w,k)=>w.set(p('w2')>.02?RM.lq(k,p('o3')):[],p('w2'),p('c02')));RM.w3.forEach((w,k)=>w.set(RM.d3[k],p('w3'),p('c03')));
+ {const v=p('lamp'),nw=p('new');RM.lh.visible=nw<.5;RM.ld.visible=nw>.5;const d=p('low');RM.lh.position.copy(RM.b0.get(RM.lh)).add(V(0,-d*4.5,0));{const v=p('lhx');RM.lh.position.y-=v*26;RM.lh.visible=nw<.02&&v<.98;RM.ld.visible=nw>.02;RM.ld.position.set(LX,TY0-7+3*p('pin')-(1-ss1(nw))*18,LZ)}set(RM.bl,1,V(0,0,0));const q=p('bulb');RM.bl.visible=q<.995;if(nw>.02)RM.bl.position.copy(RM.ld.position);else RM.bl.position.copy(RM.lh.position);RM.bl.position.y-=q<.45?q/.45*.7:.7+Math.pow((q-.45)/.55,2)*22;RM.bl.rotation.y=q*12;const c=p('cord');RM.cord.visible=c<.995;RM.cord.position.set(-2*seq(c,0,.3)-60*Math.pow(Math.max(0,(c-.25)/.75),2),0,0);MR.bulb.emissiveIntensity=v*1.5;RM.pl.intensity=v*260}
+ {const hid=n==='r1_'||n==='r9_';RM.wp.visible=RM.gp.visible=RM.T.visible=!hid}
+ // caixa da luz: disco, conector, porca, parafusos do fundo, anel, presilha
+ {const kt=p('lkt'),ko=p('lko');RM.kd2.visible=ko<.995;RM.kd2.position.set(0,-1.75-ss1(ko)*18,-1.96-.25*kt+.9*ss1(ko*2)-ko*2);RM.kd2.rotation.set(kt*.55,Math.PI,0);
+  let v=p('lcx');RM.cx.visible=v>.002;let k=1-ss1(v/.55),e=1-ss1((v-.45)/.55);RM.cx.position.set(-9*k,-1.75-9*k,-2.0-e*1.5-1.5*k);
+  v=p('lcn');RM.cn.visible=v>.002;k=1-ss1(v/.5);e=1-ss1((v-.45)/.55);RM.cn.position.set(0,-1.75-14*k,-1.955+e*.55+k*.6);RM.cn.rotation.set(-H2,0,0);RM.cn.rotateY(e*14);
+  v=p('bs');RM.bs2.forEach((s,i)=>{const u=ss1(Math.max(0,Math.min(1,v*1.6-i*.6)));s.position.y=-1.08-u*.9-Math.max(0,u-.6)*0;s.rotation.z=u*22;s.visible=v<.999});
+  v=p('rg');RM.X2.visible=v>.002;RM.X2.position.y=-2.5-(1-v)*16;v=p('rs');RM.rs2.forEach((s,i)=>{const u=ss1(Math.max(0,Math.min(1,v*1.7-i*.7)));s.visible=u>.002;s.position.y=-2.74-(1-u)*.65-Math.max(0,.3-u)*40;s.rotation.z=u*22});
+  v=p('cl');RM.cl.visible=v>.002;RM.cl.position.y=-2.44-(1-v)*14;RM.lfit(p)}
+ {const f=p('w1'),a=p('o1'),b=p('o2'),f0=p('c01');const dn=p('dn'),wk=[f,a,b,f0,dn].join();if(f>.02){if(wk!==RM.wk)RM.w1.forEach((w,k)=>w.set(RM.lp(k,a,b,dn),f,f0));RM.wk=wk;RM.w1.forEach(w=>w.o.visible=true)}else RM.w1.forEach(w=>w.o.visible=false);RM.w2.forEach((w,k)=>w.set(p('w2')>.02?RM.lq(k,p('o3')):[],p('w2'),p('c02')));RM.w3.forEach((w,k)=>w.set(RM.d3[k],p('w3'),p('c03')));
   const h=Math.round(p('hd')),G=[null,RM.w1,RM.w2,RM.w3][h];RM.hd.visible=!!G;if(G){_c.set(0,0,0);G.forEach(w=>_c.addScaledVector(w.tip,1/G.length));RM.hd.position.copy(_c);RM.hd.quaternion.setFromUnitVectors(_x.set(0,1,0),G[0].dir)}
   const n=Math.round(p('spn'));RM.sq.forEach((o,k)=>{o.visible=n>0&&(k<3||n===1);if(o.visible)o.position.set(...RM.spl(k,n))});RM.tp[0].visible=f>22.9&&h!==1;RM.tp[1].visible=p('rt')>.5}
  // furadeira
@@ -1713,7 +1915,7 @@ function roomApply0(p,t){const id=curSeg.id,lq=curSeg.id==='r5_'&&shotAt(t).t[0]
 for(const[o,k]of[[RM.pm,'pm'],[RM.pe,'pe2']]){o.g.visible=id==='r10_';if(o.g.visible)o.set(p(k))}
  {const v=p('ps');RM.tb.visible=RM.ps.g.visible=v>.001;if(v>.001){const a=(1-seq(v,0,.5))*-75;RM.tb.position.x=a;RM.ps.g.position.x=a;RM.ps.set(seq(v,.5,1))}}
  // bancada
- if(BEN.visible){const cw=id==='r5_',jn=p('jn');RM.bw.forEach((w,k)=>{const z=[-.9,-.3,.3,.9][k],q=[[-.1,-.1],[.1,-.1],[-.1,.1],[.1,.1]][k],zz=z*(1-jn)+q[1]*jn,yy=.1+(q[0]+.1)*jn,e=[3.2,2.2,1.2,.2][k],st=p('st'),x=4*(1-st)+e*st;if(cw)w.set([V(-60,.1,z*3),V(-16,.1,z*2.2),V(-8,.1,z*1.3),V(-4,.1+(yy-.1)*.4,z*.95*(1-jn)+zz*jn),V(-1,yy,zz),V(x,yy,zz)],5);else w.o.visible=false});RM.bt5.visible=cw&&p('rb')>.01;RM.bt5.scale.y=Math.max(.01,p('rb'));RM.bt5.position.set(-4,.1+(jn*(.2))*.4,.855*(1-jn)+.1*jn);const jt=p('jt');RM.bj.visible=cw&&jt>.01;RM.bj.position.set(3.35,.2,0);RM.bj.scale.set(1,Math.max(.01,jt),1);const y=RM.by,cut=p('cut'),k=p('sep'),as=p('as');
+ RM.pg.visible=id==='r9_';if(BEN.visible){const cw=id==='r5_',jn=p('jn');RM.bw.forEach((w,k)=>{const z=[-.9,-.3,.3,.9][k],q=[[-.1,-.1],[.1,-.1],[-.1,.1],[.1,.1]][k],zz=z*(1-jn)+q[1]*jn,yy=.1+(q[0]+.1)*jn,e=[3.2,2.2,1.2,.2][k],st=p('st'),x=4*(1-st)+e*st;if(cw)w.set([V(-60,.1,z*3),V(-16,.1,z*2.2),V(-8,.1,z*1.3),V(-4,.1+(yy-.1)*.4,z*.95*(1-jn)+zz*jn),V(-1,yy,zz),V(x,yy,zz)],5);else w.o.visible=false});RM.bt5.visible=cw&&p('rb')>.01;RM.bt5.scale.y=Math.max(.01,p('rb'));RM.bt5.position.set(-4,.1+(jn*(.2))*.4,.855*(1-jn)+.1*jn);const jt=p('jt');RM.bj.visible=cw&&jt>.01;RM.bj.position.set(3.35,.2,0);RM.bj.scale.set(1,Math.max(.01,jt),1);const y=RM.by,cut=p('cut'),k=p('sep'),as=p('as');
   RM.c1.visible=p('c0')>.01;RM.c2.visible=RM.c1.visible;const L=(1-seq(p.v,.35,1))*46;RM.blk.visible=p.v>.001;RM.blk.position.z=(1-seq(p.v,0,.4))*34;RM.c1.position.set(-9-L,y,0);RM.c2.position.set(9+k*9-L-as*k*9,y,0);
   const w=p('tw');RM.tw.visible=w>.01&&p('to')<.99;RM.tw.scale.set(1,Math.max(.01,w),1);RM.tw.scale.y=w;{const f=p('to');RM.tw.position.set(1.62+(f>0?.6*ss1(f*3):0)+9*f*f,y+7*f*f,12*f*f)}
   const s=p('saw');RM.saw.visible=s>.001;RM.saw.rotation.set(0,H2,0);RM.saw.position.set(2.02,y+.62-cut*.95+(1-s)*13,Math.sin(p('sw')*Math.PI*2)*2.4+1);
@@ -1735,13 +1937,13 @@ for(const[o,k]of[[RM.pm,'pm'],[RM.pe,'pe2']]){o.g.visible=id==='r10_';if(o.g.vis
    if(g1>.001){const th=.5*kt+Math.sin(p('gw')*Math.PI*2)*.32*(1-ko),in_=1-seq(g1,0,.72),d=.5+in_*13;RM.pl2.rotation.set(0,0,th);RM.pl2.position.set(1.935-Math.sin(th)*d-ko*5,.622+Math.cos(th)*d+ko*13,0);jw(.2*(1-seq(g1,.72,1)));RM.kd.rotation.x=th;RM.kd.position.set(0,1.935-ko*5,.622+ko*13)}
    else if(g2>.001){RM.pl2.rotation.set(-.25+.5*p('tg'),H2,0);RM.pl2.position.set(1.7,1.0+(1-seq(g2,0,.75))*13,0);jw(.36-.075*seq(g2,.75,1))}}}}
 // cartões 3D
-const RMODEL={A:()=>{const g=new T.Group();g.add(mesh(lathe([[.31,-3],[.353,-3],[.353,3],[.31,3]]),M.emt,null,[0,0,1.2]));return[g,-24,16]},B:()=>{const c=coupling();c.rotation.z=1.2;const g=new T.Group();g.add(c);return[g,-24,14]},C:()=>{const g=new T.Group(),c=conduit(.92);c.rotation.z=1.1;g.add(c);return[g,-26,16]},D:()=>[pullElbow(),-28,18],E:()=>{const g=new T.Group(),s=strap();s.rotation.z=.5;g.add(s);return[g,-18,40]},N:()=>[thr(.2,1.25,true),-62,16],AF:()=>[thr(.2,2.25,true),-62,19],AG:()=>[boxM(MR.bench,2,1.5,.75,0,0,0,.02),-30,16],P:()=>[thr(.17,.75,false),-62,16],R:()=>[tester(),-28,14],S:()=>{const g=new T.Group(),q=pen();q.userData.l.visible=false;q.rotation.z=.6;g.add(q);return[g,-24,12]},AD:()=>{const g=new T.Group(),l=lampholder(false);l.rotation.x=Math.PI;g.add(l);return[g,-24,28]}};
+const RMODEL={A:()=>{const g=new T.Group();g.add(mesh(lathe([[.31,-3],[.353,-3],[.353,3],[.31,3]]),M.emt,null,[0,0,1.2]));return[g,-24,16]},B:()=>{const c=coupling();c.rotation.z=1.2;const g=new T.Group();g.add(c);return[g,-24,14]},C:()=>{const g=new T.Group(),c=conduit(.92);c.rotation.z=1.1;g.add(c);return[g,-26,16]},D:()=>[pullElbow(),-28,18],E:()=>{const g=new T.Group(),s=strap();s.rotation.z=.5;g.add(s);return[g,-18,40]},N:()=>[thr(.2,1.25,true),-62,16],AF:()=>[thr(.2,2.25,true),-62,19],AM:()=>[thr(.17,2.25,false),-62,19],AL:()=>[thr(.17,.75,false),-62,16],AI:()=>{const g=new T.Group();g.add(octRing());return[g,-28,-30]},AJ:()=>{const g=new T.Group();g.add(gclip());return[g,-50,16]},AK:()=>{const g=new T.Group();g.add(mesh(lathe([[0,.05],[.45,.05],[.56,.02],[.58,-.02],[0,-.02]]),M.zinc),mesh(lathe([[.38,-.02],[.42,-.02],[.4,-.3],[.36,-.3]]),M.zinc));return[g,-28,24]},AG:()=>[boxM(MR.bench,2,1.5,.75,0,0,0,.02),-30,16],P:()=>[thr(.17,.75,false),-62,16],R:()=>[tester(),-28,14],S:()=>{const g=new T.Group(),q=pen();q.userData.l.visible=false;q.rotation.z=.6;g.add(q);return[g,-24,12]},AD:()=>{const g=new T.Group(),l=lampholder(false);l.rotation.x=Math.PI;g.add(l);return[g,-24,28]}};
 // ===================== CAPÍTULOS DA SALA =====================
 const LROOM={p:[-70,62,120],t:[0,8,0],b:[-85,85,62,-52],f:260,n:.12},LCEIL={p:[-60,2,110],t:[-40,44,24],b:[-45,45,45,-45],f:220,n:.1};
 const rsh=(t,y,p,w,h)=>sh(t,y,p,w,h,1);
 const WIDE=rsh([-6,6,4],-8,3,205,130);
 const LBEN={p:[380,40,40],t:[400,0,0],b:[-30,30,20,-20],f:120,n:.04};
-const DONE={cord:1,ts1:1,A:1,S:1,B:1,h00:1,h01:1,h10:1,h11:1,h20:1,h21:1,pic:1,pf:1,e3:1,pa:1,pb:1,pc:1,pd:1,pe:1,e1:1,e2:1,j0:1,j1:1,j2:1,k0:1,k1:1,k2:1,k3:1,k4:1,k5:1,k6:1,q0:1,q1:1,q2:1,q3:1,q4:1,q5:1,q6:1};
+const DONE={cord:1,ts1:1,A:1,S:1,B:1,h00:1,h01:1,h10:1,h11:1,h20:1,h21:1,pic:1,pf:1,e3:1,pa:1,pb:1,pc:1,pd:1,pe:1,e1:1,e2:1,dn:1,k0:1,k1:1,k2:1,k3:1,k4:1,k5:1,k6:1,q0:1,q1:1,q2:1,q3:1,q4:1,q5:1,q6:1};
 const pt3=(x,y,z)=>o=>o.set(x,y,z);
 const UP=(x,z,w,h)=>rsh([x,TY0-5,z],-14,-46,w,h);
 const R2=[{pt:'Marcando as tomadas',en:'Marking the outlets',wr:['Não raspe a tinta do cano nem da parede.','Do not scrape the paint on the pipe or on the wall.'],ck:['Olhe o cano deitado perto da marca do modem. Se ele ocupar o lugar da caixa, pare e envie uma foto.','Look at the horizontal pipe near the modem mark. If it takes the place of the box, stop and send a photo.'],m:[
@@ -1777,7 +1979,7 @@ const R3=[{pt:'Colocando os conectores',en:'Installing the connectors',wr:['Se o
  {d:4.8,pt:'Rosqueie a porca dele por dentro da caixa.',en:'Screw its nut on from inside the box.',s:rsh([401.2,1.2,0],-34,38,8,6),tr:[['n5',1,.4,4]]},
  {d:5,pt:'Aperte a porca com o alicate até o {C} não girar.',en:'Tighten the nut with the pliers until the {C} does not turn.',s:rsh([401.2,2.4,0],-34,30,14,10.4),tr:[['g2',1,.2,1.5],['tg',1,1.7,3.6],['g2',0,3.8,4.8]]},
  {d:6,pt:'Faça o mesmo nos outros furos da lista.',en:'Do the same on the other holes in the list.',s:rsh([399.6,1,1],-30,30,14,10),tr:[['k2',1,.3,1.6],['c6',1,1.5,3.4],['n6',1,3.2,5.4]]}]},
-{pt:'Medindo cada trecho',en:'Measuring each section',wr:['Não corte o trecho 6 ainda. O comprimento dele depende de como a caixa da luz vai receber o eletroduto (capítulo 9).','Do not cut section 6 yet. Its length depends on how the light box will receive the conduit (chapter 9).'],nt:['Corte os trechos nesta ordem.|1: da caixa do escritório até a {D} de baixo.|2: da {D} de baixo até a caixa do interruptor.|3: da caixa do escritório até a do modem.|4: da caixa do interruptor até a {D} do teto.|5: da {D} do teto até a outra {D}, por cima do cano de PVC.|6: dessa {D} até a luz.|O comprimento de cada corte sai das medidas do capítulo 2.','Cut the sections in this order.|1: from the office box to the bottom {D}.|2: from the bottom {D} to the switch box.|3: from the office box to the modem box.|4: from the switch box to the ceiling {D}.|5: from the ceiling {D} to the other {D}, above the PVC pipe.|6: from that {D} to the light.|The length of each cut comes from the measurements in chapter 2.'],m:[
+{pt:'Medindo cada trecho',en:'Measuring each section',nt:['Corte os trechos nesta ordem.|1: da caixa do escritório até a {D} de baixo.|2: da {D} de baixo até a caixa do interruptor.|3: da caixa do escritório até a do modem.|4: da caixa do interruptor até a {D} do teto.|5: da {D} do teto até a outra {D}, por cima do cano de PVC.|6: dessa {D} até a {X}. Para medir, use a caixa do modem no lugar da {X}. Ponha a lateral dela na distância da lateral da {X}.|O comprimento de cada corte sai das medidas do capítulo 2.','Cut the sections in this order.|1: from the office box to the bottom {D}.|2: from the bottom {D} to the switch box.|3: from the office box to the modem box.|4: from the switch box to the ceiling {D}.|5: from the ceiling {D} to the other {D}, above the PVC pipe.|6: from that {D} to the {X}. To measure, use the modem box in place of the {X}. Set its side at the same distance as the side of the {X}.|The length of each cut comes from the measurements in chapter 2.'],m:[
  {d:4.8,pt:'Ponha no chão as 2 peças das pontas do trecho, na distância das marcas da parede.',en:'Put the 2 end pieces of the section on the floor, at the same distance as the marks on the wall.',s:rsh([399,1,0],-12,34,38,22),tr:[['bk',2,0,1.4],['kk',1,1,3.4]]},
  {d:6,pt:'Meça do fundo do encaixe de uma peça até o fundo do encaixe da outra.',en:'Measure from the bottom of the socket of one piece to the bottom of the socket of the other.',s:rsh([399,1,.8],-6,38,34,20),lab:[['Medida do corte','Cut length'],bxp(-1,.3,2.9),0,-50,3.4,5.8],tr:[['tm',1,0,.4],['tl2',1,.7,3.4],['di',1,2.6,4]]}]},
 {pt:'Cortando o eletroduto',en:'Cutting the conduit',wr:['Use os óculos de proteção.','Wear the safety glasses.'],m:[
@@ -1824,16 +2026,16 @@ const R4=[{pt:'Marcando e furando',en:'Marking and drilling',wr:['Use óculos e 
 {pt:'Montando o eletroduto até a luz',en:'Installing the conduit up to the light',wr:['Não apoie nem prenda o {A} no cano de PVC, nos canos cinza nem no duto de ar.','Do not rest or fasten the {A} on the PVC pipe, the gray pipes or the air duct.'],ck:['Encoste a chave Phillips nos 2 parafusos da tampa de cada {D}. No teto, a tampa fica virada para o canto. Se a chave não alcançar os parafusos, não prenda a curva e envie uma foto.','Touch the Phillips screwdriver to the 2 cover screws on each {D}. At the ceiling, the cover faces the corner. If the screwdriver does not reach the screws, do not fasten the elbow and send a photo.'],nt:['Não prenda o {A} na {X} agora. Isso fica para o capítulo 9.','Do not attach the {A} to the {X} now. That is chapter 9.'],m:[
  {d:5,pt:'Encaixe o {A} no {C} de cima da caixa do interruptor, até o fundo.',en:'Push the {A} into the top {C} of the switch box, all the way.',s:rsh([SX+4,31,1],-14,-6,46,38),tr:[['pc',1,.5,3.6]]},
  {d:5.8,pt:'Ponha uma {D} na ponta de cima. Encaixe nela o {A} curto que passa por cima do cano de PVC.',en:'Put a {D} on the top end. Push into it the short {A} that goes above the PVC pipe.',s:rsh([SX+4,TY0-3,3],-6,-24,20,15),tr:[['e2',1,.4,2.4],['pd',1,2.4,5]]},
- {d:6,pt:'Ponha a outra {D} na ponta desse {A}. Encaixe o {A} que vai até perto da luz.',en:'Put the other {D} on the end of that {A}. Fit the {A} that goes to near the light.',s:rsh([SX+7,TY0-4,5],-8,-40,18,13.5),s2:[UP(LX-1,20,50,40),2.7],tr:[['e1',1,.4,2.4],['pe',1,2.8,5.4]]}]},
+ {d:6,pt:'Ponha a outra {D} na ponta desse {A}. Encaixe o {A} que vai até perto da luz.',en:'Put the other {D} on the end of that {A}. Fit the {A} that goes to near the light.',s:rsh([SX+7,TY0-4,5],-8,-40,18,13.5),s2:[UP(LX-1,20,50,40),2.7],tr:[['e1',1,.4,2.4],['pe',1,2.8,5.4]]},
+ {d:5.6,pt:'Baixe a ponta perto da luz até ela ficar 8" (20 cm) abaixo da caixa. Aperte os parafusos da {D} para ela não cair. Ela fica assim até o capítulo 9.',en:'Lower the end near the light until it is 8" (20 cm) below the box. Tighten the screws of the {D} so it does not fall. It stays like this until chapter 9.',s:rsh([LX,TY0-7,LZ-4],-16,-4,34,26),tr:[['dn',1,.6,3.6]]}]},
 {pt:'Preparando os calços',en:'Preparing the spacers',nt:['Marque cada ponto de {E} no tijolo a até 3 pés (90 cm) de cada caixa e curva. Marque outro a cada 10 pés (3 m), no máximo.|A {AG} deste desenho é um exemplo. A grossura da sua é igual ao vão que você medir.','Mark each {E} point on the brick within 3 ft (90 cm) of each box and elbow. Mark another at least every 10 ft (3 m).|The {AG} in this drawing is an example. The thickness of yours equals the gap you measure.'],ck:['Se o vão tiver até 1/8" (3 mm), não use {AG}. Prenda a {E} direto no tijolo com {N}.','If the gap is 1/8" (3 mm) or less, do not use a {AG}. Fasten the {E} straight to the brick with a {N}.'],m:[
  {d:5.6,pt:'Meça o vão entre o {A} e a parede em cada ponto de {E}.',en:'Measure the gap between the {A} and the wall at each {E} point.',s:rsh([SX,5.5,.6],-58,6,7,5.4),lab:[['Vão','Gap'],pt3(SX,5.5,.35),60,-50,1.8,5.2],tr:[]},
  {d:6,pt:'Se o vão passar de 1/8" (3 mm), corte um {AG} de 2" (5 cm) para cada {E}. A grossura do calço é igual ao vão.',en:'If the gap is over 1/8" (3 mm), cut one 2" (5 cm) {AG} for each {E}. The thickness of the spacer equals the gap.',s:rsh([SX+.8,5.5,.8],-34,10,10,7.6),tr:[['q0',1,1.4,4]]},
  {d:5,pt:'Mude a fita da {O} para 2-1/2" (6,4 cm) da ponta.',en:'Move the tape on the {O} to 2-1/2" (6.4 cm) from the tip.',s:rsh([SX+1.6,5.4,4.6],-56,8,10,7.4),lab:[['6,4 cm (2-1/2")','2-1/2" (6.4 cm)'],pt3(SX+.86,5.6,2.3),0,-50,3,4.8],tr:[['dx',SX+.86,0,.02],['dy',5.5,0,.02],['dz',1.4,0,.02],['dr',1,.1,1.4],['tq',1,1.8,3]]},
  {d:6,pt:'Fure o calço e o tijolo juntos, até a fita encostar.',en:'Drill through the spacer and into the brick together, until the tape touches.',s:rsh([SX+1.2,5.6,2.6],-42,10,13,9.4),tr:[['hq',1,1.5,1.52],['dz',-1.9,.8,3.8,'l'],['ds',2,.5,4.4,'l'],['dz',1.4,3.9,4.8],['dr',0,4.8,5.8]]}]},
-{pt:'Prendendo o eletroduto',en:'Fastening the conduit',nt:['Ponha uma {E} a até 3 pés (90 cm) de cada caixa e curva. Ponha outra a cada 10 pés (3 m), no máximo.','Put a {E} within 3 ft (90 cm) of each box and elbow. Put another at least every 10 ft (3 m).'],ck:['Puxe o {A} com a mão. Ele não pode girar nem sair do encaixe. Se ele sair, aperte o parafuso do encaixe.','Pull the {A} by hand. It must not turn or come out of the socket. If it comes out, tighten the screw on the socket.'],m:[
- {d:6,pt:'Prenda o {A} nas tábuas do teto com {E*} e {P*}.',en:'Fasten the {A} to the ceiling boards with {E*} and {P*}.',s:UP(LX,25,44,36),tr:[['q1',1,0,.4],['q2',1,0,.4],['q3',1,0,.4],['q4',1,0,.4],['q5',1,0,.4],['j0',1,.5,2.4],['j1',1,1.8,3.7],['j2',1,3.1,5]]},
- {d:8,pt:'No tijolo, prenda cada {E} e o calço com 1 {AF}.',en:'On the brick, fasten each {E} and its spacer with 1 {AF}.',s:rsh([SX+14,20,1],-12,2,64,58),s2:[rsh([-4,4,1],-10,6,184,110),3.8],tr:[['k1',1,.4,1.8],['k0',1,1.3,2.7],['k2',1,2.2,3.6],['k3',1,4.2,5.4],['k4',1,4.9,6.1],['k5',1,5.6,7]]},
- {d:5.4,pt:'Aperte o parafuso de cada {C} e de cada {D} até o eletroduto não girar.',en:'Tighten the screw on each {C} and each {D} until the conduit does not turn.',s:rsh([2.6,0,1.8],-22,10,7,5.4),ring:[pt3(2.5,0,1.8),.3,1,5],tr:[['ts1',1,1.4,3.6]]},
+{pt:'Prendendo o eletroduto',en:'Fastening the conduit',nt:['As {E*} do teto entram no capítulo 9.|Ponha uma {E} a até 3 pés (90 cm) de cada caixa e curva. Ponha outra a cada 10 pés (3 m), no máximo.','The ceiling {E*} go on in chapter 9.|Put a {E} within 3 ft (90 cm) of each box and elbow. Put another at least every 10 ft (3 m).'],ck:['Puxe o {A} com a mão. Ele não pode girar nem sair do encaixe. Se ele sair, aperte o parafuso do encaixe.','Pull the {A} by hand. It must not turn or come out of the socket. If it comes out, tighten the screw on the socket.'],m:[
+ {d:8,pt:'No tijolo, prenda cada {E} e o calço com 1 {AF}.',en:'On the brick, fasten each {E} and its spacer with 1 {AF}.',s:rsh([SX+14,20,1],-12,2,64,58),s2:[rsh([-4,4,1],-10,6,184,110),3.8],tr:[['q1',1,0,.4],['q2',1,0,.4],['q3',1,0,.4],['q4',1,0,.4],['q5',1,0,.4],['k1',1,.4,1.8],['k0',1,1.3,2.7],['k2',1,2.2,3.6],['k3',1,4.2,5.4],['k4',1,4.9,6.1],['k5',1,5.6,7]]},
+ {d:5.4,pt:'Aperte o parafuso de cada {C} e de cada {D} até o eletroduto não girar. Deixe para o capítulo 9 a {D} mais perto da luz.',en:'Tighten the screw on each {C} and each {D} until the conduit does not turn. Leave the {D} nearest the light for chapter 9.',s:rsh([2.6,0,1.8],-22,10,7,5.4),ring:[pt3(2.5,0,1.8),.3,1,5],tr:[['ts1',1,1.4,3.6]]},
  {d:4.6,pt:'Limpe o pó com um pano úmido.',en:'Wipe the dust with a damp cloth.',s:WIDE,tr:[]}]}];
 const R5=[{pt:'Preparando',en:'Getting ready',wr:['Olhe a ponta do {A} perto da luz. Ele ainda não pode entrar na {X}. Os fios novos ainda não encostam em nenhum fio da casa.','Look at the end of the {A} near the light. It must not enter the {X} yet. The new wires do not touch any house wire yet.'],m:[
  {d:7.6,pt:'Abra a tampa das 3 {D*}.',en:'Open the cover of the 3 {D*}.',s:rsh([SX,0,1.4],-30,10,9,6.8),s2:[rsh([SX+5,TY0-2.4,2],-14,-30,18,13),2.8],tr:[['l3',1,.5,2.5],['l2',1,3.4,5.2],['l1',1,5,6.9]]},
@@ -1857,12 +2059,12 @@ const R5=[{pt:'Preparando',en:'Getting ready',wr:['Olhe a ponta do {A} perto da 
  {d:5,pt:'Puxe a sobra na caixa do escritório. Os fios devem ficar soltos dentro da curva, sem dobra para fora.',en:'Pull the slack at the office box. The wires must rest inside the elbow, with no loop outside.',s:rsh([SX,-.6,2],-16,14,17,13),tr:[['o3',0,.6,3.8]]},
  {d:8.4,pt:'Empurre 3 fios juntos da caixa do escritório até a do modem: {I}, {J} e {K}.',en:'Push 3 wires together from the office box to the modem box: {I}, {J} and {K}.',s:rsh([40,2,3],-16,12,102,66),cut:1,tr:[['c02',1,0,.02],['spn',3,0,.02],['hd',3,0,.02],['w3',3.4,0,.02],['w3',4,.6,1.4,'l'],['w3',5,1.4,6,'l'],['w3',9,6,7.8,'l']]}]},
 {pt:'Conferindo e fechando',en:'Checking and closing',ck:['Conte os fios. A caixa do interruptor tem 4 fios de cima e 3 de baixo. A do escritório tem 3 da esquerda e 3 da direita. A do modem tem 3.|Meça os fios que ficam para fora de cada caixa. Se um fio tiver menos de 6" (15 cm), puxe mais ou troque o fio.','Count the wires. The switch box has 4 wires from the top and 3 from the bottom. The office box has 3 from the left and 3 from the right. The modem box has 3.|Measure the wires sticking out of each box. If a wire is shorter than 6" (15 cm), pull more or replace the wire.'],m:[
- {d:5,pt:'Corte os fios dos rolos. Deixe pelo menos 6" (15 cm) de cada fio para fora em cada caixa.',en:'Cut the wires from the rolls. Leave at least 6" (15 cm) of each wire sticking out of each box.',s:rsh([.6,-.4,3],-22,10,14,11),cut:1,lab:[['Pelo menos 15 cm (6")','At least 6" (15 cm)'],pt3(1.1,-2.4,4.7),70,0,1.2,4.8],tr:[['c03',1,0,.02],['spn',0,0,.02],['hd',0,0,.02]]},
+ {d:5,pt:'Corte os fios dos rolos. Deixe pelo menos 6" (15 cm) de cada fio para fora em cada caixa. Deixe 8" (20 cm) na ponta perto da luz.',en:'Cut the wires from the rolls. Leave at least 6" (15 cm) of each wire sticking out of each box. Leave 8" (20 cm) at the end near the light.',s:rsh([.6,-.4,3],-22,10,14,11),cut:1,lab:[['Pelo menos 15 cm (6")','At least 6" (15 cm)'],pt3(1.1,-2.4,4.7),70,0,1.2,4.8],tr:[['c03',1,0,.02],['spn',0,0,.02],['hd',0,0,.02]]},
  {d:5,pt:'Tire a fita que junta as pontas. Deixe a fita vermelha no retorno.',en:'Remove the tape that joins the ends. Leave the red tape on the switched hot.',s:rsh([SX+.4,SY-1.6,3],-20,8,11,8.4),cut:1,ring:[pt3(SX+1.2,SY-2.3,4.8),.4,1,4.6],tr:[]},
  {d:7.6,pt:'Parafuse as tampas das 3 {D*}.',en:'Screw on the covers of the 3 {D*}.',s:rsh([SX,0,1.4],-30,10,9,6.8),s2:[rsh([SX+5,TY0-2.4,2],-14,-30,18,13),2.8],tr:[['xr',0,.1,1],['l3',0,.5,2.5],['l2',0,3.4,5.2],['l1',0,5,6.9]]}]}];
 // capítulo 1: quadro em x=-400
-const PXX=-400,OT=V(PXX+26,-4,0),LB=V(LX,CY,LZ);
-const pen1=k=>{const o=[OT.clone().add(V(.25,.62,.16)),V(.35,-.2,1).normalize()],f=[V(-1.2,-3.0,.35),V(1.35,-3.0,.35),V(-.8,-4.2,.28),V(.8,-4.2,.28)].map(v=>v.add(LB).add(V(0,.5,0))),i=Math.max(0,Math.min(2,Math.floor(k-1)));if(k<.5)return o;const u=Math.max(0,Math.min(1,k-1-i));return[f[i].clone().lerp(f[i+1],u),V(.62,-.12,.75).normalize()]};
+const PXX=-400,OT=V(PXX+26,-4,0),LB=V(LX,TY0,LZ);
+const pen1=k=>{const o=[OT.clone().add(V(.25,.62,.16)),V(.35,-.2,1).normalize()],f=[V(-1.62,-5.5,.98),V(1.62,-5.5,.98),V(-.8,-6.8,.1),V(.8,-6.8,.1)].map(v=>v.add(LB)),i=Math.max(0,Math.min(2,Math.floor(k-1)));if(k<.5)return o;const u=Math.max(0,Math.min(1,k-1-i));return[f[i].clone().lerp(f[i+1],u),V(.62,-.12,.75).normalize()]};
 // o botão da caneta, para mostrar onde segurar
 const PBT=o=>o.set(0,2.35,.46).applyQuaternion(RM.pen.quaternion).add(RM.pen.position);
 const R1=[{pt:'Testando a caneta',en:'Testing the tester',ck:['Com o botão apertado perto da tomada, a {S} deve apitar sem parar. Se ela não apitar, troque a pilha e teste de novo.','With the button held down near the outlet, the {S} must beep without stopping. If it does not beep, change the battery and test again.'],wr:['Com o botão solto, a {S} fica quieta mesmo perto da energia. Silêncio com o botão solto não quer dizer que o fio está sem energia.','With the button released, the {S} stays silent even near live power. Silence with the button released does not mean the wire has no power.'],nt:['Carregue o celular e tenha uma lanterna. A internet e a luz do escritório vão desligar.','Charge your phone and have a flashlight. The internet and the office light will go off.'],m:[
@@ -1871,25 +2073,64 @@ const R1=[{pt:'Testando a caneta',en:'Testing the tester',ck:['Com o botão aper
 {pt:'Desligando o disjuntor 16',en:'Turning off breaker 16',ck:['Puxe a corrente da luz do escritório. A luz deve continuar apagada. Se ela acender, religue o disjuntor e pare.','Pull the chain of the office light. The light must stay off. If it turns on, turn the breaker back on and stop.'],m:[
  {d:5.4,pt:'Desligue o disjuntor (breaker) 16.',en:'Turn OFF breaker 16.',s:rsh([PXX,-2,4],-14,4,26,20),s2:[rsh([PXX+1.6,-5.6,4],-10,4,8,6),1.6],ring:[pt3(PXX+1.2,RM.y16,4.9),.8,2.4,5],tr:[['pn',0,0,.1],['po',0,0,.1],['off',1,3.4,4.2],['lamp',0,4,4.2]]},
  {d:4,pt:'Cole fita por cima da alavanca.',en:'Put tape over the handle.',s:rsh([PXX+1.6,-5.6,4],-10,4,7,5.4),tr:[['bt',1,.6,2.4]]}]},
-{pt:'Abrindo a caixa da luz',en:'Opening the light box',nt:['O interior desta caixa é um exemplo. As suas fotos mostram como é a sua.','The inside of this box is an example. Your photos show what yours looks like.'],m:[
+{pt:'Abrindo a caixa da luz',en:'Opening the light box',nt:['O desenho esconde os canos e as {T} ao lado da caixa, para você ver melhor.','The drawing hides the pipes and the {T} next to the box, so you can see better.'],m:[
  {d:5,pt:'Tire o cabo laranja e a lâmpada.',en:'Remove the orange cord and the bulb.',s:rsh([LX,CY-6.6,LZ],-14,-30,22,17),tr:[['cord',1,.6,2.6],['bulb',1,2.4,4.4]]},
- {d:4.4,pt:'Solte os 2 parafusos da base branca de porcelana.',en:'Loosen the 2 screws on the white porcelain base.',s:rsh([LX,CY-1.4,LZ],-18,-44,9,7),ring:[o=>o.set(LX+(clk<2.6?-1.35:1.35),CY-1.9,LZ),.3,.8,4.2],tr:[]},
- {d:4.6,pt:'Baixe a base sem puxar os fios.',en:'Lower the base without pulling the wires.',s:rsh([LX,CY-1.8,LZ],-22,-24,12,9),tr:[['low',1,.6,3.4]]}]},
-{pt:'Testando os fios',en:'Testing the wires',wr:['Segure o botão da {S} apertado durante todo o teste. Com o botão solto, ela não detecta energia.|Pare se a {S} apitar ou acender com o 16 desligado.|Pare se não houver fio verde nem fio de cobre sem capa (terra).|Pare se a capa do fio for de tecido, estiver rachada ou faltar um pedaço.|Pare se o metal do fio for prateado. Pode ser alumínio.|Pare se entrar mais de 1 cabo na caixa.|Pare se houver marca preta ou marrom, capa derretida, ferrugem ou água.|Se parar, parafuse a base de volta e envie as fotos.','Hold the button of the {S} down during the whole test. With the button released, it does not detect power.|Stop if the {S} beeps or lights up with 16 OFF.|Stop if there is no green wire and no bare copper wire (ground).|Stop if the wire covering is cloth, cracked or missing a piece.|Stop if the metal of the wire is silver colored. It may be aluminum.|Stop if more than 1 cable enters the box.|Stop if there are black or brown marks, melted covering, rust or water.|If you stop, screw the base back on and send the photos.'],m:[
+ {d:4.4,pt:'Solte os 2 parafusos da base branca de porcelana.',en:'Loosen the 2 screws on the white porcelain base.',s:rsh([LX,TY0-3,LZ],-18,-44,10,7.6),ring:[o=>o.set(LX+(clk<2.6?-1.65:1.65),TY0-3.4,LZ),.3,.8,4.2],tr:[]},
+ {d:4.6,pt:'Baixe a base sem puxar os fios.',en:'Lower the base without pulling the wires.',s:rsh([LX,TY0-4.4,LZ],-22,-20,15,11),tr:[['low',1,.6,3.4]]}]},
+{pt:'Testando os fios',en:'Testing the wires',wr:['Segure o botão da {S} apertado durante todo o teste. Com o botão solto, ela não detecta energia.|Pare se a {S} apitar ou acender com o 16 desligado.|Pare se não houver fio de cobre sem capa (terra).|Pare se a capa do fio for de tecido, estiver rachada ou faltar um pedaço.|Pare se o metal do fio for prateado. Pode ser alumínio.|Pare se entrarem mais de 2 cabos na caixa.|Pare se houver marca preta ou marrom, capa derretida, ferrugem ou água.|Se parar, parafuse a base de volta e envie as fotos.','Hold the button of the {S} down during the whole test. With the button released, it does not detect power.|Stop if the {S} beeps or lights up with 16 OFF.|Stop if there is no bare copper wire (ground).|Stop if the wire covering is cloth, cracked or missing a piece.|Stop if the metal of the wire is silver colored. It may be aluminum.|Stop if more than 2 cables enter the box.|Stop if there are black or brown marks, melted covering, rust or water.|If you stop, screw the base back on and send the photos.'],m:[
  {d:5.4,pt:'Segure o botão da {S} apertado. Encoste a ponta na tomada com energia, fora do disjuntor 16. Ela deve apitar.',en:'Hold the button of the {S} down. Touch the tip to the outlet with power, not on breaker 16. It must beep.',s:rsh([PXX+27.2,-4.2,3],62,30,10,8),cut:1,tr:[['pk',1,0,.01],['pt',0,0,.01],['pn',1,.6,2.2],['po',1,2.2,2.4]]},
- {d:7.4,pt:'Segure o botão apertado. Encoste a ponta em cada fio e em cada parafuso. Ela não pode apitar.',en:'Hold the button down. Touch the tip to each wire and each screw. It must not beep.',cut:1,s:rsh([LX+.6,CY-2.6,LZ],-24,10,11,8.2),tr:[['po',0,0,.01],['pn',0,0,.01],['pt',1,0,.01],['pn',1,.3,1.8],['pt',2,2.6,3.4],['pt',3,3.9,4.7],['pt',4,5.2,6]]},
+ {d:7.4,pt:'Segure o botão apertado. Encoste a ponta em cada fio e em cada parafuso. Ela não pode apitar.',en:'Hold the button down. Touch the tip to each wire and each screw. It must not beep.',cut:1,s:rsh([LX+.4,TY0-5.6,LZ],-20,4,13,9.8),tr:[['po',0,0,.01],['pn',0,0,.01],['pt',1,0,.01],['pn',1,.3,1.8],['pt',2,2.6,3.4],['pt',3,3.9,4.7],['pt',4,5.2,6]]},
  {d:5,pt:'Segure o botão apertado. Encoste a ponta de novo na tomada com energia. Ela deve apitar. Se ela não apitar, o teste dos fios não vale.',en:'Hold the button down. Touch the tip to the outlet with power again. It must beep. If it does not beep, the test of the wires does not count.',s:rsh([PXX+27.2,-4.2,3],62,30,10,8),cut:1,tr:[['pn',0,0,.01],['pt',0,0,.02],['pn',1,.5,2],['po',1,2,2.2]]}]},
 {pt:'Fotografando a caixa',en:'Taking the photos',m:[
- {d:4.6,pt:'Foto 1: a caixa inteira por dentro.',en:'Photo 1: the whole inside of the box.',s:rsh([LX,CY-.6,LZ],-20,-46,10,8),cut:1,ph:1,tr:[['pn',0,0,.02],['po',0,0,.02]]},
- {d:5,pt:'Foto 2: cada fio no parafuso da base, com a cor do parafuso visível.',en:'Photo 2: each wire on the screw of the base, with the screw color visible.',s:rsh([LX,CY-3.3,LZ],-24,18,7,5.4),ph:1,tr:[]},
- {d:4.6,pt:'Foto 3: cada cabo entrando na caixa.',en:'Photo 3: each cable entering the box.',s:rsh([LX,CY-.2,LZ],-40,-30,9,7),ph:1,tr:[]},
- {d:4.6,pt:'Parafuse a base de volta.',en:'Screw the base back on.',s:rsh([LX,CY-1.8,LZ],-22,-24,12,9),tr:[['low',0,.5,3]]},
+ {d:4.6,pt:'Foto 1: a caixa inteira por dentro.',en:'Photo 1: the whole inside of the box.',s:rsh([LX,TY0-2.6,LZ],-20,-34,11,8.6),cut:1,ph:1,tr:[['pn',0,0,.02],['po',0,0,.02]]},
+ {d:5,pt:'Foto 2: cada fio no parafuso da base, com a cor do parafuso visível.',en:'Photo 2: each wire on the screw of the base, with the screw color visible.',s:rsh([LX,TY0-6.4,LZ],-18,20,8.6,6.6),ph:1,tr:[]},
+ {d:4.6,pt:'Foto 3: cada cabo entrando na caixa.',en:'Photo 3: each cable entering the box.',s:rsh([LX-1.4,TY0-2,LZ],30,-34,10,7.8),ph:1,tr:[]},
+ {d:4.6,pt:'Parafuse a base de volta.',en:'Screw the base back on.',s:rsh([LX,TY0-4.4,LZ],-22,-20,15,11),tr:[['low',0,.5,3]]},
  {d:4.8,pt:'Tire a fita e ligue o disjuntor 16. Envie as 3 fotos.',en:'Remove the tape and turn breaker 16 ON. Send the 3 photos.',s:rsh([PXX+1.6,-5.6,4],-10,4,8,6),cut:1,tr:[['bt',0,.5,1.6],['off',0,2,2.8]]}]}];
-const R9=[{pt:'O que falta para este capítulo',en:'What this chapter still needs',nt:['As fotos da caixa aberta já chegaram: 2 cabos, 3 emendas e fio terra. Falta a profundidade da caixa. Os movimentos deste capítulo entram depois dela.|Não ligue nada nesta caixa antes disso.','The photos of the open box have arrived: 2 cables, 3 splices and a ground wire. The depth of the box is still missing. The moves for this chapter come after it.|Do not connect anything in this box before that.'],wr:['Nunca ligue o preto novo no fio que só tem energia com a luz acesa.','Never connect the new black to the wire that has power only when the light is on.'],m:[
- {d:5,pt:'Fotografe a {X} aberta, como no capítulo 1.',en:'Photograph the open {X}, as in chapter 1.',s:rsh([LX,CY-1.4,LZ],-20,-36,16,12),ph:1,tr:[]},
- {d:5,pt:'Fotografe o teto entre a luz e a parede. Mostre o cano de PVC, os canos cinza, as {T} e a janela.',en:'Photograph the ceiling between the light and the wall. Show the PVC pipe, the gray pipes, the {T} and the window.',s:rsh([DX-14,TY0-8,24],-10,-34,60,48),ph:1,tr:[]},
- {d:5.4,pt:'Meça o diâmetro da caixa e quanto ela tem de fundo.',en:'Measure the diameter of the box and how deep it is.',s:rsh([LX,CY-1,LZ],-20,-52,9,7),tr:[]},
- {d:5,pt:'Compare a base do {AD} com o tamanho da caixa.',en:'Compare the base of the {AD} with the size of the box.',s:rsh([LX,CY-2.4,LZ],-24,-18,14,10.6),tr:[['new',1,.1,.2]]}]}];
+const LS=(y,yaw,p,w,x=0,z=0)=>rsh([LX+x,TY0-y,LZ+z],yaw,p,w,w*.77);
+const R9=[{pt:'Desligando e testando',en:'Turning off and testing',wr:['Com o botão solto, a {S} não detecta energia. Segure o botão apertado em cada teste.','With the button released, the {S} does not detect power. Hold the button down on every test.'],m:[
+ {d:5.6,pt:'Desligue o disjuntor (breaker) 16. Cole fita por cima da alavanca.',en:'Turn OFF breaker 16. Put tape over the handle.',s:rsh([PXX+1.6,-5.6,4],-10,4,8,6),ring:[pt3(PXX+1.2,RM.y16,4.9),.8,.6,2.6],tr:[['off',1,1.4,2.2],['bt',1,3,4.6]]},
+ {d:5.4,pt:'Segure o botão da {S} apertado. Encoste a ponta em uma tomada com energia, fora do disjuntor 16. Ela deve apitar.',en:'Hold the button of the {S} down. Touch the tip to an outlet with power, not on breaker 16. It must beep.',s:rsh([PXX+27.2,-4.2,3],62,30,10,8),cut:1,tr:[['pk',1,0,.01],['pt',0,0,.01],['pn',1,.6,2.2],['po',1,2.2,2.4]]}]},
+{pt:'Baixando o bocal antigo',en:'Lowering the old lampholder',wr:['Pare se a {S} apitar com o 16 desligado. Parafuse o bocal de volta.','Stop if the {S} beeps with 16 OFF. Screw the lampholder back on.'],nt:['O desenho esconde os canos e as {T} ao lado da caixa, para você ver melhor.','The drawing hides the pipes and the {T} next to the box, so you can see better.'],m:[
+ {d:5,pt:'Tire o cabo laranja e a lâmpada.',en:'Remove the orange cord and the bulb.',s:LS(8,-14,-30,22),cut:1,tr:[['pn',0,0,.02],['po',0,0,.02],['cord',1,.6,2.6],['bulb',1,2.4,4.4]]},
+ {d:6,pt:'Tire os 2 parafusos do bocal antigo e guarde. Baixe o bocal sem puxar os fios.',en:'Remove the 2 screws of the old lampholder and keep them. Lower the lampholder without pulling the wires.',s:LS(4.4,-20,-24,15),ring:[o=>o.set(LX+(clk<1.6?-1.65:1.65),TY0-3.4,LZ),.3,.4,2.6],tr:[['low',1,2.8,5]]},
+ {d:7.4,pt:'Segure o botão da {S} apertado. Encoste a ponta em cada fio e em cada parafuso. Ela não pode apitar.',en:'Hold the button of the {S} down. Touch the tip to each wire and each screw. It must not beep.',s:rsh([LX+.4,TY0-5.6,LZ],-20,4,13,9.8),tr:[['pt',1,0,.01],['pn',1,.3,1.8],['pt',2,2.6,3.4],['pt',3,3.9,4.7],['pt',4,5.2,6]]},
+ {d:5,pt:'Encoste a ponta de novo na tomada com energia. Ela deve apitar. Se ela não apitar, o teste dos fios não vale.',en:'Touch the tip to the outlet with power again. It must beep. If it does not beep, the test of the wires does not count.',s:rsh([PXX+27.2,-4.2,3],62,30,10,8),cut:1,tr:[['pn',0,0,.01],['pt',0,0,.02],['pn',1,.5,2],['po',1,2,2.2]]}]},
+{pt:'Soltando os fios do bocal',en:'Freeing the lampholder wires',wr:['Deixe juntos os 2 pretos dos cabos. Deixe juntos os 2 brancos e os 2 fios de cobre. Eles levam energia para o resto da casa.','Keep the 2 cable blacks together. Keep the 2 whites together and the 2 bare coppers together. They carry power to the rest of the house.'],nt:['As emendas do preto e do branco têm fita preta. Tire a fita antes de girar o {M}.','The black and white splices have black tape. Remove the tape before you turn the {M}.'],m:[
+ {d:4.4,pt:'Tire uma foto das 3 emendas antes de soltar qualquer fio.',en:'Take a photo of the 3 splices before you loosen any wire.',s:LS(4.6,-16,-14,11),cut:1,ph:1,tr:[['pn',0,0,.02],['po',0,0,.02]]},
+ {d:6,pt:'Abra a emenda dos pretos. Tire só o preto do bocal antigo.',en:'Open the black splice. Remove only the black of the old lampholder.',s:LS(4.8,-26,-8,9.6,-.8),tr:[['ob',1,.6,4.8]]},
+ {d:6,pt:'Abra a emenda dos brancos. Tire só o branco do bocal antigo.',en:'Open the white splice. Remove only the white of the old lampholder.',s:LS(4.8,20,-8,9.6,.8),tr:[['ow',1,.6,4.8]]},
+ {d:7,pt:'Abra a emenda dos fios de cobre. Tire só o fio do bocal antigo. Tire o bocal.',en:'Open the bare copper splice. Remove only the wire of the old lampholder. Take the lampholder away.',s:LS(4.8,42,-12,11),tr:[['og',1,.5,4.2],['lhx',1,4.6,6.6]]}]},
+{pt:'Colocando o conector',en:'Installing the connector',wr:['O {C} vai na {X}, nunca no {AI}.|Não solte a presilha dos 2 cabos antigos.','The {C} goes on the {X}, never on the {AI}.|Do not loosen the clamp of the 2 old cables.'],nt:['Se outro furo lateral estiver aberto, feche o furo com uma {AK}.','If another side hole is open, close it with a {AK}.'],m:[
+ {d:5.6,pt:'Bata com a chave de fenda no disco do lado virado para a parede. Dobre o disco com o alicate até ele soltar.',en:'Tap the disc on the side that faces the wall with the flat screwdriver. Bend it with the pliers until it breaks off.',s:LS(2,40,-32,9,0,-.6),tr:[['lkt',1,.6,2.2],['lkt',0,2.2,2.8],['lkt',1,2.8,3.4],['lko',1,3.6,5.2]]},
+ {d:5,pt:'Passe a rosca do {C} pelo furo, de fora para dentro.',en:'Push the thread of the {C} through the hole, from the outside in.',s:LS(2.1,66,-16,10,0,-1.4),tr:[['lcx',1,.4,3.8]]},
+ {d:5,pt:'Rosqueie a porca por dentro da caixa. Aperte até o {C} não girar.',en:'Screw the nut on from inside the box. Tighten until the {C} does not turn.',s:LS(2,-14,-40,9,0,-.4),tr:[['lcn',1,.4,4]]}]},
+{pt:'Encaixando o eletroduto',en:'Fitting the conduit',wr:['Pare se os 2 cabos antigos ficarem esticados quando você mover a caixa. Ponha a caixa de volta e envie uma foto.|Pare se o {A} não chegar ao fundo do {C}. Não dobre o {A} à força.','Stop if the 2 old cables get tight when you move the box. Put the box back and send a photo.|Stop if the {A} does not reach the bottom of the {C}. Do not force the {A} to bend.'],nt:['A caixa precisa sair do lugar porque o {A} já está no fundo da {D} e não recua.','The box has to move because the {A} is already at the bottom of the {D} and cannot slide back.'],m:[
+ {d:5.6,pt:'Tire os 2 parafusos do fundo da {X}. Segure a caixa com a mão.',en:'Remove the 2 screws in the back of the {X}. Hold the box with your hand.',s:LS(2,-14,-48,9.6),tr:[['bs',1,.6,4.6]]},
+ {d:5,pt:'Afaste a caixa da parede 1-1/2" (4 cm).',en:'Move the box 1-1/2" (4 cm) away from the wall.',s:LS(3.4,50,-22,17,0,-1.6),tr:[['bo',1,.6,3.2]]},
+ {d:5.6,pt:'Afrouxe a {D} mais perto da luz. Levante a ponta do {A} até ela ficar de frente para o {C}.',en:'Loosen the {D} nearest the light. Raise the end of the {A} until it faces the {C}.',s:LS(6.4,54,-14,30,0,-6),tr:[['dn',.06,.8,4]]},
+ {d:6,pt:'Passe os 4 fios novos pelo {C}, para dentro da {X}.',en:'Pass the 4 new wires through the {C}, into the {X}.',s:LS(4,50,-20,13,0,-1.2),tr:[['np',.4,.4,2.2],['np',1,2.2,5.2]]},
+ {d:6,pt:'Alinhe o {A} com o {C}. Empurre a caixa de volta até o {A} chegar ao fundo do {C}.',en:'Line up the {A} with the {C}. Push the box back until the {A} reaches the bottom of the {C}.',s:LS(3,52,-20,13,0,-1.6),tr:[['dn',0,.4,1.4],['bo',0,1.6,4.6]]},
+ {d:5,pt:'Prenda a caixa de novo com os 2 parafusos do fundo.',en:'Fasten the box again with the 2 screws in the back.',s:LS(2,-14,-48,9.6),tr:[['bs',0,.4,3.8]]}]},
+{pt:'Prendendo no teto',en:'Fastening to the ceiling',ck:['Puxe o {A} com a mão. Ele não pode girar nem sair do encaixe. Se ele sair, aperte o parafuso do encaixe.','Pull the {A} by hand. It must not turn or come out of the socket. If it comes out, tighten the screw on the socket.'],wr:['Não fure as {T}.','Do not drill the {T}.'],m:[
+ {d:5,pt:'Corte 6 pedaços de 2" (5 cm) de {AG}. Junte 2 pedaços, um sobre o outro, para cada {E}.',en:'Cut 6 pieces of {AG}, 2" (5 cm) each. Stack 2 pieces, one on top of the other, for each {E}.',s:rsh([LX,TY0-2.2,40],-40,-14,13,10),tr:[['j0',1,.6,3.4]]},
+ {d:6.4,pt:'Prenda as 3 {E*} nas tábuas do teto. Use 1 {AM} em cada uma, através dos 2 pedaços.',en:'Fasten the 3 {E*} to the ceiling boards. Use 1 {AM} on each one, through the 2 pieces.',s:UP(LX,25,44,36),tr:[['j1',1,.8,2.8],['j2',1,2.6,4.6]]},
+ {d:5,pt:'Aperte o parafuso do {C} e os da {D} até o {A} não girar.',en:'Tighten the screw of the {C} and those of the {D} until the {A} does not turn.',s:LS(2.6,52,-20,11,0,-2.2),ring:[pt3(LX,TY0-2.4,LZ-2.5),.32,1,4.4],tr:[]}]},
+{pt:'Ligando o terra e o anel',en:'Connecting the ground and the ring',m:[
+ {d:5.4,pt:'Corte 1 pedaço de 6" (15 cm) de {J} e 1 de {K}. Desencape 3/4" (19 mm) nas 2 pontas de cada um.',en:'Cut 1 piece of {J} and 1 of {K}, 6" (15 cm) each. Strip 3/4" (19 mm) off both ends of each one.',s:rsh([408,.1,0],-10,42,9,6.6),cut:1,tr:[]},
+ {d:4.4,pt:'Desencape 3/4" (19 mm) da ponta dos 4 fios novos.',en:'Strip 3/4" (19 mm) off the ends of the 4 new wires.',s:LS(4.8,-18,-10,11),cut:1,tr:[['str',1,1.4,1.45]]},
+ {d:6.4,pt:'Encoste uma ponta do pedaço verde na borda da {X}, por dentro. Empurre uma {AJ} por cima, até prender o fio na borda.',en:'Hold one end of the green piece against the rim of the {X}, on the inside. Push a {AJ} over it until it clamps the wire to the rim.',s:LS(2.7,-24,-26,7.4,.4,1),tr:[['gp',1,.4,2.6],['cl',1,2.6,5]]},
+ {d:5.4,pt:'Passe todos os fios por dentro do {AI}. Encoste o {AI} na caixa.',en:'Pass all the wires through the {AI}. Set the {AI} against the box.',s:LS(4,-20,-22,15),tr:[['rg',1,.5,3.8]]},
+ {d:5.4,pt:'Prenda o {AI} com 2 {AL*}, nos 2 furos do bocal antigo.',en:'Fasten the {AI} with 2 {AL*}, in the 2 holes of the old lampholder.',s:LS(3,-14,-46,9.6),tr:[['rs',1,.6,4.4]]}]},
+{pt:'Fazendo as 3 emendas',en:'Making the 3 splices',wr:['O preto novo entra somente na emenda dos 2 pretos dos cabos.|O fio com fita vermelha não entra em nenhuma emenda.','The new black goes only into the splice with the 2 cable blacks.|The wire with red tape does not go into any splice.'],ck:['Puxe cada fio. Nenhum pode sair do conector. Se um fio sair, tire o conector, alinhe as pontas e torça de novo.|Olhe a base de cada conector. Não pode aparecer cobre. Se aparecer, tire o conector, corte 1/8" (3 mm) das pontas e torça de novo.','Tug each wire. None may come out of the wire nut. If a wire comes out, remove the wire nut, line up the ends and twist again.|Look at the base of each wire nut. No copper may show. If it shows, remove the wire nut, cut 1/8" (3 mm) off the ends and twist again.'],m:[
+ {d:6,pt:'Junte o {I} novo, sem fita, aos 2 pretos dos cabos. Use 1 {M} (3 fios).',en:'Join the new {I}, without tape, to the 2 cable blacks. Use 1 {M} (3 wires).',s:LS(5,-26,-6,9.6,-.6),tr:[['s0',1,.5,4.8]]},
+ {d:7.4,pt:'Junte o {J} novo, os 2 brancos dos cabos e uma ponta do pedaço branco. Use 1 {MR} (4 fios).',en:'Join the new {J}, the 2 cable whites and one end of the white piece. Use 1 {MR} (4 wires).',s:LS(5,20,-6,9.6,.6),tr:[['wp',1,.4,2.4],['s1',1,2.2,6.4]]},
+ {d:6.4,pt:'Junte o {K} novo, os 2 fios de cobre e a ponta solta do pedaço verde. Use 1 {MR} (4 fios).',en:'Join the new {K}, the 2 bare coppers and the loose end of the green piece. Use 1 {MR} (4 wires).',s:LS(5,44,-10,10.4,0,-.3),tr:[['s2',1,.6,5.2]]}]},
+{pt:'Ligando o bocal novo',en:'Connecting the new lampholder',wr:['O fio com fita vermelha vai somente no {AD}.','The wire with red tape goes only to the {AD}.'],ck:['Puxe os 2 fios do {AD}. Se um fio se mexer, aperte o parafuso dele.|Olhe a borda do {AD}. Ela deve encostar no {AI} em toda a volta. Se não encostar, solte e ajeite os fios.','Tug the 2 wires of the {AD}. If a wire moves, tighten its screw.|Look at the edge of the {AD}. It must touch the {AI} all the way around. If it does not, take it off and rearrange the wires.'],m:[
+ {d:6.4,pt:'Prenda o fio com fita vermelha no parafuso cor de bronze do {AD}.',en:'Fasten the wire with red tape to the brass screw of the {AD}.',s:LS(6.2,-34,14,10.4),tr:[['new',1,.3,2.4],['ta',1,2.6,5]]},
+ {d:5.4,pt:'Prenda o pedaço branco no parafuso prateado do {AD}.',en:'Fasten the white piece to the silver screw of the {AD}.',s:LS(6.2,38,14,10.4),tr:[['tb',1,.6,3.8]]},
+ {d:6,pt:'Empurre as 3 emendas para o fundo da {X}. Dobre os fios para dentro do {AI}.',en:'Push the 3 splices to the back of the {X}. Fold the wires into the {AI}.',s:LS(4.6,-24,-8,15),tr:[['pin',.8,.6,4.8]]},
+ {d:5.6,pt:'Prenda o {AD} no {AI} com os 2 parafusos do bocal antigo.',en:'Fasten the {AD} to the {AI} with the 2 screws of the old lampholder.',s:LS(4.2,-20,-30,14),ring:[o=>o.set(LX,TY0-4.9,LZ+(clk<3.6?1.65:-1.65)),.32,2,5.2],tr:[['pin',1,.3,1.6]]}]}];
 const R10=[{pt:'Ligando a energia',en:'Turning the power on',m:[
  {d:4.8,pt:'Tire a fita e ligue o disjuntor 16.',en:'Remove the tape and turn breaker 16 ON.',s:rsh([PXX+1.6,-5.6,4],-10,4,8,6),tr:[['bt',0,.4,1.4],['off',0,2,2.8]]},
  {d:5,pt:'Aperte RESET na {H} do escritório até clicar.',en:'Press RESET on the office {H} until it clicks.',s:rsh([0,0,2.4],-18,8,7,5.4),cut:1,ring:[pt3(0,-.185,3),.42,.8,4.6],tr:[['rs0',1,2.2,2.6]]},
@@ -1909,9 +2150,10 @@ const R10=[{pt:'Ligando a energia',en:'Turning the power on',m:[
  {d:5.6,pt:'Prenda a sua régua (power strip) embaixo da mesa. Ligue o cabo dela na tomada do escritório.',en:'Fasten your power strip under the desk. Plug its cord into the office outlet.',s:rsh([-14,-6,8],-28,4,52,38),tr:[['ps',1,.6,3.6]]},
  {d:4.4,pt:'Ligue o computador e a impressora na régua.',en:'Plug the computer and the printer into the power strip.',s:rsh([-16,-10,10],-30,-14,34,22),tr:[]},
  {d:5,pt:'Instale o app do {AC} no celular e siga o folheto. Use o Wi-Fi de 2,4 GHz se o folheto pedir.',en:'Install the {AC} app on your phone and follow the leaflet. Use 2.4 GHz Wi-Fi if the leaflet asks for it.',s:WIDE,tr:[['lamp',1,2,2.4]]}]}];
-const FIN={...DONE,px:1,dA:1,dS:1,dB:1,new:1};
+const LBX={lko:1,lcx:1,lcn:1,ob:1,ow:1,og:1,lhx:1,np:1,str:1,gp:1,wp:1,cl:1,rg:1,rs:1,s0:1,s1:1,s2:1,ta:1,tb:1,pin:1};
+const FIN={...DONE,...LBX,dn:0,j0:1,j1:1,j2:1,low:1,dA:1,dS:1,dB:1,new:1};
 const seg=(id,base,steps,init,light=LROOM,o={})=>({id,base,steps,init,light,room:1,grp:ROOM,open:o.open||WIDE,apply:roomApply,...o});
-const ROOMSEGS=[seg('r1_',1000,R1,{lamp:0},LCEIL,{pen:pen1,open:rsh([PXX+14,-2,3],-10,4,60,44)}),seg('r2_',2000,R2,{cord:1}),seg('r3_',3000,R3,{},{p:[380,40,40],t:[400,0,0],b:[-30,30,20,-20],f:120,n:.04},{open:rsh([400,2,0],-14,24,44,26)}),seg('r4_',4000,R4,{oA:1,oS:1,oB:1,ln:1,lv:1,lw:1,cord:1,pic:1}),seg('r5_',5000,R5,{...DONE,o1:1,o2:1,o3:1}),seg('r9_',9000,R9,{...DONE,low:1,bulb:1,cord:1},LCEIL,{open:rsh([DX-14,TY0-14,24],-10,-22,72,56)}),seg('r10_',10000,R10,{...FIN,bt:1,off:1,bulb:1,cord:1})];
+const ROOMSEGS=[seg('r1_',1000,R1,{lamp:0},LCEIL,{pen:pen1,open:rsh([PXX+14,-2,3],-10,4,60,44)}),seg('r2_',2000,R2,{cord:1}),seg('r3_',3000,R3,{},{p:[380,40,40],t:[400,0,0],b:[-30,30,20,-20],f:120,n:.04},{open:rsh([400,2,0],-14,24,44,26)}),seg('r4_',4000,R4,{oA:1,oS:1,oB:1,ln:1,lv:1,lw:1,cord:1,pic:1}),seg('r5_',5000,R5,{...DONE,o1:1,o2:1,o3:1}),seg('r9_',9000,R9,{...DONE,cord:0,pic:1},LCEIL,{pen:pen1,open:rsh([DX-14,TY0-14,24],-10,-22,72,56)}),seg('r10_',10000,R10,{...FIN,bt:1,off:1,bulb:1,cord:1})];
 // projeto pronto: a câmera desta cena é livre (view.js muda FS)
 const FS={t:[-6,5,6],yaw:-10,pitch:3,w:205,h:130,f:1},FT=11003,FINI={...FIN,pm:1,pe2:1,ps:1,lamp:1,xr:0};
 ROOMSEGS.push(seg('fin_',11000,[{pt:'Projeto pronto',en:'Finished project',m:[{d:4,pt:'',en:'',s:FS,tr:[]}]}],FINI,LROOM,{open:FS}));
@@ -1975,15 +2217,15 @@ function finX(x){const on=x>.0001;if(on!==fXon){fXon=on;const G=[[RC,SX,SY],[RA,
   for(const[r,X,Y]of G){const g=r.grp,s=SEGS.find(q=>q.rig===r);if(on){g.position.set(0,0,0);g.updateMatrixWorld(true);const I=s.init||{},u=s.end,p=k=>p.v=val(s.id+k,u,I[k]||0);p.t=u;p.v=0;r.apply(p,u);g.position.set(X,Y,0);g.children[0].traverse(o=>{if(o.material===M.emt)o.visible=false});g.children.forEach(o=>{if(o.isMesh&&o.material.isMeshBasicMaterial)o.visible=false})}
    else{g.position.set(0,0,0);g.visible=false;g.children[0].traverse(o=>{if(o.material===M.emt)o.visible=true});g.children.forEach(o=>{if(o.isMesh&&o.material.isMeshBasicMaterial)o.visible=true})}}
   if(!XG){XG=new T.Group();ROOM.add(XG);const O=[[-.13,-.13],[.13,-.13],[-.13,.13],[.13,.13]],T4=[[-.15,.99],[0,1.21],[.15,.99],[0,.84]],K=[M.I,M.J,M.K,M.I],tube=(P,m)=>{const c=new T.CatmullRomCurve3(P.map(q=>q.isVector3?q:V(...q)),false,'centripetal'),o=mesh(new T.TubeGeometry(c,Math.round(c.getLength()*2.4),.08,8),m);o.castShadow=false;XG.add(o)};
-   O.forEach(([a,b],k)=>{const q=RM.lp(k,0,0).slice(4,19),z=T4[k];tube([[LX+a*6,CY+.55,LZ+.2+b*3],[LX+a*4,CY+.2,LZ-.7],[LX+a*1.3,CY+b*.6-.05,LZ-1.7],...q,[SX+z[0],SY+4.6,z[1]],[SX+z[0],SY+3.3,z[1]]],K[k])});
+   O.forEach(([a,b],k)=>{const q=RM.lp(k,0,0).slice(4,19),z=T4[k];tube([...q,[SX+z[0],SY+4.6,z[1]],[SX+z[0],SY+3.3,z[1]]],K[k])});
    for(let k=0;k<3;k++){const[a,b]=T4[k];tube([[SX+a,SY-3.3,b],[SX+a,6.5,b],...RM.lq(k,0).slice(5,12),[SX+9,a,b],[-9,a,b],[-3.3,a,b]],K[k]);tube([[3.3,a,b],[BX0/2,a,b],[BX0-3.3,a,b]],K[k])}
-   XG.add(mesh(cyl(.1,.9,20),MR.red,V(SX,SY+4.4,.84)),mesh(cyl(.1,.9,20),MR.red,V(LX+.13,CY+.06,LZ-5.6),[Math.PI/2,0,0]))}
+   XG.add(mesh(cyl(.1,.9,20),MR.red,V(SX,SY+4.4,.84)),mesh(cyl(.1,.9,20),MR.red,V(LX+.13,CY+.08,LZ-5.6),[Math.PI/2,0,0]))}
   for(const[m]of FM){m.transparent=on;m.needsUpdate=true}}
  for(const r of[RA,RB,RC])r.grp.visible=on;if(XG)XG.visible=on;if(on)for(const o of[RM.A,RM.S,RM.B,RM.dA,RM.dB,RM.dS,...RM.rst,...RM.tst])o.visible=false;
  const e=ss1(x);for(const[m,a]of FM){m.opacity=1+(a-1)*e;m.depthWrite=e<.3}}
 const FN={bulb:['lâmpada LED','LED bulb'],strip:['régua de tomadas','power strip'],desk:['mesa','desk'],mcord:['cabo do modem','modem cord'],ecord:['cabo do eero','eero cord'],cab:['caixa do modem','modem cabinet'],eero:['eero','eero'],win:['janela','window'],wp:['cano de PVC do teto','PVC ceiling pipe'],gp:['canos cinza do teto','gray ceiling pipes'],foam:['espuma','spray foam'],frame:['quadro azul','blue frame'],sign:['quadro','picture'],red:['retorno, fio preto com fita vermelha','switched hot, black wire with red tape'],ring:['parafuso','screw']};
 let fMap=null;
-function finName(o,p){if(!fMap){fMap=new Map();const s=(k,...a)=>a.forEach(q=>fMap.set(q,k));s('box',RM.A,RM.S,RM.B);s('C',RM.cx);s('A',...RM.p);s('D',RM.e1,RM.e2,RM.e3);s('wp',RM.wp);s('gp',RM.gp);s('foam',RM.foam);s('E',...RM.jst,...RM.bst);s('AG',...RM.shm);s('X',RM.X);s('AD',RM.ld,RM.lh);s('bulb',RM.bl);s('dA',RM.dA);s('dB',RM.dB);s('dS',RM.dS);s('H',...RM.rst,...RM.tst);s('mcord',RM.pm.g);s('ecord',RM.pe.g);s('strip',RM.ps.g);s('tb',RM.tb);s('T',RM.T);s('win',RM.ow);s('base',RM.base);s('N',...RM.hs.flat());s('G',RA.cov,RC.cov);s('AA',RB.cov);s('H',RA.outlet,RB.outlet);s('AB',RB.out2);s('AC',RC.outlet);for(const r of[RA,RB,RC]){s('box',r.grp.children[0]);for(const k in r.nuts)s(r.nuts[k].userData.m.color.getHex()===0xc92a22?'MR':'M',r.nuts[k])}}
+function finName(o,p){if(!fMap){fMap=new Map();const s=(k,...a)=>a.forEach(q=>fMap.set(q,k));s('box',RM.A,RM.S,RM.B);s('C',RM.cx);s('A',...RM.p);s('D',RM.e1,RM.e2,RM.e3);s('wp',RM.wp);s('gp',RM.gp);s('foam',RM.foam);s('E',...RM.jst,...RM.bst);s('AG',...RM.shm);s('X',RM.X);s('AI',RM.X2);s('AJ',RM.cl);s('M',RM.nO[0],RM.nO[1],RM.nO[2],RM.nN[0]);s('MR',RM.nN[1],RM.nN[2]);s('AD',RM.ld,RM.lh);s('bulb',RM.bl);s('dA',RM.dA);s('dB',RM.dB);s('dS',RM.dS);s('H',...RM.rst,...RM.tst);s('mcord',RM.pm.g);s('ecord',RM.pe.g);s('strip',RM.ps.g);s('tb',RM.tb);s('T',RM.T);s('win',RM.ow);s('base',RM.base);s('N',...RM.hs.flat());s('G',RA.cov,RC.cov);s('AA',RB.cov);s('H',RA.outlet,RB.outlet);s('AB',RB.out2);s('AC',RC.outlet);for(const r of[RA,RB,RC]){s('box',r.grp.children[0]);for(const k in r.nuts)s(r.nuts[k].userData.m.color.getHex()===0xc92a22?'MR':'M',r.nuts[k])}}
  const m=o.material;if(m===M.I)return'I';if(m===M.J)return'J';if(m===M.K||m===M.cu)return'K';let k='',q=o;while(q&&!(k=fMap.get(q)))q=q.parent;if(m===MR.red&&!k)return'red';if(!k)return'';
  const l=(X,Y)=>[p.x-X,p.y-Y],face=(x,y,c=0)=>Math.abs(x-c)<.72&&Math.abs(y)<1.45;
  if(k==='box')return m===M.cast||Math.max(Math.abs(p.x-(p.x>24?BX0:p.x<-30?SX:0)),Math.abs(p.y-(p.x<-30?SY:0)))>2.05?'C':'F';if(k==='dA')return face(...l(0,0))?'H':'G';if(k==='dS')return face(...l(SX,SY))?'AC':'G';if(k==='dB'){const c=l(BX0,0);return face(...c,-.906)?'H':face(...c,.906)?'AB':'AA'}
@@ -2026,6 +2268,8 @@ const para=(x,seen=new Set())=>x.includes('|')?'<ul>'+x.split('|').map(q=>`<li>$
 if(!mem.get('mig14b',0)){for(const k in marks)if(k.startsWith('0-3.'))delete marks[k];mem.set('marks3',marks);mem.set('mig14b',1)}
 // 23/12: caminho novo do eletroduto; as marcas dos capítulos 2 a 5 são apagadas uma vez
 if(!mem.get('migRota',0)){for(const k in marks)if(/^[1-4]-/.test(k))delete marks[k];mem.set('marks3',marks);mem.set('migRota',1)}
+// 23/12: o capítulo 9 passou de 1 para 9 passos; o 4.7 perdeu a primeira instrução; quem estava no capítulo 10 continua nele
+if(!mem.get('mig9',0)){for(const k in marks)if(k.startsWith('8-')||k.startsWith('3-6.'))delete marks[k];mem.set('marks3',marks);const a0=mem.get('at',0),i9=STEPS.findIndex(s=>s.ch===8);if(i9>0&&a0>i9)mem.set('at',a0+8);mem.set('mig9',1)}
 const mk1=(i,j)=>STEPS[i].ch+'-'+STEPS[i].k+'.'+j,stepOK=i=>STEPS[i].m.every((_,j)=>marks[mk1(i,j)]);
 function texts(){const seenW=new Set();document.title=lang==='pt'?'Instalação das tomadas do basement em 3D':'Basement Office Outlet Installation in 3D';document.documentElement.lang=lang==='pt'?'pt-BR':'en';document.querySelectorAll('[data-u]').forEach(e=>e.innerHTML=e.dataset.u==='warn'?'<ul>'+tx(UI.warn).split('|').map(x=>`<li>${rich(x,seenW)}</li>`).join('')+'</ul>':rich(tx(UI[e.dataset.u])));document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',tx(UI[e.dataset.a])));$('lang').textContent=lang==='pt'?'EN':'PT';$('lang').setAttribute('aria-label',lang==='pt'?'English':'Português');$('bar').setAttribute('aria-label',tx(UI.time));$('sr').setAttribute('aria-label',tx(UI.speed));$('al').setAttribute('aria-label',tx(UI.look));$('clr').textContent=tx(UI.clear);
  list();menu();finText();shown='';panel()}
@@ -2189,7 +2433,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; o progresso fica no localStorage */
-(()=>{const V='5783c7482f06';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='a1b09420d73e';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)location.replace('?v='+v)}}catch(e){}busy=false}
 addEventListener('pageshow',c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()})})()</script>
 </body></html>
