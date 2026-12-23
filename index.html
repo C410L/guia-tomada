@@ -1989,6 +1989,8 @@ const rich=(s,seen=new Set())=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 // recolhida: a mesma instrução da caixa aberta, inteira
 const item=(s,j,n,seen)=>`<button class="n" role="checkbox" aria-checked="${!!marks[mk1(n,j)]}" aria-label="${tx(UI.done)}: ${j+1}">${j+1}.</button><div class="txt">${rich(tx(s.m[j]),seen)}</div>`;
 const para=(x,seen=new Set())=>x.includes('|')?'<ul>'+x.split('|').map(q=>`<li>${rich(q,seen)}</li>`).join('')+'</ul>':rich(x,seen);
+// 23/12: o passo 1.4 ganhou uma instrução no começo; as marcas antigas dele são apagadas uma vez
+if(!mem.get('mig14',0)){for(const k in marks)if(k.startsWith('1-4.'))delete marks[k];mem.set('marks3',marks);mem.set('mig14',1)}
 const mk1=(i,j)=>STEPS[i].ch+'-'+STEPS[i].k+'.'+j,stepOK=i=>STEPS[i].m.every((_,j)=>marks[mk1(i,j)]);
 function texts(){const seenW=new Set();document.documentElement.lang=lang==='pt'?'pt-BR':'en';document.querySelectorAll('[data-u]').forEach(e=>e.innerHTML=e.dataset.u==='warn'?'<ul>'+tx(UI.warn).split('|').map(x=>`<li>${rich(x,seenW)}</li>`).join('')+'</ul>':rich(tx(UI[e.dataset.u])));document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',tx(UI[e.dataset.a])));$('lang').textContent=lang==='pt'?'EN':'PT';$('lang').setAttribute('aria-label',lang==='pt'?'English':'Português');$('bar').setAttribute('aria-label',tx(UI.time));$('sr').setAttribute('aria-label',tx(UI.speed));$('al').setAttribute('aria-label',tx(UI.look));$('clr').textContent=tx(UI.clear);
  list();menu();finText();shown='';panel()}
@@ -2152,7 +2154,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; o progresso fica no localStorage */
-(()=>{const V='c1070b315707';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='ccdfa6d40a7d';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)location.replace('?v='+v)}}catch(e){}busy=false}
 addEventListener('pageshow',c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()})})()</script>
 </body></html>
