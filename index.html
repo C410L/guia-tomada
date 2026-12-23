@@ -1683,8 +1683,8 @@ const DNA=.175,AX=V(0,0,0),SY=11.5,BX0=82,CY=TY0-1.75,CL=TY0-1.5,LX=Z0+11.6,LZ=5
  // vigas: vão em direção à parede da tomada, como nas fotos
  for(const x of JX){const j=boxM(WD,1.6,TY0-JB,130,x,(TY0+JB)/2,65);{const u=j.geometry.attributes.uv,p=j.geometry.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,p.getZ(i)/22,(p.getY(i)+p.getX(i))/18)}j.castShadow=false;st.add(j)}
  // cano de esgoto
- const h=Math.PI/2,sx=20,sz=4.35,ty=40.2;st.add(mesh(cyl(2.2,ty+5,36),MR.pvc,V(sx,(ty-5)/2,sz)));st.add(mesh(new T.SphereGeometry(2.2,28,16),MR.pvc,V(sx,ty,sz)),mesh(cyl(2.2,190,32),MR.pvc,V(sx+95,ty,sz),[0,0,h]));for(const[y,l]of[[-3.4,3.2],[ty-4.4,3.4],[17,3]])st.add(mesh(lathe([[0,-l/2],[2.75,-l/2],[2.85,-l/2+.25],[2.85,l/2-.6],[2.6,l/2-.2],[2.5,l/2],[0,l/2]]),MR.pvc,V(sx,y,sz)));
- const el=mesh(new T.TorusGeometry(4,2.2,20,24,h),MR.pvc,V(sx+4,-5,sz));el.rotation.z=Math.PI;st.add(el);st.add(mesh(cyl(2.2,190,32),MR.pvc,V(sx+99,-9,sz),[0,0,h]));st.add(mesh(cyl(2.8,2.6,32),MR.pvc,V(sx+5,-9,sz),[0,0,h]));
+ const h=Math.PI/2,sx=20,sz=4.35,ty=40.2;st.add(mesh(cyl(2.2,ty+5,36),MR.pvc,V(sx,(ty-5)/2,sz)));st.add(mesh(new T.SphereGeometry(2.2,28,16),MR.pvc,V(sx,ty,sz)),mesh(cyl(2.2,190,32),MR.pvc,V(sx,ty,sz+95),[h,0,0]));for(const[y,l]of[[-3.4,3.2],[ty-4.4,3.4],[17,3]])st.add(mesh(lathe([[0,-l/2],[2.75,-l/2],[2.85,-l/2+.25],[2.85,l/2-.6],[2.6,l/2-.2],[2.5,l/2],[0,l/2]]),MR.pvc,V(sx,y,sz)));
+ const eg=new T.TorusGeometry(4,2.2,20,24,h);eg.rotateZ(Math.PI);eg.rotateY(-h);st.add(mesh(eg,MR.pvc,V(sx,-5,sz+4)));st.add(mesh(cyl(2.2,190,32),MR.pvc,V(sx,-9,sz+99),[h,0,0]));st.add(mesh(cyl(2.8,2.6,32),MR.pvc,V(sx,-9,sz+5),[h,0,0]));
  // quadro azul e placa
  const fr=rr(17,17,.3);fr.holes.push(rr(8,9,.2,T.Path));st.add(mesh(ext(fr,2.6,.06),MR.teal,V(-10,25,.05)));st.add(boxM(MR.pvc,8,9,.2,-10,25,.3));st.add(boxM(MR.brown,6.4,5,.7,-27,27,.38,.08),boxM(MR.gold,4.9,3.6,.08,-27,27,.76));
  // quadro de madeira com coração
@@ -1949,7 +1949,7 @@ const LBEN={p:[380,40,40],t:[400,0,0],b:[-30,30,20,-20],f:120,n:.04};
 const DONE={cord:1,ts1:1,A:1,S:1,B:1,h00:1,h01:1,h10:1,h11:1,h20:1,h21:1,pic:1,pf:1,e3:1,pa:1,pb:1,pc:1,pd:1,pe:1,e1:1,e2:1,dn:1,k0:1,k1:1,k2:1,k3:1,k4:1,k5:1,k6:1,q0:1,q1:1,q2:1,q3:1,q4:1,q5:1,q6:1};
 const pt3=(x,y,z)=>o=>o.set(x,y,z);
 const UP=(x,z,w,h)=>rsh([x,TY0-5,z],-14,-46,w,h);
-const R2=[{pt:'Marcando as tomadas',en:'Marking the outlets',wr:['Não raspe a tinta do cano nem da parede.','Do not scrape the paint on the pipe or on the wall.'],ck:['Olhe o cano deitado perto da marca do modem. Se ele ocupar o lugar da caixa, pare e envie uma foto.','Look at the horizontal pipe near the modem mark. If it takes the place of the box, stop and send a photo.'],m:[
+const R2=[{pt:'Marcando as tomadas',en:'Marking the outlets',wr:['Não raspe a tinta do cano nem da parede.','Do not scrape the paint on the pipe or on the wall.'],m:[
  {d:5,pt:'Encontre a linha onde a {W} encontra a {V}.',en:'Find the line where the {W} meets the {V}.',s:rsh([-6,8,1],-10,5,196,124),tr:[['led',1,1,4]]},
  {d:5.6,pt:'Marque a {F} do escritório embaixo do quadro azul. O centro fica a 90-3/4" (2,31 m) da borda direita do quadro do coração. A borda de baixo fica nessa linha.',en:'Mark the {F} for the office below the blue frame. The center sits 90-3/4" (2.31 m) from the right edge of the heart picture. The bottom edge sits on that line.',s:rsh([-3,12,1],-12,5,56,46),lab:[['Tomada do escritório','Office outlet'],pt3(0,2,.1),50,-50,1.6,5.4],tr:[['oA',1,.8,2.4]]},
  {d:5.6,pt:'Marque a {F} do modem na mesma altura. O centro fica 59" (1,50 m) à direita do {U}, logo depois da borda direita da caixa do modem.',en:'Mark the {F} for the modem at the same height. The center sits 59" (1.50 m) to the right of the {U}, just past the right edge of the modem cabinet.',s:rsh([BX0-6,14,2],-8,4,62,50),lab:[['Tomada do modem','Modem outlet'],pt3(BX0,2,.1),-60,-60,2,5.4],tr:[['oB',1,1.2,2.8]]},
@@ -2436,7 +2436,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; o progresso fica no localStorage */
-(()=>{const V='237926ea61cb';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='87c70e5dc468';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)location.replace('?v='+v)}}catch(e){}busy=false}
 addEventListener('pageshow',c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()})})()</script>
 </body></html>
