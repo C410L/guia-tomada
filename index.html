@@ -935,16 +935,16 @@ const PARTS={
 "extension rings"
 ],
 "m": [
-"RACO 128",
-"RACO 128"
+"RACO 130 ou RACO 128",
+"RACO 130 or RACO 128"
 ],
 "z": [
 "4\" x 1-1/2\"",
 "4\" x 1-1/2\""
 ],
 "q": [
-"1 unidade. Ainda falta comprar",
-"1 piece. Still to buy"
+"1 unidade",
+"1 piece"
 ],
 "c": [
 "Não confirmado",
@@ -973,8 +973,8 @@ const PARTS={
 "For 14 to 12 AWG wire"
 ],
 "q": [
-"1 de um pacote com 8. Ainda falta comprar",
-"1 from a pack of 8. Still to buy"
+"1 de um pacote com 8",
+"1 from a pack of 8"
 ],
 "c": [
 "Não confirmado",
@@ -1033,8 +1033,8 @@ const PARTS={
 "#8-32 x 3/4\""
 ],
 "q": [
-"2 de um pacote com 12. Ainda falta comprar",
-"2 from a pack of 12. Still to buy"
+"2 de um pacote com 12",
+"2 from a pack of 12"
 ],
 "c": [
 "Não confirmado",
@@ -1060,8 +1060,8 @@ const PARTS={
 "#8 x 2-1/4\""
 ],
 "q": [
-"3, um por abraçadeira do teto. Ainda falta comprar",
-"3, one per ceiling strap. Still to buy"
+"3, um por abraçadeira do teto",
+"3, one per ceiling strap"
 ],
 "c": [
 "Não confirmado",
@@ -2433,7 +2433,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; o progresso fica no localStorage */
-(()=>{const V='a1b09420d73e';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='190cdcde2a94';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)location.replace('?v='+v)}}catch(e){}busy=false}
 addEventListener('pageshow',c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()})})()</script>
 </body></html>
