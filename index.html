@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Basement Office Outlet Installation in 3D</title>
-<meta name="robots" content="noindex,nofollow">
+
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#15181b;--dim:#565b60;--act:#0b57d0;--ok:#1b7a3d;--stop:#c4321c;--line:#15181b24;--a:.78;--sb:env(safe-area-inset-bottom,0px)}
@@ -94,7 +94,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 #fn{position:fixed;left:0;top:0;z-index:4;padding:10px 16px;border-radius:14px;max-width:min(380px,calc(100vw - 20px));text-align:center;display:none;cursor:default}.fin #fn:not([hidden]){display:block}#fn .l{color:var(--act);text-decoration:underline;text-underline-offset:3px}#fn[data-part]{cursor:pointer}
 @media(max-width:699px){#fm button{padding:0 14px}#fm{left:12px;transform:none}#fs{left:12px;display:none}#fs button{padding:0 12px}body:not([data-fm=free]) #fs{display:grid;grid-template-columns:auto;justify-items:stretch;border-radius:22px}#fs button{border-radius:18px}}
 @media(max-width:800px) and (min-width:700px){#fs{bottom:calc(178px + var(--sb))}}
-/* menu da tela inicial, em lista */
+/* menu da tela inicial, em lista (escolha) */
 #mn{display:grid;margin:3px 0 -12px}#mn button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;text-align:left;border-top:1px solid #15181b26}#mn button[hidden]{display:none}#mn button:active{opacity:.6}#mn .cv{width:22px;height:22px;flex:none;color:var(--dim)}#mn #go{border-top:0;min-height:66px;color:var(--act);font-size:1.16em}#mn #go:disabled{opacity:.5}#go b{display:block;line-height:1.2}#go small{display:block;font-size:.76em;line-height:1.25;color:var(--dim)}#go small[hidden]{display:none}#mn #go .cv{color:var(--act);width:26px;height:26px;margin-right:-2px}
 @media(max-aspect-ratio:1/1) and (min-width:700px){#intro{padding:28px 30px;gap:16px}}
 @media(max-width:699px),(min-aspect-ratio:1/1){#mn button{min-height:46px}#mn #go{min-height:56px}}
@@ -2141,4 +2141,8 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
  if(live&&raw<.2){acc+=raw;if(++cnt===45){const a=acc/cnt;acc=cnt=0;if(a>.0215){if(pr>1.5)pr=Math.max(1.5,pr-.25);else if(!body.classList.contains('noblur')){body.classList.add('noblur');return}else if(pr>1)pr=Math.max(1,pr-.25);else return;R.setPixelRatio(pr);R.setSize(VW.W,VW.H,false);dirty=true}}}else if(!live)acc=cnt=0}
 finInit();setSpeed(speed);texts();menu();show();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
-</script></body></html>
+</script><script>/* atualiza sozinho ao abrir o app; o progresso fica no localStorage */
+(()=>{const V='43338d745798';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)location.replace('?v='+v)}}catch(e){}busy=false}
+addEventListener('pageshow',c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()})})()</script>
+</body></html>
