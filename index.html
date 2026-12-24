@@ -1642,17 +1642,55 @@ function strap(){ // cano ao longo de y, pé para +x, parede em z=-.36
  const s=new T.Shape(),r=.365,R=.43;s.moveTo(-R,-.36);s.lineTo(-R,0);s.absarc(0,0,R,Math.PI,0,true);s.lineTo(R,-.3);s.lineTo(1.25,-.3);s.lineTo(1.25,-.36);s.lineTo(r,-.36);s.lineTo(r,0);s.absarc(0,0,r,0,Math.PI,false);s.lineTo(-r,-.36);s.closePath();const b=new T.ExtrudeGeometry(s,{depth:.62,bevelEnabled:true,bevelSize:.01,bevelThickness:.01,bevelSegments:1,curveSegments:14});b.translate(0,0,-.31);const g=new T.Group();g.add(mesh(b,M.emt,null,[Math.PI/2,0,0]));g.children[0].rotation.set(-Math.PI/2,0,0);g.children[0].scale.set(1,-1,1);g.children[0].material=std({color:0xd6dadd,roughness:.35,metalness:.9,side:T.DoubleSide});g.add(mesh(new T.CircleGeometry(.12,24),M.hole,V(.86,0,-.283)));return g}
 const thr=(r,len,hex)=>{const g=new T.Group();g.add(screw(M.steel,r,len,hex));const n=Math.round(len*13),p=[];for(let i=0;i<=n*12;i++){const a=i/12*Math.PI*2,z=-.12-(len-.2)*i/(n*12);p.push(V(Math.cos(a)*r*.5,Math.sin(a)*r*.5,z))}g.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p),n*14,r*.1,5),M.steel));return g};
 const nScrew=()=>screw(M.steel,.2,1.1,true);
-function drill(){const g=new T.Group(),h=Math.PI/2,side=(d,b,m,pts)=>{const s=new T.Shape();pts(s);const o=exz(s,d,b,m);o.rotation.y=-h;g.add(o)};
- // corpo do motor, anel de torque e mandril com sulcos
- g.add(mesh(lathe([[0,2.05],[.86,2.05],[.95,2.2],[1,2.9],[1,5.7],[.94,6.3],[.78,6.62],[0,6.66]],64),MR.navy,null,[h,0,0]),mesh(lathe([[0,1.42],[.8,1.42],[.86,1.48],[.86,2.0],[.8,2.06],[0,2.06]],64),MR.black,null,[h,0,0]),mesh(lathe([[0,-.02],[.2,-.02],[.3,.1],[.42,.36],[.6,.66],[.62,.74],[.62,1.32],[.56,1.42],[0,1.42]],64),MR.rubber,null,[h,0,0]));
- for(let i=0;i<20;i++){const a=i/20*Math.PI*2,o=boxM(MR.black,.07,.07,.5,Math.cos(a)*.61,Math.sin(a)*.61,1.02,.02);o.rotation.z=a;g.add(o);const q=boxM(MR.black,.05,.09,.42,Math.cos(a)*.86,Math.sin(a)*.86,1.74,.015);q.rotation.z=a;g.add(q)}
- side(1.24,.2,MR.dgray,s=>{s.moveTo(4.0,-.55);s.lineTo(6.2,-.55);s.bezierCurveTo(6.05,-1.4,5.85,-2.4,6.0,-4.5);s.lineTo(4.55,-4.5);s.bezierCurveTo(4.5,-3.2,4.42,-2.5,4.3,-1.9);s.quadraticCurveTo(4.15,-1.3,4.0,-.55)});
- g.add(mesh(lathe([[0,5.75],[1.03,5.75],[1.03,6.1],[.97,6.4],[.8,6.68],[0,6.7]],64),MR.dgray,null,[h,0,0]));
- side(.6,.12,MR.orange,s=>{s.moveTo(3.62,-.92);s.lineTo(4.7,-.92);s.lineTo(4.7,-2.15);s.lineTo(4.12,-2.15);s.quadraticCurveTo(4.05,-1.45,3.62,-.92)});
- g.add(boxM(MR.navy,1.75,.5,3.0,0,-4.6,4.95,.16),boxM(MR.black,1.9,1.15,3.25,0,-5.38,4.9,.2),boxM(MR.rubber,1.94,.12,2.6,0,-5.2,4.9,.05),boxM(MR.orange,.5,.2,.08,0,-5.0,3.26,.03),boxM(MR.black,.62,.3,.5,0,1.0,3.1,.1));
- for(const x of[-1,1])for(let i=0;i<5;i++)g.add(boxM(MR.black,.08,.09,.8,x*.985,-.4+i*.2,5.0,.02));
- for(const x of[-1,1]){for(const[y,z]of[[-1.05,5.55],[-2.6,5.4],[-4.05,5.3]])g.add(mesh(cyl(.09,.05,16),M.steel,V(x*.835,y,z),[0,0,h]));g.add(boxM(MR.navy,.07,.6,.7,x*.98,.42,3.5,.03))}g.add(boxM(MR.navy,1.3,.06,2.6,0,.985,4.4,.02),mesh(cyl(.13,.04,20),M.white,V(0,-.72,3.02),[h,0,0]));
- const lb=[];for(const x of[-1,1]){const a=decal(2.2,.62,word('BLUE RIDGE','#ffffff',.62,'#17181b'));a.position.set(x*1.012,0,3.9);a.rotation.y=x*h;const c=decal(2.4,.6,word('20V Max  BLUE RIDGE','#ffffff',.5,'#17181b'));c.position.set(x*.962,-5.4,4.9);c.rotation.y=x*h;lb.push(a,c)}
+// furadeira igual a da casa (Blue Ridge 20V): perfis tirados da foto de lado, em pixels. z = (1375-X)/190, y = (285-Y)/190
+function drill(){const g=new T.Group(),h=Math.PI/2,Z=X=>(1375-X)/190,Y=v=>(285-v)/190,
+ M2=drill.m||(drill.m={navy:std({color:0x2a4c7e,roughness:.45}),navy2:std({color:0x2d5590,roughness:.4}),grip:std({color:0x9f998d,roughness:.68}),silver:std({color:0xdfe2e4,roughness:.3,metalness:.6}),silver2:std({color:0xb9bab6,roughness:.45,metalness:.35}),blk:std({color:0x2c2e31,roughness:.38}),rib:std({color:0x44474c,roughness:.36}),blk2:std({color:0x121315,roughness:.6}),batt:std({color:0x383a40,roughness:.7}),amber:std({color:0xf28a1c,roughness:.45})}),
+ // perfil extrudado na largura (x), com cantos arredondados: meia largura w, chanfro b, raio do canto rc
+ pl=(w,b,m,pts,rc=14,x=0)=>{const s=new T.Shape(),P=pts.map(([X,v])=>[Z(X),Y(v)]),n=P.length,r=rc/190;for(let i=0;i<n;i++){const a=P[(i+n-1)%n],c=P[i],d=P[(i+1)%n],l1=Math.hypot(a[0]-c[0],a[1]-c[1]),l2=Math.hypot(d[0]-c[0],d[1]-c[1]),t1=Math.min(r,l1*.45)/l1,t2=Math.min(r,l2*.45)/l2,p=[c[0]+(a[0]-c[0])*t1,c[1]+(a[1]-c[1])*t1],q=[c[0]+(d[0]-c[0])*t2,c[1]+(d[1]-c[1])*t2];i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]);s.quadraticCurveTo(c[0],c[1],q[0],q[1])}
+  const o=exz(s,Math.max(.001,w*2-b*2),b,m);o.rotation.y=-h;o.position.x=x;g.add(o);return o},
+ // peça redonda em volta do eixo: pares [raio, X da foto]
+ rd=(m,pr)=>g.add(mesh(lathe(pr.map(([r,X])=>[r,Z(X)]),72),m,null,[h,0,0])),
+ ribs=(m,n,r,X0,X1,wd,a0=0)=>{for(let i=0;i<n;i++){const a=a0+i/n*Math.PI*2,o=boxM(m,wd,.09,(X1-X0)/190,Math.cos(a)*r,Math.sin(a)*r,(Z(X0)+Z(X1))/2,.04);o.rotation.z=a-h;g.add(o)}},
+ both=f=>{for(const x of[-1,1])f(x)},dot=(X,v,w,r=.085)=>both(s=>{g.add(mesh(cyl(r,.06,20),M2.silver2,V(s*w,Y(v),Z(X)),[0,0,h]),mesh(cyl(r*.5,.07,6),M2.blk2,V(s*w,Y(v),Z(X)),[0,0,h]))});
+ // mandril: ponta, luva da frente e luva de trás com ressaltos; anel de torque; caixa de engrenagens
+ rd(M2.blk,[[0,1375],[.27,1375],[.4,1366],[.56,1335],[.68,1300],[.7,1150],[.64,1142],[0,1142]]);ribs(M2.rib,12,.68,1185,1310,.17);
+ rd(M2.blk2,[[0,1145],[.56,1145],[.56,1128],[0,1128]]);rd(M2.blk,[[0,1130],[.73,1130],[.73,1042],[.66,1032],[0,1032]]);ribs(M2.rib,14,.72,1045,1118,.19,.11);
+ rd(M2.silver2,[[0,1034],[.5,1034],[.5,1000],[0,1000]]);rd(M2.blk,[[0,1002],[.78,1002],[.82,992],[.82,902],[.84,898],[.84,850],[0,850]]);ribs(M2.rib,8,.83,905,996,.42,h/2);
+ rd(M2.silver,[[0,852],[.74,852],[.74,838],[0,838]]);
+ pl(.72,.14,M2.silver,[[850,115],[760,76],[740,110],[742,455],[800,470],[850,440]],18);
+ both(s=>pl(.05,.035,M2.silver,[[765,85],[842,100],[842,445],[775,455],[735,400],[638,392],[640,372],[702,335],[702,190],[640,160],[642,120]],10,s*.79));
+ pl(.74,.1,M2.silver2,[[760,100],[642,112],[642,160],[702,190],[702,335],[640,372],[640,398],[742,405],[760,420]],10);
+ // corpo do motor azul, ressalto de cima e base do gatilho
+ pl(.78,.3,M2.navy,[[755,82],[610,72],[470,76],[420,108],[300,104],[196,130],[180,200],[190,345],[215,392],[300,402],[640,405],[750,440]],30);
+ both(s=>{pl(.04,.03,M2.navy,[[300,128],[415,122],[470,92],[665,90],[690,150],[640,150],[630,128],[480,128],[430,160],[320,165]],8,s*.79);pl(.03,.02,M2.blk2,[[515,148],[590,146],[598,158],[520,162]],4,s*.82);pl(.03,.02,M2.blk2,[[520,382],[585,384],[578,396],[528,394]],4,s*.79)});
+ // traseira: tampa cinza, rasgos escuros e hastes azuis
+ pl(.66,.14,M2.grip,[[196,182],[158,210],[160,330],[200,352],[240,345],[235,180]],30);
+ both(s=>{pl(.02,.012,M2.blk2,[[205,172],[292,168],[308,200],[308,345],[285,366],[215,350],[206,330]],14,s*.785);pl(.03,.02,M2.grip,[[160,208],[230,205],[236,335],[166,332]],14,s*.8);
+  for(const v of[212,249,286,323])pl(.04,.03,M2.navy,[[215,v-9],[305,v-11],[305,v+11],[215,v+9]],8,s*.83)});
+ // base azul da frente, em volta do gatilho; gatilho e botão de direção laranja
+ pl(.6,.14,M2.navy,[[600,400],[862,430],[850,540],[800,548],[715,535],[690,560],[668,668],[600,668],[590,600],[640,500],[600,440]],22);
+ pl(.27,.11,M2.amber,[[705,528],[795,538],[764,575],[752,600],[750,660],[725,674],[668,658],[680,600],[688,560]],26);
+ both(s=>{pl(.06,.045,M2.amber,[[600,440],[688,444],[696,462],[686,480],[600,476],[594,458]],14,s*.62);for(const X of[622,650])pl(.012,.006,M2.blk2,[[X,450],[X+20,460],[X,470]],2,s*.69)});
+ // cabo cinza curvo, com frisos azuis e o losango do meio
+ pl(.54,.26,M2.grip,[[235,372],[400,392],[560,400],[640,455],[636,520],[608,590],[598,650],[645,672],[632,730],[598,830],[548,940],[520,985],[340,992],[332,930],[345,860],[375,730],[400,610],[424,515],[405,482],[320,455],[245,425]],60);
+ both(s=>{const w=s*.545,st=a=>pl(.022,.014,M2.navy2,a,5,w);
+  st([[405,438],[498,442],[545,500],[520,575],[500,620],[452,636],[446,622],[488,606],[503,570],[528,502],[490,460],[405,456]]);st([[574,466],[592,478],[548,632],[532,634],[552,560]]);
+  pl(.03,.02,M2.navy2,[[462,688],[494,681],[516,702],[482,826],[448,846],[424,820]],6,w);st([[447,912],[432,990],[418,990],[434,918]])});
+ dot(455,105,.79);dot(218,136,.79);dot(232,405,.66);dot(797,495,.61);dot(393,740,.545);dot(536,818,.545);
+ // pé azul onde entra a bateria
+ pl(.7,.18,M2.navy,[[335,968],[525,952],[590,985],[632,1035],[615,1095],[560,1165],[285,1165],[262,1090],[268,1030],[300,990]],30);dot(462,1024,.71);dot(592,1040,.71,.1);
+ // bateria preta chanfrada, mais comprida para a frente, com a trava laranja
+ pl(.98,.12,M2.batt,[[760,1128],[815,1190],[815,1420],[775,1455],[210,1455],[172,1420],[172,1180],[215,1135],[600,1135],[650,1090],[730,1090]],26);
+ pl(.8,.08,M2.blk2,[[230,1118],[610,1118],[610,1142],[230,1142]],6);
+ pl(.62,.09,M2.amber,[[690,1078],[790,1100],[826,1135],[820,1210],[790,1215],[668,1160],[666,1095]],20);for(const k of[0,1,2])pl(.45,.025,M2.amber,[[712+k*30,1078+k*8],[724+k*30,1080+k*8],[716+k*30,1140+k*14],[704+k*30,1138+k*14]],4);
+ both(s=>pl(.05,.035,M2.batt,[[200,1215],[780,1215],[790,1300],[780,1420],[200,1420]],30,s*.96));
+ // etiquetas e números do anel
+ const lb=[],mt=(x,w,hh)=>{x.save();x.translate(w,hh);x.restore()},mount=(x,c,ox,oy,s)=>{x.strokeStyle=c;x.lineWidth=s*.14;x.lineJoin='miter';x.beginPath();x.moveTo(ox,oy+s*.8);x.lineTo(ox+s*.5,oy+s*.05);x.lineTo(ox+s,oy+s*.8);x.closePath();x.stroke();x.beginPath();x.moveTo(ox+s*.4,oy+s*.72);x.lineTo(ox+s*.62,oy+s*.38);x.lineTo(ox+s*.78,oy+s*.72);x.stroke()},
+  txt=(x,t,X,y,px,c='#fff',al='left')=>{x.fillStyle=c;x.font='bold '+px+'px Arial,sans-serif';x.textAlign=al;x.textBaseline='middle';x.fillText(t,X,y)};
+ for(const s of[-1,1]){const a=decal(1.66,.66,(x,w,hh)=>{x.fillStyle='#141518';x.fillRect(0,0,w,hh);mount(x,'#f6c21b',w*.07,hh*.14,hh*.74);txt(x,'BLUE',w*.44,hh*.31,hh*.4);txt(x,'RIDGE',w*.44,hh*.72,hh*.4)});a.position.set(s*.842,Y(262),Z(505));a.rotation.y=s*h;
+  const c=decal(2.9,.62,(x,w,hh)=>{x.fillStyle='#1f4470';x.fillRect(0,0,w,hh);if(s<0){x.fillStyle='#f6a01b';x.fillRect(0,0,w*.27,hh*.5);x.fillStyle='#7fb2c8';x.fillRect(0,hh*.5,w*.27,hh*.5);txt(x,'Lithium',w*.135,hh*.26,hh*.29,'#fff','center');txt(x,'1.5 Ah',w*.135,hh*.75,hh*.33,'#12304f','center');mount(x,'#f6a01b',w*.3,hh*.16,hh*.68);txt(x,'BLUE',w*.44,hh*.31,hh*.34);txt(x,'RIDGE',w*.44,hh*.72,hh*.34);x.fillStyle='#fff';x.fillRect(w*.66,hh*.18,3,hh*.64);txt(x,'20V',w*.69,hh*.52,hh*.5);txt(x,'Max',w*.875,hh*.62,hh*.26);return}txt(x,'20V',w*.02,hh*.52,hh*.5);txt(x,'Max',w*.205,hh*.62,hh*.27);x.fillStyle='#fff';x.fillRect(w*.3,hh*.18,3,hh*.64);mount(x,'#f6a01b',w*.34,hh*.16,hh*.7);txt(x,'BLUE',w*.475,hh*.31,hh*.31);txt(x,'RIDGE',w*.475,hh*.72,hh*.31);x.fillStyle='#f6a01b';x.fillRect(w*.7,0,w*.3,hh*.5);x.fillStyle='#7fb2c8';x.fillRect(w*.7,hh*.5,w*.3,hh*.5);txt(x,'Lithium',w*.85,hh*.26,hh*.3,'#fff','center');txt(x,'1.5 Ah',w*.85,hh*.75,hh*.34,'#12304f','center')});c.position.set(s*1.012,Y(1318),Z(492));c.rotation.y=s*h;lb.push(a,c)}
+ const tq=document.createElement('canvas');tq.width=2048;tq.height=64;{const x=tq.getContext('2d');x.fillStyle='#1c1d1f';x.fillRect(0,0,2048,64);const L=['1','■','3','■','5','■','7','■','9','■','11','■','13','■','15','■','17','■','⌁','■'];for(let k=0;k<L.length;k++){x.save();x.translate((k+.5)*2048/L.length,32);x.rotate(-h);txt(x,L[k],0,0,L[k]==='■'?18:52,'#e8e8e4','center');x.restore()}}
+ const tt=new T.CanvasTexture(tq);tt.colorSpace=T.SRGBColorSpace;tt.anisotropy=8;const nr=new T.Mesh(new T.CylinderGeometry(.846,.846,48/190,96,1,true),std({map:tt,roughness:.45}));nr.rotation.x=h;nr.position.z=Z(874);nr.castShadow=false;lb.push(nr);
  const o=new T.Group(),sk=sockDrive(),bit=masonBit(),tp=wrapTape(),d=t25Drive();tp.position.z=-1.65;d.visible=sk.visible=false;o.add(collapse(g),bit,tp,d,sk,...lb);Object.assign(o.userData,{bit,tape:tp,t25:d,sock:sk,lb});return o} // ponta em z=-3.4; fita a 1.55 da ponta
 // caneta Performax DG-VT: ponta translúcida em cone, botão preto oval perto da ponta, clipe no fim. Botão (o.userData.k) afunda com 'pk'
 function pen(){const g=new T.Group(),cone=lathe([[0,0],[.06,0],[.07,.3],[.13,.36],[.22,.7],[.39,1.5],[0,1.5]]),body=lathe([[0,1.5],[.4,1.5],[.425,1.7],[.42,2.6],[.36,3.7],[.37,4.4],[.41,5.2],[.39,5.7],[.3,5.88],[0,5.9]],48);
@@ -2051,6 +2089,7 @@ function hmat(){const m=tmat();return m.hb||(m.hb={k:std({color:0x26272a,roughne
 function sockDrive(){const h=hmat(),g=new T.Group();g.add(mesh(lathe([[.15,0],[.22,0],[.235,.05],[.235,.62],[.17,.78],[0,.78],[0,.45],[.15,.45]],48),h.k,V(0,0,-3.4),[H2,0,0]),mesh(cyl(.17,.34,32),h.b,V(0,0,-2.45),[H2,0,0]),mesh(cyl(.13,.85,6),h.k,V(0,0,-1.86),[H2,0,0]),mesh(lathe([[0,-1.55],[.2,-1.55],[.2,-.95],[.16,-.85],[0,-.85]],40),M.steel,null,[H2,0,0]),mesh(cyl(.13,1.1,6),M.steel,V(0,0,-.4),[H2,0,0]));return collapse(g)}
 function decal(w,hh,draw){const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*hh/w);draw(c.getContext('2d'),c.width,c.height);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const o=new T.Mesh(new T.PlaneGeometry(w,hh),std({map:t,roughness:.45,transparent:true,polygonOffset:true,polygonOffsetFactor:-2}));o.castShadow=false;return o}
 function word(txt,fill,size,bg){return(x,w,h)=>{if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.fillStyle=fill;x.font='italic bold '+Math.round(h*size)+'px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2,w*.94)}}
+
 // ===================== CAPÍTULOS DA SALA =====================
 const LROOM={p:[-70,62,120],t:[0,8,0],b:[-85,85,62,-52],f:260,n:.12},LCEIL={p:[-60,2,110],t:[-40,44,24],b:[-45,45,45,-45],f:220,n:.1};
 const rsh=(t,y,p,w,h)=>sh(t,y,p,w,h,1);
@@ -2558,7 +2597,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; o progresso fica no localStorage */
-(()=>{const V='2e35d98946c7';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='cedf6db25a81';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)location.replace('?v='+v)}}catch(e){}busy=false}
 addEventListener('pageshow',c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()})})()</script>
 </body></html>
