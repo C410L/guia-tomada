@@ -27,7 +27,7 @@ svg.i{width:24px;height:24px;fill:currentColor;display:block}
 #in{overflow:auto;overscroll-behavior:contain;padding:0 18px 16px;-webkit-overflow-scrolling:touch}
 @media (orientation:portrait){#in{padding-bottom:112px}}
 h1,h2{margin:0;line-height:1.14;text-wrap:balance}h2{font-size:25px;margin-bottom:8px}h1{font-size:30px}
-#moves,#mt{list-style:none;margin:0 -10px;padding:0}.mv li{display:grid;grid-template-columns:auto 1fr;gap:7px;padding:9px 10px;color:var(--dim);border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#moves,#mt{list-style:none;margin:0 -10px;padding:0}.mv>li{display:grid;grid-template-columns:auto 1fr;gap:7px;padding:9px 10px;color:var(--dim);border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mv .now{color:var(--ink);background:#0b57d014}.n{font-weight:700;color:var(--act);align-self:start}
 .mv .ok,.mv .ok .n{color:var(--ok)}.ok .txt{text-decoration:line-through;text-decoration-thickness:1.5px}
 .k{color:var(--act);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:10px 3px;margin:-10px -3px;display:inline-block;line-height:1.2}
@@ -36,7 +36,7 @@ h1,h2{margin:0;line-height:1.14;text-wrap:balance}h2{font-size:25px;margin-botto
 #list{list-style:none;margin:0;padding:0}#list button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 0;min-height:48px;border-bottom:1px solid var(--line)}#list span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--act);color:var(--act);font-weight:700;font-size:15px;flex:none}#list .f span{background:var(--ok);border-color:var(--ok);color:#fff}#list [aria-current]{font-weight:700}
 .nw{white-space:nowrap}
 .lk{color:var(--act);font-weight:700;min-height:44px;text-align:left}
-#mt{flex:1;margin:0}#mt li{padding:2px 0}#mt .now{background:none}#mt .bk{grid-column:1/-1;margin:0}
+#mt{flex:1;margin:0}#mt>li{padding:2px 0}#mt .now{background:none}#mt .bk{grid-column:1/-1;margin:0}
 /* player: mesmo vidro creme da caixa, mais transparente */
 .glass{background:rgb(247 244 236/.6);-webkit-backdrop-filter:blur(26px) saturate(1.15);backdrop-filter:blur(26px) saturate(1.15);box-shadow:0 6px 24px #00000026}
 .noblur .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(247 244 236/.84)}
@@ -70,7 +70,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 #vf{position:fixed;z-index:1;pointer-events:none}#vf i{position:absolute;width:34px;height:34px;border:4px solid #fff;filter:drop-shadow(0 1px 3px #0009)}#vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:10px}#vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:10px}#vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:10px}#vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:10px}
 #ms{margin:12px 0 0}#ms label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #15181b22}#ms input{width:92px;height:44px;border:2px solid #15181b55;border-radius:10px;background:#fff;font:inherit;font-weight:700;text-align:right;padding:0 10px;color:inherit}#ms input:focus{outline:3px solid var(--act);outline-offset:1px}#ms span.u{display:flex;align-items:center;gap:6px}#ms p{margin:8px 0 0;font-weight:700}#ms p.bad{color:var(--stop)}
 #cut{position:fixed;inset:0;z-index:1;background:#d8cdb6;opacity:0;pointer-events:none;transition:opacity .22s}#cut.on{opacity:1}
-.bk ul,#intro ul{margin:0;padding-left:19px}.bk li+li{margin-top:5px}
+.bk ul,#intro ul{margin:0;padding-left:19px;list-style:disc}.bk li+li{margin-top:5px}
 #ttl small{display:block;font-size:16px;font-weight:400;color:var(--dim);margin-bottom:2px}#num span{overflow:hidden;text-overflow:ellipsis}
 #list em{font-style:normal;flex:1}#list small{display:block;color:var(--dim);font-size:15px;font-weight:400}#list ol{list-style:none;margin:0;padding:0 0 6px 38px}#list ol button{min-height:44px;padding:8px 0;gap:10px;border-bottom:0}#list i{font-style:normal;font-weight:700;color:var(--act);min-width:16px}#list .f i{color:var(--ok)}#list .o>button{border-bottom-color:transparent;font-weight:700}#list button:disabled{opacity:.5}
 #list .pgi{border:0;color:var(--act)}.pgi svg{width:24px;height:24px}
@@ -2436,7 +2436,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; o progresso fica no localStorage */
-(()=>{const V='af9f207a59fd';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='d1fddafe3389';let busy=false;async function c(){if(busy)return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)location.replace('?v='+v)}}catch(e){}busy=false}
 addEventListener('pageshow',c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)c()})})()</script>
 </body></html>
