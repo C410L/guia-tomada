@@ -1765,7 +1765,7 @@ const DNA=.175,AX=V(0,0,0),SY=11.5,BX0=82,CY=TY0-1.75,CL=TY0-1.5,LX=Z0+11.6,LZ=5
 {const tu=(P,r,m)=>{const o=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P.map(q=>V(q[0]+LX+50.5,q[1]+TY0-50,q[2]))),60,r,20),m);o.castShadow=false;return o};RM.wp=mesh(cyl(PVR,138,36),MR.pvc,V(PVX,PVY,61),[Math.PI/2,0,0]);RM.wp.castShadow=false;ROOM.add(RM.wp);
  const gm=std({color:0xb4b5b4,roughness:.55}),g=new T.Group();g.add(tu([[-46.4,46.5,130],[-46.4,46.5,60],[-46.5,46.4,26],[-47.4,46.2,14],[-50.3,45.6,5],[-52,45.2,-.5],[-52.6,44.9,-8]],.68,gm),tu([[-47.5,46.0,130],[-47.5,46.0,60],[-47.6,45.9,26],[-48.4,45.6,14],[-51.3,45,5],[-52.9,44.7,-.5],[-53.5,44.4,-8]],.36,gm));RM.gp=collapse(g);RM.gp.traverse(o=>o.castShadow=false);ROOM.add(RM.gp);
  // argamassa em volta de cada cano onde ele entra na parede (sem isso a ponta parece solta no ar)
- {const am=std({color:0x8f877a,roughness:1});for(const[x,y,r]of[[PVX,PVY,PVR],[LX-1.5,TY0-4.75,.68],[LX-2.4,TY0-5.3,.36]]){const o=mesh(new T.TorusGeometry(r+.2,.24,10,44),am,V(x,y,.1));o.castShadow=false;ROOM.add(o)}}
+ {const am=std({color:0x8f877a,roughness:1});for(const[x,y,r]of[[PVX,PVY,PVR],[LX-1.5,TY0-4.75,.68],[LX-2.4,TY0-5.3,.36]]){const o=mesh(new T.TorusGeometry(r+.2,.24,10,44),am,V(x,y,.1));o.castShadow=false;ROOM.add(o);(RM.am||(RM.am=[])).push(o)}}
  // quadro dourado com a cadeira: sai da parede no capítulo 2
  const q=new T.Group(),a=rr(10.2,10.6,.12);a.holes.push(rr(8.4,8.8,.05,T.Path));q.add(mesh(ext(a,.8,.12),MR.gold,V(0,0,.05)),boxM(MR.porc,8.6,9,.1,0,0,.12));const c=(w,h,x,y,m)=>q.add(boxM(m,w,h,.06,x,y,.2,.02));c(2.6,3,0,1.1,MR.teal);c(3,1,0,-.7,MR.teal);for(const x of[-1.2,1.2])c(.22,2,x,-2,MR.gold);RM.pic=collapse(q);RM.pic.position.set(-14.5,3.6,0);ROOM.add(RM.pic)}
 // janela do escritório: vão no tijolo, moldura, folha que abre para dentro e o ar-condicionado lá fora
@@ -1976,7 +1976,7 @@ function roomApply0(p,t){const id=curSeg.id,lq=(curSeg.id==='r5_'||curSeg.id==='
  RM.jst.forEach((o,i)=>{const v=p('j'+i);o.visible=v>.001;o.position.copy(o.userData.b).y-=(1-v)*22});RM.hq.visible=p('hq')>.5;RM.shm.forEach((o,i)=>{const v=p('q'+i),x=o.userData.x||(o.userData.x=V(1,0,0).applyQuaternion(o.quaternion));o.visible=v>.001;o.position.copy(o.userData.b).addScaledVector(x,(1-v)*14)});RM.bst.forEach((o,i)=>{const v=p('k'+i),b=Math.max(0,(v-.45)/.55);fly(o,v<=0?0:Math.max(.0011,ss1(v/.42)),o.userData.b,V(6,-14,14));const s=o.userData.s;s.position.z=-.22+(1-b)*1.55;s.rotation.z=-b*Math.PI*12});
  // luz
  {const v=p('lamp'),nw=p('new');RM.lh.visible=nw<.5;RM.ld.visible=nw>.5;const d=p('low');RM.lh.position.copy(RM.b0.get(RM.lh)).add(V(0,-d*4.5,0));{const v=p('lhx');RM.lh.position.y-=v*26;RM.lh.visible=nw<.02&&v<.98;RM.ld.visible=nw>.02;RM.ld.position.set(LX,TY0-7+3*p('pin')-(1-ss1(nw))*18,LZ)}set(RM.bl,1,V(0,0,0));const q=p('bulb');RM.bl.visible=q<.995;if(nw>.02)RM.bl.position.copy(RM.ld.position);else RM.bl.position.copy(RM.lh.position);RM.bl.position.y-=q<.45?q/.45*.7:.7+Math.pow((q-.45)/.55,2)*22;RM.bl.rotation.y=q*12;const c=p('cord');RM.cord.visible=c<.995;RM.cord.position.set(-2*seq(c,0,.3)-60*Math.pow(Math.max(0,(c-.25)/.75),2),0,0);MR.bulb.emissiveIntensity=v*1.5;RM.pl.intensity=v*260}
- {const hid=n==='r1_'||n==='r9_';RM.wp.visible=RM.gp.visible=RM.T.visible=!hid}
+ {const hid=n==='r1_'||n==='r9_';RM.wp.visible=RM.gp.visible=RM.T.visible=!hid;RM.am.forEach(o=>o.visible=!hid)}
  // caixa da luz: disco, conector, porca, parafusos do fundo, anel, presilha
  {const kt=p('lkt'),ko=p('lko');RM.kd2.visible=ko<.995;RM.kd2.position.set(0,-1.75-ss1(ko)*18,-1.96-.25*kt+.9*ss1(ko*2)-ko*2);RM.kd2.rotation.set(kt*.55,Math.PI,0);
   let v=p('lcx');RM.cx.visible=v>.002;let k=1-ss1(v/.55),e=1-ss1((v-.45)/.55);RM.cx.position.set(-9*k,-1.75-9*k,-2.0-e*1.5-1.5*k);
@@ -2677,7 +2677,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();homeInit();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){homeEnd();started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; com o app aberto, mostra o botão; o progresso fica no localStorage */
-(()=>{const V='ae9f20f7e3d6';let busy=false,b;async function novo(){try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='3a6d01f84167';let busy=false,b;async function novo(){try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)return v}}catch(e){}return null}
 async function c(){if(busy)return;busy=true;const v=await novo();busy=false;if(v)location.replace('?v='+v)}
 async function aviso(){if(document.hidden||b)return;const v=await novo();if(!v||b)return;b=document.createElement('button');b.textContent='Há uma versão nova. Atualizar';
