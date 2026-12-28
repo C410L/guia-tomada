@@ -41,7 +41,7 @@ h1,h2{margin:0;line-height:1.14;text-wrap:balance}h2{font-size:25px;margin-botto
 .glass{background:rgb(247 244 236/.6);-webkit-backdrop-filter:blur(26px) saturate(1.15);backdrop-filter:blur(26px) saturate(1.15);box-shadow:0 6px 24px #00000026}
 .noblur .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(247 244 236/.84)}
 #play{background:var(--act);color:#fff}#pl #play.ic{width:54px;height:54px}
-#next{width:max-content;max-width:min(620px,calc(100vw - 32px));min-height:50px;padding:10px 26px;border-radius:999px;border:0;background:#0b57d0c4;color:#fff;font:inherit;font-weight:700;text-align:center;cursor:pointer;box-shadow:0 4px 14px #0003;z-index:2}#next.ready{background:#0b57d0eb}#next[hidden]{display:none}#next:active{filter:brightness(1.15)}
+#next{width:max-content;max-width:min(620px,calc(100vw - 32px));min-height:50px;padding:10px 26px;border-radius:999px;border:0;background:#0b57d0c4;color:#fff;font:inherit;font-weight:700;text-align:center;cursor:pointer;box-shadow:0 4px 14px #0003;z-index:4}#next.ready{background:#0b57d0eb}#next[hidden]{display:none}#next:active{filter:brightness(1.15)}
 #dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;transition:opacity .22s,visibility 0s}
 #cam0{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2;height:44px;padding:0 18px;border-radius:22px;font-weight:700;white-space:nowrap}
 #pl{border-radius:30px;width:min(780px,calc(100vw - 24px));padding:8px 12px 8px 10px;display:flex;align-items:center;gap:4px;transition:opacity .35s}
@@ -2701,9 +2701,9 @@ function layout(){if(!started){aim();return}MH=Math.max(60,$('mt').offsetHeight+
  if(held!=='pl'){const d=pos.pl||(short?[0,1]:[.5,1]);place('pl',GAP+d[0]*Math.max(0,W-pw-GAP*2),Math.max(GAP,GAP+d[1]*(H-ph-GAP-B)))}
  if(held!=='next'){const n=$('next'),nw=n.offsetWidth,nh=n.offsetHeight;if(pos.nx)place('next',GAP+pos.nx[0]*Math.max(0,W-nw-GAP*2),GAP+pos.nx[1]*Math.max(0,H-nh-GAP*2));else place('next',Math.max(GAP,(W-nw)/2),p._y-nh-16>GAP?p._y-nh-16:p._y+ph+16)}
  const w=$('box').offsetWidth;if(pos.a){an.r=mid3(GAP+52,pos.a[0]*W,W-GAP);an.y=mid3(GAP,pos.a[1]*H,H-GAP-MH)}else if(land()){an.r=W-GAP;an.y=GAP}else{an.r=(W+w)/2;an.y=p._y-GAP-MH}
- const x=mid3(GAP,an.r-w,Math.max(GAP,W-w-GAP)),over=x<p._x+pw+GAP&&p._x<x+w+GAP,below=over&&p._y>an.y+240,lim=below?p._y-GAP:H-GAP;
- $('full').style.maxHeight=Math.max(150,land()?lim-GAP:Math.min(H*.42,lim-GAP))+'px';const open=mode==='box';
- gx.x=x;gx.h=open?$('full').offsetHeight+2:MH;gx.y=open?Math.max(GAP,Math.min(an.y,lim-gx.h)):over&&an.y<p._y&&an.y+MH>p._y-GAP?Math.max(GAP,p._y-GAP-MH):an.y;gx.e=open?1:0;if(held==='box'){gx.x=bx.x;gx.y=bx.y}
+ const x=mid3(GAP,an.r-w,Math.max(GAP,W-w-GAP)),n=$('next'),py=!pos.nx&&x<n._x+n.offsetWidth+GAP&&n._x<x+w+GAP&&n._y<p._y?n._y:p._y,over=x<p._x+pw+GAP&&p._x<x+w+GAP,under=!pos.a&&!land()&&py<p._y,below=under||over&&py>an.y+240,lim=below?py-GAP:H-GAP;
+ if(under)an.y=py-GAP-MH;$('full').style.maxHeight=Math.max(150,land()?lim-GAP:Math.min(H*.42,lim-GAP))+'px';const open=mode==='box';
+ gx.x=x;gx.h=open?$('full').offsetHeight+2:MH;gx.y=open?Math.max(GAP,Math.min(an.y,lim-gx.h)):over&&an.y<p._y&&an.y+MH>py-GAP?Math.max(GAP,py-GAP-MH):an.y;gx.e=open?1:0;if(held==='box'){gx.x=bx.x;gx.y=bx.y}
  if(snap||calm){Object.assign(bx,gx);zero();snap=false;paint()}
  if(held!=='dot')place('dot',mid3(GAP,an.r-52,W-GAP-52),an.y);aim()}
 // maior área sem texto por cima
@@ -2818,7 +2818,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();homeInit();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={get now(){return t},get st(){return step},get want(){return want},fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){homeEnd();started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; com o app aberto, mostra o botão; o progresso fica no localStorage */
-(()=>{const V='e930ea75844a';let busy=false,b;async function novo(){try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='e0a78e536bd8';let busy=false,b;async function novo(){try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)return v}}catch(e){}return null}
 async function c(){if(busy)return;busy=true;const v=await novo();busy=false;if(v)location.replace('?v='+v)}
 async function aviso(){if(document.hidden||b)return;const v=await novo();if(!v||b)return;b=document.createElement('button');b.textContent='Há uma versão nova. Atualizar';
