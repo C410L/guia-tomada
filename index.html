@@ -1774,7 +1774,7 @@ function octBox(){const g=new T.Group();octSides(g,true);const b=octS(OCR,T.Shap
 function octRing(){const g=new T.Group();octSides(g,false,0,[2,6]);for(const x of[-1.65,1.65])ear(g,x,0,-.14);for(const z of[-1.65,1.65])ear(g,0,z,-1.5);return collapse(g)}
 // arruela lisa #10
 function washer(){const g=new T.Group();g.add(mesh(lathe([[.105,-.025],[.25,-.025],[.25,.025],[.105,.025],[.105,-.025]]),M.zinc,null,[Math.PI/2,0,0]));return g}
-function gclip(){const g=new T.Group();g.add(boxM(M.steel,.42,.5,.035,0,.12,.055,.01),boxM(M.steel,.42,.4,.035,0,.08,-.115,.01),boxM(M.steel,.42,.04,.2,0,-.13,-.03,.01));return collapse(g)}
+function gclip(){const g=new T.Group();g.add(boxM(M.steel,.42,.34,.035,0,.04,.055,.01),boxM(M.steel,.42,.035,.07,0,.21,.085,.01),boxM(M.steel,.42,.55,.035,0,.145,-.115,.01),boxM(M.steel,.42,.04,.2,0,-.13,-.03,.01));return collapse(g)}
 // ---- cena ----
 // janela do escritório: posição e tamanho estimados pelas fotos (x0, x1, y0, y1 do vão)
 // MEDIDAS REAIS (23/12). y=0 = centro das caixas das tomadas, 36,5" acima do chão
@@ -1856,6 +1856,7 @@ RM.lh=lampholder(true);RM.lh.position.set(LX,CL-1.0,LZ);ROOM.add(RM.lh);RM.ld=la
 // grupo da caixa da luz: origem nas tábuas; BX anda junto quando a caixa é afastada
 {const L=RM.L=new T.Group();L.position.set(LX,TY0,LZ);ROOM.add(L);const B=RM.LB=new T.Group();L.add(B);RM.X=octBox();RM.X.position.y=-1;B.add(RM.X);RM.blk=boxM(MR.bench,3.2,.98,3.2,0,-.5,0,.02);L.add(RM.blk);
  RM.X2=octRing();B.add(RM.X2);RM.cl=gclip();RM.cl.position.set(.5,-2.5,1.97);B.add(RM.cl);
+ {const w=new T.Group(),q=sdTool('fl');q.rotation.z=Math.PI;w.add(q);w.rotation.x=-.22;w.visible=false;RM.csd=w;B.add(w)}
  RM.kd2=koDisc(0,0,0,[0,Math.PI,0]);B.add(RM.kd2);RM.bs2=[-.95,.95].map(z=>{const s=screw(MR.black,.2,1.1);s.rotation.x=H2;s.position.set(0,-1.08,z);B.add(s);return s});
  RM.rs2=[-1.65,1.65].map(x=>{const s=screw(M.steel,.17,.7);s.rotation.x=H2;s.position.set(x,-2.64,0);B.add(s);return s});
  const c=RM.cx;c.position.set(0,-1.75,-2.0);{const o=new T.Group(),s=setScrew();o.add(conBody());c.clear();c.add(collapse(o),s)}B.add(c);{const n=new T.Group();n.add(lockNut());RM.cn=collapse(n);RM.cn.rotation.set(-H2,0,0);B.add(RM.cn)}}
@@ -1889,7 +1890,7 @@ const flex=(n,r,m)=>{const R=12,g=new T.BufferGeometry(),E0=(n+1)*(R+1),P=new Fl
  const nO=[nut(),nut(),nut(0x3a3d42)],nN=[nut(),nut(0xc92a22),nut(0xc92a22)];nO.forEach(o=>L.add(o));nN.forEach(o=>L.add(o));RM.nO=nO;RM.nN=nN;
  const rt=mesh(cyl(.105,.7,16),MR.red);L.add(rt);const old3=[RM.L];L.traverse(o=>{o.castShadow=false});
  let key='';const U=V(0,1,0);RM.lfit=(p)=>{const q=k=>p(k),low=q('low'),nwL=q('new'),pin=q('pin'),bo=q('bo'),dn=q('dn'),sh=curSeg.id==='r9_'||curSeg.id==='fin_'||curSeg.id==='r10_',o=[q('ob'),q('ow'),q('og')],s=[q('s0'),q('s1'),q('s2')],np=q('np'),str=q('str'),gpv=q('gp'),wpv=q('wp'),lx=q('lhx'),ta=q('ta'),tb=q('tb'),bz=bo*1.6;
-  const k2=[low,nwL,pin,bo,dn,...o,...s,np,str,gpv,wpv,lx,ta,tb,sh].join();if(k2===key)return;key=k2;
+  const k2=[low,nwL,pin,bo,dn,...o,...s,np,str,gpv,wpv,lx,ta,tb,sh,q('tug')].join();if(k2===key)return;key=k2;
   const gone=lx>.02||nwL>.5,ly=gone?-7+3*pin:-2.5-4.5*low,k=Math.min(1,(-ly-1.9)/5.1),my=y=>y>-1.9?y:-1.9+(y+1.9)*k,P=a=>a.map(c=>V(c[0],my(c[1]),c[2]));
   const vis=sh||low>.02,G=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
   [-1,1].forEach((d,c)=>cab[c].set([[-12.4+c*.36,-.22,60],[-12.4+c*.36,-.22,8],[-11.6+d*.22,-.22,2+d*.3],[-9,-.22,d*.3],[-4.2,-.22,d*.3],[-3.0,-.6,d*.3+bz*.8],[-2.2,-1.32,d*.3+bz],[-1.2,-1.42,d*.3+bz],[-.35,-1.6,d*.36+bz],[.15,-2.0,d*.42+bz]].map(c=>V(...c)),9));
@@ -1909,7 +1910,7 @@ const flex=(n,r,m)=>{const R=12,g=new T.BufferGeometry(),E0=(n+1)*(R+1),P=new Fl
    const Q=[D(LZ-7-WZ),E,...mid,...(far?[[a,-1.75+b*.6,-1.7+bz],[a*2+hx*.3,-2.3,-.9+bz],t8,t9,t10]:[])];w.set(sh&&(nwL||np>0||dn>0||curSeg.id==='r9_')?(far?P(Q):Q.map(c=>V(...c))):[],far?4+th*5:4,far&&th>.98&&str>.5);
    if(i===3){const c=far?t9:hang[1],d=far?t8:hang[2];rt.visible=sh&&(curSeg.id!=='fin_');const A=V(c[0],my(c[1]),c[2]),B=V(d[0],my(d[1]),d[2]);if(!far){const g=G(mid[1],mid[2],.5);rt.position.set(...g);rt.quaternion.setFromUnitVectors(U,V(...mid[1]).sub(V(...mid[2])).normalize());rt.visible=rt.visible&&h<.02}else{rt.visible=rt.visible&&th>.97;rt.position.copy(A).lerp(B,.35);rt.quaternion.setFromUnitVectors(U,B.sub(A).normalize())}}});
   // pedaço verde na presilha e pedaço branco para o bocal
-  {const v=ss1(Math.min(1,s[2]/.4)),f=ss1(gpv),y=-(1-f)*14;gp.set(gpv>.02&&sh?P([[.5,-1.75,1.8],[.5,-2.45,1.78],[.45,-3.2,1.45]].map(c=>[c[0],c[1]+y,c[2]+bz]).concat([G([.5,-4.4+y,.9+bz],[.62,-3.9,-.3+bz],v),G([.5,-5.3+y,.6+bz],at(2,[-.1,.12],.85),v),G([.45,-6.0+y,.5+bz],at(2,OF[3],.08),v),G([.42,-6.7+y,.45+bz],at(2,[-.03,.03],-.6),v)]).reverse()):[],6,1);
+  {const v=ss1(Math.min(1,s[2]/.4)),f=ss1(gpv),y=-(1-f)*14;gp.set(gpv>.02&&sh?P([[.5,-1.75,1.8],[.5,-2.45,1.78],[.45,-3.2,1.45]].map((c,i)=>{const s=i>1?Math.abs(Math.sin(q('tug')*Math.PI*3)):0;return[c[0]+.3*s,c[1]+y-.6*s,c[2]+bz]}).concat([G([.5,-4.4+y,.9+bz],[.62,-3.9,-.3+bz],v),G([.5,-5.3+y,.6+bz],at(2,[-.1,.12],.85),v),G([.45,-6.0+y,.5+bz],at(2,OF[3],.08),v),G([.42,-6.7+y,.45+bz],at(2,[-.03,.03],-.6),v)]).reverse()):[],6,1);
    const g=ss1(Math.min(1,wpv)),yy=-(1-g)*14;wp.set(wpv>.02&&sh?P([at(1,[-.03,-.03],-.6),at(1,OF[3],.08),at(1,[-.12,.14],.7),[1.62,-4.5,.2+bz],G([1.65,-5.6,-.1+bz],[1.3,-6.0,-.75],tb),G([1.6,-6.4,-.15+bz],[.6,-6.45,-1.05],tb),G([1.55,-7.1,-.15+bz],[0,-6.86,-.8],tb)].map(c=>[c[0],c[1]+yy,c[2]])).reverse():[],6,1)}
   const tilt=i=>(1-k)*1.75*(i===2?-1:1),pn=(n,i,v,away)=>{n.position.set(N[i][0],my(N[i][1]),N[i][2]+bz);n.rotation.set(tilt(i),0,0);if(away){const u=ss1(v/.45),w=ss1((v-.35)/.65);n.position.y-=u*1.2+w*16;n.position.x+=w*(i===0?-5:5);n.rotation.y=-u*9}else{const u=1-ss1((v-.35)/.65);n.position.y-=Math.min(1.1,u*2.2)+Math.max(0,u-.5)*30;n.rotation.y=-Math.min(1,u*2)*9}};
   nO.forEach((n,i)=>{n.visible=vis&&o[i]<.995;pn(n,i,o[i],true)});nN.forEach((n,i)=>{n.visible=sh&&s[i]>.35;pn(n,i,s[i],false)});
@@ -2098,7 +2099,7 @@ function roomApply0(p,t){const id=curSeg.id,lq=(curSeg.id==='r5_'||curSeg.id==='
   v=p('lcn');RM.cn.visible=v>.002;k=1-ss1(v/.5);e=1-ss1((v-.45)/.55);RM.cn.position.set(0,-1.75-14*k,-1.955+e*.55+k*.6);RM.cn.rotation.set(-H2,0,0);RM.cn.rotateY(e*14);
   v=p('bs');RM.bs2.forEach((s,i)=>{const u=ss1(Math.max(0,Math.min(1,(v-i*.58)/.42)));s.position.y=-1.08-u*.9-Math.max(0,u-.6)*0;s.rotation.z=u*22;s.visible=v<.999});
   v=p('rg');RM.X2.visible=v>.002;RM.X2.position.y=-2.5-(1-v)*16;v=p('rs');RM.rs2.forEach((s,i)=>{const u=ss1(Math.max(0,Math.min(1,(v-i*.58)/.42)));s.visible=u>.002;s.position.y=-2.74-(1-u)*.65-Math.max(0,.3-u)*40;s.rotation.z=u*22});
-  v=p('cl');RM.cl.visible=v>.002;RM.cl.position.y=-2.44-(1-v)*14;RM.lfit(p)}
+  v=p('cl');RM.cl.visible=v>.002;RM.cl.position.y=-2.44-(1-v)*14;{const c=p('cs');RM.csd.visible=c>.001&&curSeg.id==='r9_';RM.csd.position.set(.5,RM.cl.position.y-.15-(1-c)*7,1.99+(1-c)*2)}RM.lfit(p)}
  {const f=p('w1'),a=p('o1'),b=p('o2'),f0=p('c01');const dn=p('dn'),wk=[f,a,b,f0,dn].join();if(f>.02){if(wk!==RM.wk)RM.w1.forEach((w,k)=>w.set(RM.lp(k,a,b,dn),f,f0));RM.wk=wk;RM.w1.forEach(w=>w.o.visible=true)}else RM.w1.forEach(w=>w.o.visible=false);RM.w2.forEach((w,k)=>w.set(p('w2')>.02?RM.lq(k,p('o3')):[],p('w2'),p('c02')));RM.w3.forEach((w,k)=>w.set(RM.d3[k],p('w3'),p('c03')));
   const h=Math.round(p('hd')),G=[null,RM.w1,RM.w2,RM.w3][h];RM.hd.visible=!!G;
   for(const L of[RM.w1,RM.w2,RM.w3])if(L!==G)for(const w of L)if(w.tie){w.tie=null;w.redo()}
@@ -2415,10 +2416,12 @@ const R9=[{pt:'Desligando e testando',en:'Turning off and testing',wr:['Com o bo
  {d:5,pt:'Pegue os outros 6 pedaços de {AG} de 1-7/8" (4,8 cm), já cortados. Junte 2 pedaços, um sobre o outro, para cada {E}.',en:'Take the other 6 pieces of {AG}, 1-7/8" (4.8 cm), already cut. Stack 2 pieces, one on top of the other, for each {E}.',s:rsh([LX,TY0-2.2,40],-40,-14,13,10),tr:[['j0',1,.6,3.4]]},
  {d:6.4,pt:'Prenda as 3 {E*} nas tábuas do teto. Em cada uma, passe 1 {AM} por 2 {AN} e pelos 2 pedaços.',en:'Fasten the 3 {E*} to the ceiling boards. On each one, put 1 {AM} through 2 {AN} and the 2 pieces.',s:UP(LX,25,44,36),s2:[rsh([LX-.86,CY-.9,24],-64,-10,6,5),2.3],tr:[['j1',1,.6,1.8],['j2',1,1.1,2.3],['n0',1,1.6,2.6],['n1',1,3.2,5.4],['n2',1,4.6,6]]},
  {d:5,pt:'Aperte o parafuso do {C} e os da {D} até o {A} não girar.',en:'Tighten the screw of the {C} and those of the {D} until the {A} does not turn.',s:LS(2.6,52,-20,11,0,-2.2),ring:[pt3(LX,TY0-2.4,LZ-2.5),.32,1,4.4],tr:[]}]},
-{pt:'Ligando o terra e o anel',en:'Connecting the ground and the ring',m:[
+{pt:'Ligando o terra e o anel',en:'Connecting the ground and the ring',wr:['O disjuntor 16 continua desligado.|Se nenhuma {AJ} ficar firme, não ligue a energia e avise no chat. A outra solução é um parafuso verde de terra.','Breaker 16 stays off.|If no {AJ} holds firmly, do not turn the power on and say so in the chat. The other fix is a green ground screw.'],m:[
  {d:5.4,pt:'Corte 1 pedaço de 6" (15 cm) de {J} e 1 de {K}. Desencape 3/4" (19 mm) nas 2 pontas de cada um.',en:'Cut 1 piece of {J} and 1 of {K}, 6" (15 cm) each. Strip 3/4" (19 mm) off both ends of each one.',s:rsh([408,.1,0],-10,42,9,6.6),cut:1,tr:[]},
  {d:4.4,pt:'Desencape 3/4" (19 mm) da ponta dos 4 fios novos.',en:'Strip 3/4" (19 mm) off the ends of the 4 new wires.',s:LS(4.8,-18,-10,11),cut:1,tr:[['str',1,1.4,1.45]]},
- {d:6.4,pt:'Encoste uma ponta do pedaço verde na borda da {X}, por dentro. Empurre uma {AJ} por cima, até prender o fio na borda.',en:'Hold one end of the green piece against the rim of the {X}, on the inside. Push a {AJ} over it until it clamps the wire to the rim.',s:LS(2.7,-24,-26,7.4,.4,1),tr:[['gp',1,.4,2.6],['cl',1,2.6,5]]},
+ {d:7,pt:'Encoste uma ponta do pedaço verde na borda da {X}, por dentro, numa parte lisa e sem tinta, longe dos parafusos. Ponha uma {AJ} na borda, por cima do fio: a perna comprida para dentro, o gancho curto para fora.',en:'Hold one end of the green piece against the rim of the {X}, on the inside, on a smooth unpainted spot away from the screws. Set a {AJ} on the rim, over the wire: long leg inside, short hook outside.',s:LS(2.8,-30,-20,6,.5,1.4),tr:[['gp',1,.4,2.6],['cl',.965,3,6]]},
+ {d:7.6,pt:'Empurre a {AJ} reto para cima com a chave de fenda, sem torcer, até ela assentar na borda. Se não entrar empurrando, bata de leve no cabo da chave com o alicate.',en:'Push the {AJ} straight up with the flat screwdriver, without twisting, until it seats on the rim. If it does not go in by pushing, tap the screwdriver handle lightly with the pliers.',s:LS(2.9,-40,-12,4.4,.5,1.8),tr:[['cs',1,.4,2],['cl',1,2.4,5.4,'l'],['cs',0,6,7.2]]},
+ {d:6.6,pt:'Puxe o fio verde de leve. A {AJ} não pode sair nem girar. Se ela rachar ou ficar frouxa, jogue fora e use outra: vêm 8 e você usa 1.',en:'Tug the green wire gently. The {AJ} must not come off or turn. If it cracks or feels loose, throw it away and use another: there are 8 and you use 1.',s:LS(3,-34,-16,5.6,.5,1.6),lab:[['Puxe de leve','Tug gently'],o=>o.set(LX+.45,TY0-3.5,LZ+1.45),-80,30,1,5.8],tr:[['tug',1,1.2,5.4,'l']]},
  {d:5.4,pt:'Passe todos os fios por dentro do {AI}. Encoste o {AI} na caixa.',en:'Pass all the wires through the {AI}. Set the {AI} against the box.',s:LS(4,-20,-22,15),tr:[['rg',1,.5,3.8]]},
  {d:5.4,pt:'Prenda o {AI} com 2 {AL*}, nos 2 furos do bocal antigo.',en:'Fasten the {AI} with 2 {AL*}, in the 2 holes of the old lampholder.',s:LS(3,-14,-46,9.6),tr:[['rs',1,.6,4.4]]}]},
 {pt:'Fazendo as 3 emendas',en:'Making the 3 splices',wr:['O preto novo entra somente na emenda dos 2 pretos dos cabos.|O fio com fita vermelha não entra em nenhuma emenda.','The new black goes only into the splice with the 2 cable blacks.|The wire with red tape does not go into any splice.'],ck:['Puxe cada fio. Nenhum pode sair do conector. Se um fio sair, tire o conector, alinhe as pontas e torça de novo.|Olhe a base de cada conector. Não pode aparecer cobre. Se aparecer, tire o conector, corte 1/8" (3 mm) das pontas e torça de novo.','Tug each wire. None may come out of the wire nut. If a wire comes out, remove the wire nut, line up the ends and twist again.|Look at the base of each wire nut. No copper may show. If it shows, remove the wire nut, cut 1/8" (3 mm) off the ends and twist again.'],m:[
@@ -2625,6 +2628,8 @@ if(!mem.get('mig28c',0)){for(const k in marks)if(k.startsWith('2-1.'))delete mar
 if(!mem.get('mig28d',0)){const old=[0,1,2,3,4,5].map(j=>marks['2-1.'+j]);for(let j=0;j<12;j++)delete marks['2-1.'+j];old.forEach((v,j)=>{if(v)marks['2-1.'+2*j]=marks['2-1.'+(2*j+1)]=v});mem.set('marks3',marks);mem.set('mig28d',1)}
 // sem o passo "Montando no chão" (3.5): apaga as marcas dele e recua o passo guardado
 if(!mem.get('mig28e',0)){for(const k in marks)if(k.startsWith('2-4.'))delete marks[k];mem.set('marks3',marks);const a0=mem.get('at',0),i5=CH[2].i0+4;if(a0>i5)mem.set('at',a0-1);mem.set('mig28e',1)}
+// etapa 9, passo da presilha: 2 instruções novas depois da terceira
+if(!mem.get('mig28f',0)){const p='8-6.';for(const[a,b]of[[4,6],[3,5]]){if(marks[p+a])marks[p+b]=1;else delete marks[p+b];delete marks[p+a]}if(marks[p+2])marks[p+3]=marks[p+4]=1;mem.set('marks3',marks);mem.set('mig28f',1)}
 if(!mem.get('mig14b',0)){for(const k in marks)if(k.startsWith('0-3.'))delete marks[k];mem.set('marks3',marks);mem.set('mig14b',1)}
 // 23/12: caminho novo do eletroduto; as marcas dos capítulos 2 a 5 são apagadas uma vez
 if(!mem.get('migRota',0)){for(const k in marks)if(/^[1-4]-/.test(k))delete marks[k];mem.set('marks3',marks);mem.set('migRota',1)}
@@ -2808,7 +2813,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=
 finInit();setSpeed(speed);texts();menu();show();homeInit();resize();$('go').disabled=false;requestAnimationFrame(frame);
 window.__pilot={get now(){return t},get st(){return step},get want(){return want},fin:{open:finOpen,close:finClose,mode:finMode,to:finTo,FSP,fg,FS,FINI},T,usr,inv:invalidate,freeze(e){spring=()=>{};for(const k in bx)bx[k]=k==="e"?e:(k==="h"?MH+(($("full").offsetHeight+2)-MH)*e:gx[k]);paint()},val,rigs:{A:RA,B:RB,C:RC},SEGS,CH,page,cam,placeCam,part,closePart,show,fr,tgt,seek(x,i){homeEnd();started=true;want=false;glide=null;t=x;step=i??STEPS.findIndex(s=>x>=s.t0&&x<s.t1);if(step<0)step=0;first0=false;snap=true;show();shown='';panel();Object.assign(fr,tgt);draw()},STEPS,MV,R,draw,apply};
 </script><script>/* atualiza sozinho ao abrir o app; com o app aberto, mostra o botão; o progresso fica no localStorage */
-(()=>{const V='141c0adb9b95';let busy=false,b;async function novo(){try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
+(()=>{const V='2b109a028225';let busy=false,b;async function novo(){try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});
 if(r.ok){const v=(await r.text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!==V&&new URLSearchParams(location.search).get('v')!==v)return v}}catch(e){}return null}
 async function c(){if(busy)return;busy=true;const v=await novo();busy=false;if(v)location.replace('?v='+v)}
 async function aviso(){if(document.hidden||b)return;const v=await novo();if(!v||b)return;b=document.createElement('button');b.textContent='Há uma versão nova. Atualizar';
